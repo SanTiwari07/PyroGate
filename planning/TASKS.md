@@ -19,7 +19,7 @@
 
 ## Phase 2: Dataset & AI/ML Pipeline
 
-- [ ] `TASK-003` | Acquire TACO/TrashNet + audited Roboflow/Kaggle battery sets + safe inert prop photos; create leakage-free `70/15/15` split (`data/MANIFEST.json`) | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-002` | **Est:** `5h` | **AC:** `AC-003` | **Status:** `NOT STARTED`
+- [ ] `TASK-003` | Acquire licensed seven-class detection data and create a leakage-free `70/15/15` split (`data/MANIFEST.json`) | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-002` | **Est:** `5h` | **AC:** `AC-003` | **Status:** `BLOCKED` Audited RecyBat24 originals and obtained TACO annotations. Vape and powerbank exports require authorized access. Recyclable rights and material mapping remain open. See `DATASET.md`.
 - [ ] `TASK-004` | Train 7-class detector, run Day 5 holdout eval (`>= 80%` hazard recall target), export `pyro_detector.onnx` + `metadata.json`, benchmark CPU latency | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-003` | **Est:** `5h` | **AC:** `AC-004`, `AC-005` | **Status:** `NOT STARTED`
 
 ## Phase 3: Backend, Safety Policy & Database

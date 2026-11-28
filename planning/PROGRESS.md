@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- |
 | **Planning Knowledge Base** | `COMPLETED (42/42)` | 100% | All 42 Markdown documents authored and cross-audited in `planning/`. |
 | **Hackathon Compliance & Registration** | `PENDING VERIFICATION` | 20% | Public listings audited; logged-in Devpost Rules/Prizes/Judging tabs pending (`OQ-001..003`). |
-| **AI/ML & Dataset** | `IN PROGRESS` | — | YOLOX-nano selected under ADR-007. Dataset acquisition starts with `TASK-003`. |
+| **AI/ML & Dataset** | `DATASET BLOCKED` | — | YOLOX-nano selected and CUDA verified. RecyBat24 audited. Seven-class coverage and dataset provenance remain open in `TASK-003`. |
 | **Backend & Safety FSM** | `V0.1 VERIFIED` | — | Validated single-frame gate and durable event ledger. Streaming and device endpoints pending. |
 | **Frontend & Digital Twin** | `V0.1 VERIFIED` | — | Console, uploads, fixture routing, history, and safe disconnect tested in Edge. |
 | **Wokwi ESP32 Simulation** | `V0.1 BROWSER VERIFIED` | — | ESP32 compiled, circuit linted, eight standalone scenarios exercised. Public project accessible. CLI needs a token. |

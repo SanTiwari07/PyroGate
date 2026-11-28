@@ -10,8 +10,9 @@ PyroGate requires balanced multi-object bounding-box annotations across all 7 ca
 
 | Source | Direct URL | Classes Covered | License | Verification & Usability Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **TACO (Trash Annotations in Context)** | [https://github.com/pedropro/TACO](https://github.com/pedropro/TACO) | `pet_bottle`, `metal_can`, `paper_cardboard` + cluttered backgrounds | `CC BY 4.0` (data), `MIT` (code) | `CONFIRMED` usable. Rich cluttered scenes; map TACO sub-categories cleanly to canonical classes. |
-| **TrashNet** | [https://github.com/garythung/trashnet](https://github.com/garythung/trashnet) | Clean plastic, metal, paper/cardboard | `MIT` (repo) | `CONFIRMED` usable as supplemental clean/augmented samples (avoid overfitting on white backgrounds). |
+| **TACO (Trash Annotations in Context)** | [TACO repository](https://github.com/pedropro/TACO) | Candidate boxes for bottles, cans, and paper/cardboard plus clutter | MIT (code). Check original image rights individually. | `PARTIAL` Official annotations acquired. A clear-plastic label alone cannot establish PET material. |
+| **RecyBat24 v3** | [Zenodo record 15232653](https://zenodo.org/records/15232653) | `li_ion_cell` from cylindrical LIBs, `pouch_battery` from pouch LIBs | CC BY 4.0 (dataset record) | Original-image archive separate from supplied augmentations. Group photos by battery specimen. Prismatic cells are outside ADR-003 and require explicit handling during sample selection. |
+| **TrashNet** | [TrashNet repository](https://github.com/garythung/trashnet) | Clean plastic, metal, paper/cardboard | MIT (repo) | Candidate for supplemental labeling. Image-level classification labels do not supply detection boxes. |
 | **ZeroWaste** | [https://github.com/Dingding99/zerowaste](https://github.com/Dingding99/zerowaste) | Cluttered MRF belt recyclables | `CC BY-NC 4.0` | `CONFIRMED` Non-Commercial only! Use ONLY if strictly non-commercial hackathon evaluation is documented, or omit to preserve clean commercial compatibility (`OQ-008`). |
 | **Roboflow Universe Battery / E-Waste Sets** | [https://universe.roboflow.com/](https://universe.roboflow.com/) | `li_ion_cell`, `pouch_battery`, `vape_device`, `powerbank` | Dataset-specific (`CC BY 4.0`, `CC0`, etc.) | **Audit Required Day 1:** Verify each dataset's exact download URL, license tag, and bounding-box quality before ingestion (`TASK-004`). |
 | **Kaggle Battery Vision Sets** | [https://www.kaggle.com/](https://www.kaggle.com/) | Cylindrical/pouch cells | `CC0` / `CC BY-SA` | **Audit Required Day 1:** Filter out BMS time-series tabular sets; verify image sets actually contain bounding-box labels (`SRC-014`). |
@@ -53,3 +54,22 @@ PyroGate requires balanced multi-object bounding-box annotations across all 7 ca
 - **Versioning:** Store `data/MANIFEST.json` recording dataset source URLs, licenses, image counts per class, and `SHA-256` checksum of split index files (do not commit GBs of raw images into Git; document deterministic download + prep script).
 - **Privacy:** Local prop photos must contain hands/tabletop chute only—no faces, personal IDs, or shipping addresses on cardboard boxes.
 - **Limitations:** Public datasets may under-represent regional Indian vape/powerbank brands; mitigated via small safe local prop set + active-learning JSONL export loop.
+
+## 7. V0.2 acquisition audit · 2026-11-28
+
+| Source | Observed evidence | Remaining work |
+| :--- | :--- | :--- |
+| [RecyBat24 v3](https://zenodo.org/records/15232653) by Acaro Chacón, Lo Scudo, Cappuccino, and Dodaro | Acquired the 262,839,713-byte CC BY 4.0 originals archive and matched Zenodo MD5 `c5d716dd4ebca52c98c8bdbb860e6498`. The audit decoded 2,828 JPEGs and verified 2,871 COCO boxes against image dimensions and category IDs. There are 473 cylindrical, 1,738 pouch, and 660 prismatic boxes. One cylindrical image (`14_2_2_cyl.jpg`) has zero boxes and needs review. | Use the original archive and group by specimen before assigning splits. The upstream train and validation folders share 57 pouch and 22 prismatic specimen IDs. Reuse is restricted to samples with a verified canonical mapping. |
+| [TACO annotations at `70479ad`](https://github.com/pedropro/TACO/blob/70479ad9adc3da971a8ae75ac97eb1026910eec7/data/annotations.json) | The 1,500 image records have 715 blank license fields, 319 marked only `CC`, and 466 marked `ODBL (c) OpenLitterMap & Contributors`. The annotations include COCO boxes for food/drink cans, paper/cardboard categories, and clear/other plastic bottles. | Trace individual image rights and credit, confirm material where it affects the mapping, then collect the verified subset. |
+| [Battery and Vape v1](https://universe.roboflow.com/david-workspace/battery-and-vape/dataset/1) | Catalog advertises CC BY 4.0 and a vape label. The export API returned HTTP 401 without credentials and the version URL returned HTTP 403 from this environment. The public dataset description does not document image provenance or capture groups. | Obtain an authorized export and original-source records, or use team-owned labeled photos of inert props with specimen/session IDs. |
+| [Electronic Waste v5](https://universe.roboflow.com/electronic-waste/electronic-waste-dataset/dataset/5) | Catalog advertises CC BY 4.0 and a `powerbank` class. The export API returned HTTP 401 without credentials and the version URL returned HTTP 403 from this environment. | Obtain an authorized export and original-source records, or use team-owned labeled photos of inert props with specimen/session IDs. |
+
+The next training input is a rights-verified set covering all seven labels, with enough independent specimens for the 70/15/15 split and a held-out set containing cluttered scenes and can hard negatives. Keep source grouping and exact/near-duplicate links across exports before assigning splits. The candidate rows above are acquisition leads and the project does not yet have a complete trainable corpus.
+
+The battery archive had zero byte-identical JPEGs. Whole-image 64-bit dHash at Hamming distance ≤5 flagged 704,873 cross-split pairs out of 1,999,347, so treat those matches as review candidates. Use specimen IDs first and review image similarity around the annotated objects before merging independent specimens. The originals include 29 cylindrical and 59 pouch specimen IDs.
+
+Download `recybat24.tar.gz` from the v3 Zenodo record and run the audit against the downloaded file. The script also verifies the local SHA-256 recorded during acquisition. [Zenodo files and license](https://zenodo.org/records/15232653)
+
+```powershell
+.\.venv-ml\Scripts\python.exe ml/audit_recybat24.py .tools/datasets/RecyBat24-v3-originals.tar.gz
+```

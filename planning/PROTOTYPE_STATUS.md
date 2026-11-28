@@ -8,6 +8,10 @@
 - ESP32 core 3.3.12 compiled successfully (337,871 bytes of flash and 24,744 bytes of static RAM). The C++17 policy test passed with warnings treated as errors. Wokwi CLI 0.29.1 lint passed with the existing DevKitC v4 informational note. The public simulator URL returned HTTP 200.
 - Selected YOLOX-nano at upstream revision `6ddff48` after checking its Apache-2.0 license. The first run will use random initialization. [ADR-007](DECISION_LOG.md#adr-007-object-detector-architecture--open-source-license-alignment)
 - Verified CUDA forward, backward, and optimizer operations on the RTX 5060 Laptop GPU (compute capability 12.0, 8,151 MiB, NVIDIA driver 621.01) using Python 3.12.10 and PyTorch 2.11.0+cu128. The pinned YOLOX trainer imported successfully and `pip check` passed. The local environment reused the exact preinstalled CUDA wheels. [ML setup](../ml/README.md)
+- Acquired and audited CC BY 4.0 RecyBat24 v3 originals (2,828 JPEGs and 2,871 boxes). The upstream split leaks 57 pouch specimens. TACO annotations were acquired for review. Vape and powerbank exports require authenticated access, and rights and grouping remain unverified for those exports and the recyclable subset. [Source audit](DATASET.md#7-v02-acquisition-audit--2026-11-28)
+- Regression passed 31 backend tests, five Playwright tests against an isolated SQLite database, and the frontend production build. Existing services answered both `/livez` checks with HTTP 200 and `/healthz` with HTTP 503. The new `start.ps1` invocation stopped at its port guard because port 8000 was already in use.
+
+**Release status.** Development paused at seven-class dataset acquisition. Training, held-out evaluation, ONNX export and parity, model-backed API and Digital Twin verification, and V0.2 publication are pending. Hazard recall, precision, mAP, false negatives, and CPU P95 latency are unmeasured. Resume by obtaining a rights-verified seven-class corpus and creating specimen-grouped splits.
 
 ## V0.1 release checkpoint
 

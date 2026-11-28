@@ -6,6 +6,8 @@ All significant planning, requirement, architectural, and compliance updates are
 
 - Compiled the relocated standalone ESP32 sketch and verified the controller test and Wokwi lint.
 - Selected Apache-2.0 YOLOX-nano for local training under ADR-007.
+- Verified PyTorch CUDA operations on the RTX 5060 and pinned the Windows ML dependencies.
+- Acquired RecyBat24 originals, validated its detection annotations, and documented specimen leakage and the remaining seven-class data blockers.
 
 ---
 
