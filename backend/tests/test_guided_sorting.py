@@ -96,3 +96,23 @@ def test_virtual_preference_wins_with_a_ready_connected_controller(demo):
     assert execution["receipt"]["servo_deg"] == 0
     assert poll(demo).json()["has_new_command"] is False
     assert demo.get(BASE + "/status").json()["telemetry"]["servo_deg"] == 90
+
+
+def test_sequential_connected_inspections_ready_after_two_second_lease(demo, monkeypatch):
+    now = 10.0
+    monkeypatch.setattr(device, "monotonic", lambda: now)
+    _, first_route = inspection(demo, "hazard")
+    _, second_route = inspection(demo, "blur")
+    assert report(demo).status_code == 200
+    first_exec = demo.post(first_route + "/sorting", headers=OPERATOR_AUTH, json={"mode": "connected"}).json()[0]
+    cmd = poll(demo).json()
+    ack = {"command_id": cmd["command_id"], "seq": cmd["seq"], "result": "ACCEPTED"}
+    assert report(demo, sample_seq=2, last_cmd_seq=cmd["seq"], servo_deg=0,
+                  safety_state="DIVERT_QUARANTINE", acknowledgement=ack).status_code == 200
+    assert demo.post(second_route + "/sorting", headers=OPERATOR_AUTH, json={"mode": "connected"}).status_code == 409
+    now += 2.0
+    assert demo.get(BASE + "/status").json()["command"]["delivery"] == "expired"
+    assert report(demo, sample_seq=3, last_cmd_seq=cmd["seq"], servo_deg=90, safety_state="RESCAN_HOLD").status_code == 200
+    second_exec = demo.post(second_route + "/sorting", headers=OPERATOR_AUTH, json={"mode": "connected"}).json()[0]
+    assert second_exec["command_id"] != first_exec["command_id"]
+    assert poll(demo).json()["cmd"] == "H"

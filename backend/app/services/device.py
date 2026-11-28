@@ -221,7 +221,7 @@ class DeviceBroker:
             now = monotonic()
             command = None
             if self.command:
-                expired = now - self.issued >= TTL_MS
+                expired = now - self.issued >= TTL_MS / 1000
                 delivery = "expired" if expired else "delivered" if self.served else "pending"
                 command = {**self.command, "delivery": delivery}
             return {

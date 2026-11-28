@@ -92,6 +92,7 @@ def test_expiry_disconnect_and_restart(demo, monkeypatch, tmp_path):
     report(demo)
     send(demo)
     monkeypatch.setattr(device, "monotonic", lambda: 12.0)
+    assert demo.get(BASE + "/status").json()["command"]["delivery"] == "expired"
     assert poll(demo).json()["has_new_command"] is False
     monkeypatch.setattr(device, "monotonic", lambda: 16.0)
     assert demo.get(BASE + "/status").json()["connection"] == "disconnected"

@@ -70,6 +70,8 @@ class RequestLimit:
             "/api/v1/device/command": 1024, "/api/v1/device/telemetry": 1024,
         }
         limit = limits.get(scope["path"]) if scope["type"] == "http" and scope["method"] == "POST" else None
+        if limit is None and scope["type"] == "http" and scope["method"] == "POST" and scope["path"].startswith("/api/v1/"):
+            limit = 4096
         if not limit:
             await self.app(scope, receive, send)
             return
