@@ -49,16 +49,16 @@ function App() {
 
       <section className="panel history" id="events" aria-labelledby="history-title">
         <div className="panel-head"><div><span className="eyebrow"><ClipboardList size={15}/> Audit ledger</span><h2 id="history-title">Recent inspections</h2></div>
-          <span className="mono muted" data-testid="upload-count">{metrics ? metrics.upload_events + ' uploads' : '— uploads'}</span></div>
+          <span className="mono muted" data-testid="upload-count">{metrics ? metrics.upload_events + (metrics.upload_events === 1 ? ' upload' : ' uploads') : '— uploads'}</span></div>
         {(historyError || offline) && <p className="muted" role="status">Records may be stale while the ledger is unavailable.</p>}
         {events.length === 0 ? <div className="empty"><ClipboardList size={24}/><p>{metrics ? 'No inspections recorded yet.' : 'Waiting for ledger records.'}</p></div> :
           <div className="table-scroll" tabIndex={0} role="region" aria-label="Recent inspection records">
-            <table><thead><tr>{['Time', 'Source', 'Object', 'Decision', 'Confidence', 'Reason'].map(x => <th key={x} scope="col">{x}</th>)}</tr></thead>
-              <tbody>{events.map(row => <tr key={row.event_id}>
-                <td className="mono"><time dateTime={row.created_at_utc} title={row.created_at_utc}>{new Date(row.created_at_utc).toLocaleString()}</time></td>
-                <td>{source(row)}</td><td>{label(row.top_class)}</td>
-                <td><span className={'pill ' + decisions[row.decision][1]}><i/>{decisions[row.decision][0]}</span></td>
-                <td className="mono">{percent(row.top_conf)}</td><td>{reason(row.reason)}</td>
+            <table role="table"><thead role="rowgroup"><tr role="row">{['Time', 'Source', 'Object', 'Decision', 'Confidence', 'Reason'].map(x => <th key={x} scope="col" role="columnheader">{x}</th>)}</tr></thead>
+              <tbody role="rowgroup">{events.map(row => <tr role="row" key={row.event_id}>
+                <td role="cell" data-label="Time" className="mono"><time dateTime={row.created_at_utc} title={row.created_at_utc}>{new Date(row.created_at_utc).toLocaleString()}</time></td>
+                <td role="cell" data-label="Source">{source(row)}</td><td role="cell" data-label="Object">{label(row.top_class)}</td>
+                <td role="cell" data-label="Decision"><span className={'pill ' + decisions[row.decision][1]}><i/>{decisions[row.decision][0]}</span></td>
+                <td role="cell" data-label="Confidence" className="mono">{percent(row.top_conf)}</td><td role="cell" data-label="Reason">{reason(row.reason)}</td>
               </tr>)}</tbody>
             </table>
           </div>}

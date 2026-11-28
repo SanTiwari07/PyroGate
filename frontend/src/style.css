@@ -113,6 +113,14 @@ td:first-child, td:nth-child(2) { white-space: nowrap; }
   .top nav { display: none; }
   .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .scenario > svg { display: block; }
+  .table-scroll { overflow: visible; }
+  table, tbody { display: block; min-width: 0; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: grid; border-top: 1px solid var(--line); padding-block: 9px; }
+  tbody td { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 6px; border: 0; padding: 3px 0; }
+  tbody td::before { content: attr(data-label); color: var(--muted); font: 650 .72rem Inter, "Segoe UI", sans-serif; }
+  tbody td:first-child, tbody td:nth-child(2) { white-space: normal; }
+  tbody .pill { justify-self: start; }
   .footer { align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
