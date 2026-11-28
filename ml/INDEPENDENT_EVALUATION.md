@@ -1,5 +1,39 @@
 # Frozen E2 independent evaluation
 
+## Focused MVP qualification follow-up · 2026-11-28
+
+The baseline is the complete seven-class Run 2 epoch 3 graph under the quarantine-or-hold upload restriction. Historical internal test measurements at confidence 0.55 and IoU 0.50 are reproduced here from the stored report. The fresh diagnostic run used validation and previously registered challenge photos. No historical holdout images were rerun or used for tuning.
+
+| Class | Historical validation precision / recall | Historical internal test precision / recall |
+| --- | ---: | ---: |
+| `li_ion_cell` | 87.50% / 64.47% | 92.75% / 90.14% |
+| `pouch_battery` | 96.57% / 96.57% | 99.58% / 96.76% |
+| `metal_can` | 91.11% / 75.93% | 97.06% / 92.96% |
+
+Class-aware aggregate supported hazard recall was 95.28% (303/318) on the historical internal test. Can-only quarantine was 4/71 (5.63%) internally versus 9/54 (16.67%) in validation. The internal test's manifest-session bootstrap interval for can quarantine reached 18.46%. Historical bag negatives produced 8/51 quarantines. Some groups in these cohorts are proxies for physical specimens or sessions. [Historical test](evidence/seven-class-holdout.json) · [Historical validation](EXPERIMENT_RESULTS.md)
+
+At the same thresholds, the frozen graph matched 49/67 RecyBat24 validation cylinder boxes and 0/9 Commons boxes. The Commons cylinder stratum contained four images. It also matched 0/42 previously registered CERBEA terminal boxes. Historical internal test cylinders were 64 RecyBat24 and seven Commons boxes, and the archived 64/71 matched count has no source-level breakdown. Source and view sensitivity limit the historical result. These observations do not explain the full split gap or isolate pose, reflections or specimen effects. The earlier two-class E2 graph had the opposite validation-to-test gap and also missed all 42 terminal views. [Focused evidence](evidence/focused-baseline.json) · [E2 error analysis](#cylindrical-validation-error-analysis)
+
+The challenge run verified registered manifest and image hashes, loaded the frozen graph through FastAPI and used the normal image upload endpoint with the blur gate and safety policy. Vape and powerbank rows come from their 14 validation images each. The two reviewed RealWaste candidate rows come from the frozen V2 intake manifest. Other rows use the previously registered E2 cohorts. A can prediction in the last column is a returned score of at least 0.70 on an image, without a box match requirement.
+
+| Challenge | Images | Quarantine | Hold | Recycle | Can predictions ≥0.70 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Vape validation | 14 | 7 | 7 | 0 | 0 |
+| Powerbank validation | 14 | 7 | 7 | 0 | 0 |
+| Prismatic batteries | 21 | 21 | 0 | 0 | 0 |
+| Closed device exteriors | 21 | 9 | 12 | 0 | 2 |
+| Cylindrical terminal views | 42 | 31 | 11 | 0 | 2 |
+| Unlabeled conveyor clutter | 20 | 1 | 19 | 0 | 0 |
+| Reserved RealWaste packaging | 20 | 11 | 9 | 0 | 1 |
+| Screened RealWaste can candidates | 81 | 34 | 47 | 0 | 28 |
+| Other screened RealWaste packaging | 114 | 53 | 61 | 0 | 22 |
+
+All four high-confidence can predictions on closed devices and terminal views held. The 34/81 can-candidate quarantines (41.98%) are a diagnostic nuisance rate on visually screened candidate views with unresolved grouping and no can boxes. Nineteen clutter frames held on blur. The unlabeled clutter gives no ground-truth result for mixed battery-and-can detection or partial occlusion. The closed-device, prismatic and clutter cohorts give route counts only. [Challenge counts and input hashes](evidence/focused-baseline.json)
+
+CPU timing measured the deployed two-thread ONNX adapter on an Intel Core i7-13650HX. Forty evenly spaced frames from the stored validation roster were run three times after five warmups. Preprocessing, inference and postprocessing took 22.09 ms P50 and 25.64 ms P95, with file decode outside the clock. The 3,732,379-byte ONNX graph passed its full checker, and the parity export reproduced the frozen SHA-256 byte for byte.
+
+**Qualification remains open.** The frozen graph can support the experimental demonstration. The independent cylinder evidence, nuisance quarantine, can confusion on battery-containing objects, missing genuine mixed and occluded ground truth, and unresolved redistribution rights preclude a qualified model release. The dedicated model has no training or evaluation results. [Focused dataset profile](FOCUSED_DATA_PROFILE.md)
+
 ## Protocol fixed before inference
 
 - Frozen artifact: pyrogate-battery-alpha-e8-bf988d7f, random-initialized YOLOX-nano, eight epochs, ONNX opset 17, classes in order li_ion_cell and pouch_battery. The [freeze record](evidence/e2-frozen.json) identifies the selected checkpoint, graph, metadata, logs and original data manifest by SHA-256. Verify hashes before and after running. Keep result files separate from the model and E0/E2 evidence.

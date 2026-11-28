@@ -1,5 +1,16 @@
 # PyroGate battery detector recovery
 
+## Focused MVP comparison · 2026-11-28
+
+| Approach | Actual training and disposition |
+| --- | --- |
+| A · Frozen seven-class YOLOX-Nano with restricted demonstration capability | Run 1 completed 45 epochs. Run 2 stopped after eight epochs and selected epoch 3 on validation. The graph and full output head are preserved. Local uploads are restricted to quarantine or hold and continue to report experimental detections. The same checkpoint reproduced the 3,732,379-byte ONNX graph with identical SHA-256. Native/ONNX parity matched 16 retained detections on 14 validation images, with maximum box difference 0.000367 px and maximum confidence difference 0.00000102. |
+| B · Dedicated three-class YOLOX-Nano | Zero training runs, checkpoints or exports. The focused inventory lacks eligible grouped can boxes, genuine mixed scenes and fresh independent specimens. If the data gate clears, use random initialization while the earlier lineage is unresolved and select one bounded run via validation with persisted logs and resumable optimizer checkpoints. |
+
+The lightweight runtime remains YOLOX-Nano. Grounding DINO and OWLv2 remain benchmark-only. No thresholds changed during the focused comparison. [Focused dataset profile](FOCUSED_DATA_PROFILE.md) · [Qualification follow-up](INDEPENDENT_EVALUATION.md#focused-mvp-qualification-follow-up--2026-11-28)
+
+## Historical battery experiments
+
 Measurements at confidence 0.55 and IoU 0.50 unless stated. Recall, precision, misses and false positives in the table count class-agnostic battery localizations. Per-class metrics use class-aware matching. E0 and E2 use specimen-disjoint validation for checkpoint comparison. E1 fits and scores the same small diagnostic sample.
 
 | Experiment | Architecture and initialization | Data / duration | SGD strategy | mAP50 | mAP50–95 | Hazard recall | Precision | FN | FP | CPU P95 | ONNX size | Status |

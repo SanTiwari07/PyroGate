@@ -1,0 +1,250 @@
+{
+  "cylindrical_terminal_challenge": {
+    "terminal": {
+      "boxes": 42,
+      "images": 42,
+      "matched": 0
+    }
+  },
+  "cylindrical_validation_by_source": {
+    "recybat24-v3-trainval": {
+      "boxes": 67,
+      "images": 55,
+      "matched": 49
+    },
+    "web-hazards-commons-v1": {
+      "boxes": 9,
+      "images": 4,
+      "matched": 0
+    }
+  },
+  "external_manifests": {
+    "cerbea_terminal": "1561a989ed5e9f68f507c944ee57b48b8948df3897c8e46deb012af3fd1ca8d0",
+    "mixed_waste_unlabeled": "76331658d2ec12938c5aeb9df87e48b48407bdc4c5a3340b6a7e7b4ad3367233",
+    "realwaste_packaging": "d604363990d954215c380e1e6e2febe130dce387a032a614f3e37df2ba387a77",
+    "recybat_prismatic": "fdcb66988e6a8a794b363ad747c86bb911d4e7d59bae6fa6cdfd5c68cf3bbf41",
+    "xbat_closed_devices": "60a9448d759e90b618ad177eedc5ed68857747f1e63bfe8fd8eddf9b15c93ad2"
+  },
+  "frozen": "7445578a73c5abd83ebf86b677d5e6ccdc2e3dac5b3b666bd1e50447dba45729",
+  "model_bytes": 3732379,
+  "model_failure_probes": {
+    "invalid_graph_matching_digest": {
+      "cmd": "H",
+      "healthz": 503,
+      "livez": 200,
+      "reason": "MODEL_NOT_READY"
+    },
+    "mismatched_digest": {
+      "cmd": "H",
+      "healthz": 503,
+      "livez": 200,
+      "reason": "MODEL_NOT_READY"
+    }
+  },
+  "parity": {
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "matched_detections": 16,
+    "max_box_error_px": 0.0003662109375,
+    "max_confidence_error": 1.0132789611816406e-06,
+    "max_raw_absolute_error": 0.001617431640625,
+    "output_shape": [
+      1,
+      8400,
+      12
+    ],
+    "validation_images": 14
+  },
+  "realwaste_candidate_manifest_sha256": "5b2922e84b3da66acb39751bb214cdfd331a6e7457ef680fe9382f81bc96e405",
+  "upload_challenges": {
+    "cerbea_terminal": {
+      "can_prediction_at_or_above_0_70_by_route": {
+        "H": 2
+      },
+      "images": 42,
+      "images_with_hazard_label_at_0_55": {
+        "pouch_battery": 3,
+        "powerbank": 4
+      },
+      "reasons": {
+        "EXPERIMENTAL_HOLD": 10,
+        "HAZARD:pouch_battery": 3,
+        "HAZARD:powerbank": 4,
+        "NO_OBJECT_DETECTED": 1,
+        "UNCERTAIN_FAIL_SAFE": 24
+      },
+      "routes": {
+        "H": 11,
+        "Q": 31
+      }
+    },
+    "mixed_waste_unlabeled": {
+      "can_prediction_at_or_above_0_70_by_route": {},
+      "images": 20,
+      "images_with_hazard_label_at_0_55": {},
+      "reasons": {
+        "BLUR_QUALITY_FAIL": 19,
+        "UNCERTAIN_FAIL_SAFE": 1
+      },
+      "routes": {
+        "H": 19,
+        "Q": 1
+      }
+    },
+    "powerbank_validation": {
+      "can_prediction_at_or_above_0_70_by_route": {},
+      "images": 14,
+      "images_with_hazard_label_at_0_55": {
+        "powerbank": 5
+      },
+      "reasons": {
+        "BLUR_QUALITY_FAIL": 1,
+        "EXPERIMENTAL_HOLD": 1,
+        "HAZARD:powerbank": 5,
+        "NO_OBJECT_DETECTED": 5,
+        "UNCERTAIN_FAIL_SAFE": 2
+      },
+      "routes": {
+        "H": 7,
+        "Q": 7
+      }
+    },
+    "realwaste_can_candidates": {
+      "can_prediction_at_or_above_0_70_by_route": {
+        "H": 26,
+        "Q": 2
+      },
+      "images": 81,
+      "images_with_hazard_label_at_0_55": {
+        "pouch_battery": 1,
+        "powerbank": 3,
+        "vape_device": 2
+      },
+      "reasons": {
+        "EXPERIMENTAL_HOLD": 39,
+        "HAZARD:pouch_battery": 1,
+        "HAZARD:powerbank": 2,
+        "HAZARD:vape_device": 2,
+        "NO_OBJECT_DETECTED": 8,
+        "UNCERTAIN_FAIL_SAFE": 29
+      },
+      "routes": {
+        "H": 47,
+        "Q": 34
+      }
+    },
+    "realwaste_other_screened_packaging": {
+      "can_prediction_at_or_above_0_70_by_route": {
+        "H": 21,
+        "Q": 1
+      },
+      "images": 114,
+      "images_with_hazard_label_at_0_55": {
+        "li_ion_cell": 2,
+        "pouch_battery": 4,
+        "powerbank": 3
+      },
+      "reasons": {
+        "EXPERIMENTAL_HOLD": 45,
+        "HAZARD:li_ion_cell": 2,
+        "HAZARD:pouch_battery": 4,
+        "HAZARD:powerbank": 3,
+        "NO_OBJECT_DETECTED": 16,
+        "UNCERTAIN_FAIL_SAFE": 44
+      },
+      "routes": {
+        "H": 61,
+        "Q": 53
+      }
+    },
+    "realwaste_packaging": {
+      "can_prediction_at_or_above_0_70_by_route": {
+        "H": 1
+      },
+      "images": 20,
+      "images_with_hazard_label_at_0_55": {
+        "pouch_battery": 1,
+        "vape_device": 1
+      },
+      "reasons": {
+        "EXPERIMENTAL_HOLD": 4,
+        "HAZARD:pouch_battery": 1,
+        "HAZARD:vape_device": 1,
+        "NO_OBJECT_DETECTED": 5,
+        "UNCERTAIN_FAIL_SAFE": 9
+      },
+      "routes": {
+        "H": 9,
+        "Q": 11
+      }
+    },
+    "recybat_prismatic": {
+      "can_prediction_at_or_above_0_70_by_route": {},
+      "images": 21,
+      "images_with_hazard_label_at_0_55": {
+        "li_ion_cell": 1,
+        "pouch_battery": 20
+      },
+      "reasons": {
+        "HAZARD:li_ion_cell": 1,
+        "HAZARD:pouch_battery": 19,
+        "UNCERTAIN_FAIL_SAFE": 1
+      },
+      "routes": {
+        "Q": 21
+      }
+    },
+    "vape_validation": {
+      "can_prediction_at_or_above_0_70_by_route": {},
+      "images": 14,
+      "images_with_hazard_label_at_0_55": {
+        "powerbank": 1,
+        "vape_device": 1
+      },
+      "reasons": {
+        "EXPERIMENTAL_HOLD": 2,
+        "HAZARD:powerbank": 1,
+        "HAZARD:vape_device": 1,
+        "NO_OBJECT_DETECTED": 5,
+        "UNCERTAIN_FAIL_SAFE": 5
+      },
+      "routes": {
+        "H": 7,
+        "Q": 7
+      }
+    },
+    "xbat_closed_devices": {
+      "can_prediction_at_or_above_0_70_by_route": {
+        "H": 2
+      },
+      "images": 21,
+      "images_with_hazard_label_at_0_55": {
+        "pouch_battery": 2,
+        "powerbank": 4
+      },
+      "reasons": {
+        "EXPERIMENTAL_HOLD": 3,
+        "HAZARD:pouch_battery": 2,
+        "HAZARD:powerbank": 4,
+        "NO_OBJECT_DETECTED": 9,
+        "UNCERTAIN_FAIL_SAFE": 3
+      },
+      "routes": {
+        "H": 12,
+        "Q": 9
+      }
+    }
+  },
+  "validation_cpu_adapter": {
+    "cpu_threads": 2,
+    "images": 40,
+    "p50_ms": 22.09,
+    "p95_ms": 25.64,
+    "timed_calls": 120
+  },
+  "validation_manifest_sha256": "82fd471e17ac9fbb48bef640cac36d3bf59d2a67fb0383239322d13f461270fd"
+}
