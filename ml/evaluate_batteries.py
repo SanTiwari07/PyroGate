@@ -19,9 +19,9 @@ if __name__ == "__main__":
     parser.add_argument("--split", choices=("val", "test"), default="test")
     parser.add_argument("--confidence", type=float, default=0.55)
     args = parser.parse_args()
-    if not 0.25 <= args.confidence <= 1:
-        parser.error("Confidence must be between 0.25 and 1")
-    manifest = validate(args.dataset)
+    if not 0.001 <= args.confidence <= 1:
+        parser.error("Confidence must be between 0.001 and 1")
+    manifest = validate(args.dataset, splits=(args.split,))
     graph = args.model / "model.onnx"
     metadata = json.loads((args.model / "metadata.json").read_text(encoding="utf-8"))
     if (sha256(graph) != metadata["onnx_sha256"]

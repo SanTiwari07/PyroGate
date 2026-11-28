@@ -23,7 +23,7 @@ def cpu_session(path):
 
 
 def export(data, checkpoint_path, directory):
-    manifest = validate(data)
+    manifest = validate(data, splits=("val",))
     manifest_hash = sha256(data / "MANIFEST.json")
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
     if checkpoint["plan"]["manifest_sha256"] != manifest_hash or checkpoint["epoch"] < 1:

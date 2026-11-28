@@ -154,10 +154,11 @@ def emit(data_by_source, samples, assignments, output):
     return stats
 
 
-def validate(output):
+def validate(output, splits=("train", "val", "test")):
     manifest = json.loads((output / "MANIFEST.json").read_text(encoding="utf-8"))
     specimens, hashes = {}, {}
-    for split, info in manifest["splits"].items():
+    for split in splits:
+        info = manifest["splits"][split]
         annotations = output / "annotations" / f"instances_{split}2017.json"
         coco = json.loads(annotations.read_text(encoding="utf-8"))
         if sha256(annotations) != info["annotation_sha256"] or len(coco["images"]) != info["images"]:

@@ -106,3 +106,8 @@ All major architectural choices and resolutions of contradictions found in `Pyro
 - Use YOLOX native BGR float32 0–255 input with top-left aspect-preserving resize and padding value 114 for this experiment. Use a static 640 × 640 input and decoded center boxes, objectness and class probabilities. Match these settings during export, evaluation and serving.
 - Apply ADR-002 to reported hazards and uncertainty. An empty result or unsupported object remains on hold. Reject outputs outside the declared classes and enforce hold if a live battery-only decision would otherwise permit recycling. Labeled manual fixtures continue to exercise all three actuator positions independently.
 - Evaluate the experiment on a specimen-separated RecyBat24 subset. The source setup does not measure performance on a mixed recycling stream.
+
+## ADR-012 · Recovery experiments and pretrained weights
+
+- Retain random initialization for E2. An upstream license declaration for the exact official YOLOX-Nano checkpoint and derived weights remains unresolved, so E3 is deferred.
+- Preserve the original training plan and historical holdout. E2 starts in a separate run and changes gradient clipping alone. Validation determines checkpoint selection and diagnostic thresholds. ADR-002, the production operating threshold and the battery-only scope remain in force.

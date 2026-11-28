@@ -38,10 +38,26 @@ def iou(a, b):
     return overlap / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - overlap)
 
 
-def evaluate(data, split, predict, threshold=0.55):
+def match_predictions(truth, predictions, class_aware=False):
+    """Match each box once, highest-confidence prediction first, at IoU ≥ 0.5."""
+    counts = Counter()
+    remaining = dict(enumerate(truth))
+    for category, _, box in sorted(predictions, key=lambda detection: -detection[1]):
+        overlap, index = max(
+            ((iou(box, target), index) for index, (label, target) in remaining.items()
+             if not class_aware or label == category), default=(0.0, -1),
+        )
+        label = remaining.pop(index)[0] if overlap >= 0.5 else "background"
+        counts[label, category] += 1
+    for label, _ in remaining.values():
+        counts[label, "background"] += 1
+    return counts
+
+
+def evaluate(data, split, predict, threshold=0.55, observe=None):
     coco = COCO(str(data / "annotations" / f"instances_{split}2017.json"))
     results, times = [], []
-    confusion = Counter()
+    confusion, class_matches = Counter(), Counter()
     for image_id, record in coco.imgs.items():
         bgr = cv2.imread(str(data / f"{split}2017" / record["file_name"]))
         if bgr is None:
@@ -53,21 +69,18 @@ def evaluate(data, split, predict, threshold=0.55):
         operating = decode(raw, len(EXPERIMENTAL_CLASSES), ratio, width, height, floor=0.25)
         times.append((perf_counter() - start) * 1000)
         detections = decode(raw, len(EXPERIMENTAL_CLASSES), ratio, width, height, floor=0.001)
-        available = {}
+        expected = []
         for annotation in coco.imgToAnns[image_id]:
             x, y, w, h = annotation["bbox"]
-            available[annotation["id"]] = (annotation["category_id"], (x, y, x + w, y + h))
+            expected.append((annotation["category_id"], (x, y, x + w, y + h)))
+        if observe is not None:
+            observe(record, bgr, expected, detections)
         for cls, score, (x1, y1, x2, y2) in detections:
             results.append({"image_id": image_id, "category_id": cls, "score": score,
                             "bbox": [x1, y1, x2 - x1, y2 - y1]})
-        for cls, score, box in operating:
-            if score < threshold:
-                continue
-            overlap, key = max(((iou(box, target), key) for key, (_, target) in available.items()), default=(0, -1))
-            truth = available.pop(key)[0] if overlap >= 0.5 else "background"
-            confusion[truth, cls] += 1
-        for truth, _ in available.values():
-            confusion[truth, "background"] += 1
+        selected = [row for row in (operating if threshold >= 0.25 else detections) if row[1] >= threshold]
+        confusion.update(match_predictions(expected, selected))
+        class_matches.update(match_predictions(expected, selected, class_aware=True))
 
     ap50, ap = 0.0, 0.0
     if results:
@@ -79,9 +92,9 @@ def evaluate(data, split, predict, threshold=0.55):
     per_class = {}
     n = len(EXPERIMENTAL_CLASSES)
     for cls, label in enumerate(EXPERIMENTAL_CLASSES):
-        tp = confusion[cls, cls]
-        fp = sum(value for (truth, pred), value in confusion.items() if pred == cls and truth != cls)
-        fn = sum(value for (truth, pred), value in confusion.items() if truth == cls and pred != cls)
+        tp = class_matches[cls, cls]
+        fp = class_matches["background", cls]
+        fn = class_matches[cls, "background"]
         per_class[label] = {"precision": tp / (tp + fp) if tp + fp else None,
                             "recall": tp / (tp + fn) if tp + fn else None, "tp": tp, "fp": fp, "fn": fn}
     localized = sum(v for (t, p), v in confusion.items() if t != "background" and p != "background")
