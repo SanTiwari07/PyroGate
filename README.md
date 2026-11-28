@@ -235,4 +235,4 @@ Next qualification work is a properly licensed focused dataset, independent spec
 
 ## Authors and licensing
 
-Created by Sanskar Tiwari, Kanishka Salgude and Shambhavi Patil. Historical compliance and provenance records remain in `planning/`. No repository-wide license file is currently present; public source availability does not by itself grant an open-source license. Model and dataset redistribution require separate rights review under ADR-007. Upstream dependencies retain their own licenses.
+Created by Sanskar Tiwari and Shambhavi Patil. Historical compliance and provenance records remain in `planning/`. No repository-wide license file is currently present; public source availability does not by itself grant an open-source license. Model and dataset redistribution require separate rights review under ADR-007. Upstream dependencies retain their own licenses.

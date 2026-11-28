@@ -1,6 +1,6 @@
 name: PyroGate standalone safety walkthrough
 version: 1
-author: Sanskar Tiwari, Kanishka Salgude, and Shambhavi Patil
+author: Sanskar Tiwari and Shambhavi Patil
 steps:
   - wait-serial: '"event":"BOOT","mode":"STANDALONE","state":"IDLE","servo_deg":90'
   - delay: 250ms
