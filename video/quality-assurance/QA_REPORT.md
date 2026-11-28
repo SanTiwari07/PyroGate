@@ -8,7 +8,7 @@
 
 | Deliverable | Resolution / Aspect | Frame Rate | Duration | Video / Audio Codecs | Integrated Loudness | True Peak | Decode & Black Check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `video/exports/demo/pyrogate-product-demo.mp4` | `1920x1080` (`16:9`) | `30 fps` (`8865` frames) | `295.51 s` (`04:55.5`, `1.18x` pacing) | `H.264` + `AAC 48 kHz stereo` + `mov_text` (`eng`) + 8 chapters | `-14.0 LUFS` (`LRA 1.3 LU`) | `-3.7 dBFS` | 0 decode errors, 0 black frames |
+| `video/exports/demo/pyrogate-product-demo.mp4` | `1920x1080` (`16:9`) | `30 fps` (`8889` frames) | `296.30 s` (`04:56.3`, `1.14x` pacing) | `H.264` + `AAC 48 kHz stereo` + `mov_text` (`eng`) + 8 chapters | `-14.0 LUFS` (`LRA 1.8 LU`) | `-3.6 dBFS` | 0 decode errors, 0 black frames |
 | `video/exports/reel/pyrogate-reel.mp4` | `1080x1920` (`9:16`) | `30 fps` (`1628` frames) | `54.29 s` (target `50-55 s`) | `H.264` + `AAC 48 kHz stereo` (burned ASS captions) | `-14.0 LUFS` (`LRA 1.8 LU`) | `-3.8 dBFS` | 0 decode errors, 0 black frames |
 | `video/exports/demo/youtube-thumbnail.png` | `1280x720` (`16:9`) | Still PNG | — | Verified | — | — | Clean documentary editorial composition |
 | `video/exports/reel/instagram-reel-cover.png` | `1080x1920` (`9:16`) | Still PNG | — | Verified | — | — | Clean Shorts/Reels safe-zone layout |
@@ -23,7 +23,7 @@
    - Preserved required photo, dataset, and music attributions unobtrusively on still/documentary scenes and in full on the Demo endcard credits and Reel CTA frame.
 
 2. **Demo Pacing Under 5 Minutes (`timeline_utils.py`, `build_demo.py`, `render_scenes_batch.py`):**
-   - Applied pitch-preserving `atempo=1.18` scaling across all 24 NarraReel narration segments, internal mid-segment visual split points, chapter markers, soft `mov_text` SRT captions, and HTML scene durations (`295.51 s` = `04:55.5`).
+   - Applied pitch-preserving `atempo=1.14` scaling keyed per unique segment ID across all 24 NarraReel narration segments (`24/24` unique SHA-256 WAVs), internal mid-segment visual split points, chapter markers, soft `mov_text` SRT captions, and HTML scene durations (`296.30 s` = `04:56.3`).
 
 3. **Vertical Reel Layout & Burned-In Caption Safe Zone (`build_captions.py`, `build_reel.py`, `render_overlays.mjs`):**
    - Moved ASS captions into `MarginV=395` (`MarginL=68`, `MarginR=160`) with crisp Graphite box backing (`BorderStyle=3`), clear of both top/bottom Reels/Shorts UI overlays and right-edge buttons.

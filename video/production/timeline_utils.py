@@ -15,7 +15,7 @@ FONTS_DIR = VIDEO_DIR / "assets" / "branding" / "fonts"
 CACHE_DIR = VIDEO_DIR / "production" / "cache"
 
 # Pacing speed factor for Demo (< 5:00 runtime while keeping pitch via FFmpeg atempo).
-DEMO_SPEED = 1.18
+DEMO_SPEED = 1.14
 
 
 def run_cmd(cmd: list[str], *, check: bool = True, capture: bool = False) -> subprocess.CompletedProcess:
@@ -43,8 +43,9 @@ def _prepare_sped_asset(item: dict, speed: float) -> tuple[Path, Path, float]:
     tag = f"{speed:.3f}".replace(".", "_")
     speed_dir = CACHE_DIR / f"audio_{tag}x"
     speed_dir.mkdir(parents=True, exist_ok=True)
-    out_wav = speed_dir / src_wav.name
-    out_words = speed_dir / src_words.name
+    seg_id = str(item["id"])
+    out_wav = speed_dir / f"{seg_id}.wav"
+    out_words = speed_dir / f"{seg_id}.words.json"
 
     src_dur = float(item["duration"])
     if not out_wav.exists() or out_wav.stat().st_size == 0:

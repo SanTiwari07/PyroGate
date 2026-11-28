@@ -41,16 +41,16 @@ Music: "Placid Ambient" by MusicLFiles (CC BY 4.0) via Wikimedia Commons.
 See video/licensing/ASSET_ATTRIBUTION_REGISTER.md for full photo and dataset attributions.
 ```
 
-### Video Chapter Timestamps (Video 1 · `04:55`)
+### Video Chapter Timestamps (Video 1 · `04:56`)
 ```text
 00:00 The problem
-00:25 The missing safety layer
-00:49 Introducing PyroGate
-01:14 Complete application walkthrough
-02:27 Hardware in action
-03:16 How the system works
-03:53 What makes PyroGate different
-04:30 Future vision & conclusion
+00:22 The missing safety layer
+00:44 Introducing PyroGate
+01:07 Complete application walkthrough
+02:10 Hardware in action
+03:00 How the system works
+03:36 What makes PyroGate different
+04:24 Future vision & conclusion
 ```
 
 ### Instagram Reel / YouTube Short Caption (Video 2)

@@ -1,10 +1,10 @@
 # PyroGate Product Demo — Chapters
 
-00:00 Ch 1: The problem (0.00s - 24.66s)
-00:25 Ch 2: The missing safety layer (24.66s - 49.32s)
-00:49 Ch 3: Introducing PyroGate (49.32s - 73.98s)
-01:14 Ch 4: Complete application walkthrough (73.98s - 147.39s)
-02:27 Ch 5: Hardware in action (147.39s - 196.42s)
-03:16 Ch 6: How the system works (196.42s - 233.27s)
-03:53 Ch 7: What makes PyroGate different (233.27s - 270.12s)
-04:30 Ch 8: Future vision & conclusion (270.12s - 295.51s)
+00:00 Ch 1: The problem (0.00s - 21.90s)
+00:22 Ch 2: The missing safety layer (21.90s - 44.18s)
+00:44 Ch 3: Introducing PyroGate (44.18s - 66.84s)
+01:07 Ch 4: Complete application walkthrough (66.84s - 129.57s)
+02:10 Ch 5: Hardware in action (129.57s - 180.01s)
+03:00 Ch 6: How the system works (180.01s - 216.33s)
+03:36 Ch 7: What makes PyroGate different (216.33s - 263.81s)
+04:24 Ch 8: Future vision & conclusion (263.81s - 296.29s)
