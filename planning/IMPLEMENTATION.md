@@ -7,7 +7,7 @@ This is the central engineering execution guide for developers and AI coding age
 ## Phase 1: Workspace, Clean-Room Repo & Environment Setup
 
 ### `TASK-001`: Initialize Clean-Room Git Repository & Directory Scaffold
-- **Objective:** Establish brand-new Git history complying with `HC-001` / `HC-002` and directory layout (`backend/`, `frontend/`, `ml/`, `simulation/shared_core/`, `simulation/wokwi/`, `docs/`).
+- **Objective:** Establish brand-new Git history complying with `HC-001` / `HC-002` and directory layout (`backend/`, `frontend/`, `ml/`, `wokwi/PyroGate/`, `wokwi/PyroGate/`, `docs/`).
 - **Steps:** (1) Verify human Git author config; (2) Create `.gitignore`, `LICENSE` (aligned with `ADR-007`), `THIRD_PARTY_NOTICES.md`, root `README.md`; (3) Scaffold empty subproject folders.
 - **Dependencies:** `OQ-007` (`ADR-007` license decision).
 - **Relevant Files:** `.gitignore`, `LICENSE`, `README.md`, `THIRD_PARTY_NOTICES.md`.
@@ -84,22 +84,22 @@ This is the central engineering execution guide for developers and AI coding age
 
 ## Phase 4: Embedded Firmware & Wokwi Hardware Simulation
 
-### `TASK-009`: Shared C++ Policy Core (`simulation/shared_core/`)
+### `TASK-009`: Shared C++ Policy Core (`wokwi/PyroGate/`)
 - **Objective:** Implement `pyrogate_policy.h` / `.cpp` covering states, `Q/R/H/E/X/P` validation, `seq` + `ttl_ms` checks, E-Stop latch, and `2500 ms` watchdog.
 - **Dependencies:** `TASK-002`.
 - **Priority / Effort:** `P0` / `3h`.
 - **Acceptance Criteria / Tests:** `AC-014` / `STC-001..STC-008`.
 
 ### `TASK-010`: Wokwi ESP32 Circuit (`diagram.json`) & Firmware (`sketch.ino`)
-- **Objective:** Build interactive Wokwi project (`simulation/wokwi/`) with ESP32 DevKitC v4, HC-SR04, Servo, Red/Green/Yellow LEDs, Buzzer, E-Stop button, SSD1306 OLED, `Wokwi-GUEST` HTTPS polling + Serial fallback.
+- **Objective:** Build interactive Wokwi project (`wokwi/PyroGate/`) with ESP32 DevKitC v4, HC-SR04, Servo, Red/Green/Yellow LEDs, Buzzer, E-Stop button, SSD1306 OLED, `Wokwi-GUEST` HTTPS polling + Serial fallback.
 - **Steps:** Author `diagram.json`, `libraries.txt`, `wokwi.toml`, `sketch.ino`, `README.md`; compile cleanly with `arduino-cli`; publish public Wokwi URL.
 - **Dependencies:** `TASK-009`, `TASK-008`.
 - **Priority / Effort:** `P0` / `5h`.
 - **Acceptance Criteria / Tests:** `AC-015`, `AC-016` / `STC-001..STC-016`.
 - **Failures & Fallback:** `Wokwi-GUEST` HTTPS latency exceeds 2.5s → firmware auto-switches to Standalone Interactive Mode (`OLED: STANDALONE`), zero fake sync.
 
-### `TASK-011`: Automated Wokwi CLI Scenario Suite (`simulation/wokwi/scenarios/`)
-- **Objective:** Author YAML test scenarios for all 8 mandatory scenarios and execute via `wokwi-cli --scenario`, capturing logs/screenshots into `simulation/wokwi/evidence/`.
+### `TASK-011`: Automated Wokwi CLI Scenario Suite (`wokwi/PyroGate/scenarios/`)
+- **Objective:** Author YAML test scenarios for all 8 mandatory scenarios and execute via `wokwi-cli --scenario`, capturing logs/screenshots into `wokwi/PyroGate/evidence/`.
 - **Dependencies:** `TASK-010`.
 - **Priority / Effort:** `P0` / `3h`.
 - **Acceptance Criteria / Tests:** `AC-017` / `STC-001..STC-008`.

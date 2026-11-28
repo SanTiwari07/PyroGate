@@ -11,7 +11,7 @@ The PyroGate software system provides real-time optical hazard perception, deter
 ### Inside Software Boundary
 - Web Client (React 19 + TypeScript + Vite SPA): camera/upload capture, live bounding-box overlay, Recharts telemetry, SVG Digital Twin, Hardware Simulation status panel, Quarantine Review Queue, optional Chrome Web Serial bridge.
 - API & Inference Server (FastAPI + Python 3.11/3.12): image validation, OpenCV Laplacian blur computation, ONNX Runtime CPU inference, deterministic safety state machine, SQLite audit persistence, device command/telemetry broker, YOLO/JSONL & CSV export.
-- Embedded Firmware (`simulation/wokwi/` & shared core): ESP32/Arduino C++ non-blocking loop handling HC-SR04 polling, servo PWM actuation, LEDs/buzzer, OLED display, E-Stop interrupt/debounce, 2500 ms watchdog, and Wi-Fi HTTPS / Serial command handling.
+- Embedded Firmware (`wokwi/PyroGate/` & shared core): ESP32/Arduino C++ non-blocking loop handling HC-SR04 polling, servo PWM actuation, LEDs/buzzer, OLED display, E-Stop interrupt/debounce, 2500 ms watchdog, and Wi-Fi HTTPS / Serial command handling.
 
 ### Outside Software Boundary
 - Physical chute fabrication, fire suppression sprinklers, X-ray/CT imaging hardware, cloud GPU clusters, and external LLM APIs (explicitly excluded at runtime).

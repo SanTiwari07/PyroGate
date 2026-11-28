@@ -87,3 +87,12 @@ All major architectural choices and resolutions of contradictions found in `Pyro
   3. Substitute proprietary `Wise Sans` with open-source `Inter` (`900` Black) / `Manrope` (`800` ExtraBold) under `OFL-1.1`, and add `JetBrains Mono` (`tabular-nums`) for telemetry/hashes.
   4. Replace Wise's `currency-converter-card` with PyroGate's split-hero `ChuteInspectorCard` (live AI + SVG Digital Twin) and add `1px solid #d4d9d1` structural hairlines inside dense operational tables.
 - **Documents Affected:** `DESIGN.md`, `FRONTEND.md`, `TECH_STACK.md`, `DEMO.md`, `CHANGELOG.md`.
+
+---
+
+## `ADR-010`: Local V0.1 contracts and standalone ESP32
+
+- **Date** 2026-11-28. **Status** Accepted for V0.1.
+- The existing `wokwi/PyroGate/` export is canonical. It contains the ESP32 sketch, header-only policy, circuit, and build script. The simulator uses serial controls. HTTPS polling, remote telemetry, and public hosting follow later.
+- `POST /api/v1/scenarios` supplies labeled fixtures through the same decision policy and ledger as uploads. `GET /livez` reports local service availability while `GET /healthz` retains the model-readiness contract.
+- The V0.1 ledger stores canonical event JSON and SHA-256 links with indexed decision metadata. Review and device tables, CSV and JSONL exports, stream voting, and metrics that require ground truth or cost assumptions remain deferred. See the [V0.1 API profile](API_SPECIFICATION.md#5-v01-local-prototype-profile).

@@ -18,7 +18,7 @@
 | `SCP-04` | SQLite append-only SHA-256 audit ledger (`/events`, `/metrics`) + avoided-risk calc | 5h | `SCP-03` | High (Impact 35% + Data integrity) | Low | Loses quantitative MRF insurance wedge & auditability. |
 | `SCP-05` | React 19 + Vite + Recharts UI: webcam/upload view, bounding boxes, mode badges | 8h | `SCP-03` | Critical (Demo Clarity 15–20%) | Medium | Remote judges cannot test live AI easily. |
 | `SCP-06` | Interactive Browser SVG Chute Digital Twin (`0°`/`90°`/`180°` + telemetry) | 4h | `SCP-05` | Critical (Feasibility 25%) | Low | Remote judges have no chute visualization without hardware. |
-| `SCP-07` | Wokwi ESP32 Simulation (`simulation/wokwi/`): 8 scenarios, circuit, firmware, Hardware Sim dashboard panel, public URL | 8h | `SCP-03`, `SCP-05` | Critical (Mandatory requirement + Hardware credibility) | Medium | Violates Section 11 mandatory Wokwi deliverable. |
+| `SCP-07` | Wokwi ESP32 Simulation (`wokwi/PyroGate/`): 8 scenarios, circuit, firmware, Hardware Sim dashboard panel, public URL | 8h | `SCP-03`, `SCP-05` | Critical (Mandatory requirement + Hardware credibility) | Medium | Violates Section 11 mandatory Wokwi deliverable. |
 | `SCP-08` | Public Cloud Deployment (Vercel + Render/HF/Deployxa) + `/healthz` + `pytest` + `wokwi-cli` tests | 4h | `SCP-01..07` | Critical (Submission gate) | Medium | Broken/localhost demo fails remote judging. |
 | `SCP-09` | 2–3 min Demo Video + Devpost Write-up + README with measured metrics | 4h | `SCP-08` | Critical (Eligibility gate) | Low | **Automatic ineligibility** without video/public repo. |
 

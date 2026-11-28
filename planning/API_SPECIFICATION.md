@@ -170,3 +170,14 @@
   - Host → MCU: `Q`, `R`, `H`, `E`, `X`, `P` (1-byte ASCII command + `\n`).
   - MCU → Host: JSON line `{"event":"DROP_DETECTED","distance_cm":12.1,"state":"IDLE"}` or `{"event":"STATE_CHANGE","state":"DIVERT_QUARANTINE","servo_deg":0,"estop":false}`.
 - **Digital Twin Contract (Frontend State):** Mirrors identical `decision`, `servo_deg` (`0`/`90`/`180`), `safety_state`, and `reason` enums directly from `API-002` and `API-009`.
+
+---
+
+## 5. V0.1 Local Prototype Profile
+
+- `GET /livez` reuses the health payload and returns 200 when the API and ledger are accessible, including while `onnx_ready=false`. The canonical `GET /healthz` returns 503 until the ledger and model are ready.
+- `POST /api/v1/scenarios` accepts `{"scenario":"clean"}`. Supported IDs are `clean`, `hazard`, `uncertain`, `blur`, `empty`, `mixed`, and `low_confidence`. The response uses the inspection event shape with `source_mode="SAMPLE_PRESET"`, a `scenario` field, and no fixture bounding boxes.
+- `POST /api/v1/inspect` handles still uploads. Decoded sharp inputs that reach an unavailable detector return a logged `MODEL_NOT_READY` / 90° hold. `SAMPLE_PRESET` is served through the scenario endpoint. Stream and webcam modes return a structured 422 until temporal voting is implemented.
+- Both inspection responses include `safety_state`, `top_class`, and `top_conf`. `command_seq` is null while the device broker is deferred. History returns the same event records.
+- Metrics expose `total_scanned`, `quarantined_count`, `recycled_count`, `rescan_hold_count`, `test_events`, and `upload_events`. All counts come from the local ledger. Purity, modeled savings, and latency percentiles remain deferred.
+- The local profile exposes API-001 through API-004 plus the two local additions above. Review, exports, device endpoints, and deployment rate limits are deferred.

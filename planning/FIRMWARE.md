@@ -2,11 +2,7 @@
 
 ## 1. Shared Firmware Core Strategy
 
-To avoid duplicating safety state-machine logic between the Wokwi ESP32 simulation and optional physical Arduino/ESP32 hardware, PyroGate isolates platform-independent logic into `simulation/shared_core/`:
-
-- `pyrogate_policy.h` / `pyrogate_policy.cpp`: Pure C++11 deterministic state machine, command validator (`Q`, `R`, `H`, `E`, `X`, `P`), sequence deduplication, TTL expiry check, and `2500 ms` watchdog timer logic.
-- `simulation/wokwi/sketch.ino`: ESP32 Hardware Abstraction Layer (HAL) wiring `ESP32Servo`, `WiFi` (`Wokwi-GUEST`), `HTTPClient`, `Adafruit_SSD1306`, `HC-SR04`, LEDs, buzzer, and `btn_estop` into `PyroGateController`.
-- Optional physical Arduino Uno sketch (if needed for P1 USB Web Serial): thin Uno HAL calling the exact same `pyrogate_policy.cpp`!
+The V0.1 project lives in `wokwi/PyroGate/`. Its header-only `pyrogate_policy.h` contains the platform-independent controller, command validation, state-to-output mapping, E-stop latch, and watchdog. `sketch.ino` adapts it to ESP32 GPIO, ultrasonic interrupts, servo PWM, buzzer, OLED, and Serial Monitor. The same controller can support a future physical HAL. Wi-Fi transport remains a later milestone.
 
 ---
 
@@ -14,8 +10,8 @@ To avoid duplicating safety state-machine logic between the Wokwi ESP32 simulati
 
 | Module | Responsibility |
 | :--- | :--- |
-| `PyroGateController` (`shared_core`) | Holds `SafetyState`, `servoDeg`, `lastValidCommMs`, `lastSeq`, `estopLatched`; executes `step(nowMs, distanceCm, estopPressed)` and `applyCommand(cmd, seq, ageMs, ttlMs)`. |
-| `UltrasonicDriver` | Non-blocking periodic HC-SR04 ping every `120 ms` (`pulseIn` capped at `25000 us` timeout so loop never stalls!). |
+| `Controller` (`pyrogate_policy.h`) | Tracks safety state, accepted sequence, communication timer, and actuation dwell. Separates periodic updates from command application. |
+| `UltrasonicDriver` | Non-blocking periodic HC-SR04 ping every `120 ms` with interrupt-driven echo capture and a `25000 us` timeout. |
 | `ActuatorHAL` | Maps `SafetyState` to physical/virtual outputs (Servo angle, Red/Green/Yellow LEDs, Buzzer tone pattern, SSD1306 OLED). |
 | `SerialTransport` | Reads newline-delimited 1-byte (`Q`/`R`/`H`/`E`/`X`/`P`) or JSON commands at `115200` baud; emits structured JSON event telemetry. |
 | `WifiSyncTransport` (ESP32) | Connects to `Wokwi-GUEST` (or configurable SSID via build flags), polls `/api/v1/device/command` every `500 ms` when enabled, posts `/api/v1/device/telemetry` on state change or every `2000 ms`. |
@@ -63,10 +59,8 @@ To avoid duplicating safety state-machine logic between the Wokwi ESP32 simulati
 
 ## 6. Build & Compilation Instructions
 
-### Using Arduino CLI (Reproducible Headless Build for `wokwi-cli`)
-```bash
-arduino-cli core install esp32:esp32
-arduino-cli lib install "ESP32Servo" "ArduinoJson" "Adafruit SSD1306" "Adafruit GFX Library"
-arduino-cli compile --fqbn esp32:esp32:esp32 --build-path simulation/wokwi/build simulation/wokwi
-```
-`wokwi.toml` points `firmware` and `elf` to `simulation/wokwi/build/wokwi.ino.bin` and `.elf` so `wokwi-cli` executes the exact compiled artifact.
+Run the PowerShell build from the repository root with Arduino CLI and the documented ESP32 core and libraries installed.
+
+`pwsh -NoProfile -File .\wokwi\PyroGate\build.ps1`
+
+See the [Wokwi guide](../wokwi/PyroGate/README.md) for the exact dependencies and simulator launch instructions.

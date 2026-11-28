@@ -23,7 +23,7 @@
 
 - [ ] **Deployed Live App (`NFR-003`):** Public Vercel frontend + Dockerized backend URLs verified in incognito with `0` `localhost` calls and `/healthz` returning `200 OK`.
 - [ ] **Public Wokwi Simulation (`§11.10`):** Public Wokwi ESP32 project URL opens and runs in anonymous browser; dashboard **"Open Interactive Hardware Simulation"** link verified.
-- [ ] **All 8 Simulation Scenarios Tested (`AC-016`):** Evidence logs and screenshots committed in `simulation/wokwi/evidence/`.
+- [ ] **All 8 Simulation Scenarios Tested (`AC-016`):** Evidence logs and screenshots committed in `wokwi/PyroGate/evidence/`.
 - [ ] **Software Test Suite Passed (`AC-019`):** `pytest` + `Vitest` + `pip-audit` executed after final edit with results recorded accurately in `TESTING.md`.
 - [ ] **Honest Labeling Verified (`HC-012`):** `LIVE AI INFERENCE`, `WOKWI SIMULATION`, `DIGITAL TWIN`, `PHYSICAL HARDWARE`, and `MANUAL TEST INPUT` clearly distinguished; zero fabricated metrics or fake sensor claims.
 

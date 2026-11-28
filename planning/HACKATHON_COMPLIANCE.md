@@ -35,7 +35,7 @@
 | `HC-010` | Model & third-party library license compliance | `SRC-015`, `SRC-018` | Detector (`YOLOv8n` vs `YOLOX-nano`), `FastAPI`, `React` | Follow `ADR-007`: either use Apache-2.0 `YOLOX-nano`/`RT-DETR` under MIT repo OR document AGPL-3.0 compliance clearly if using Ultralytics YOLOv8n. | `LICENSE` + `THIRD_PARTY_NOTICES.md` + dataset attributions. | `INFERRED` | Security / ML | **MEDIUM** |
 | `HC-011` | Dataset license & non-commercial restriction compliance | `SRC-011`..`SRC-013` | Training datasets | Use `TACO` (CC BY 4.0) and `TrashNet` (MIT); avoid `ZeroWaste` (CC BY-NC 4.0) if commercial compatibility is desired, or disclose NC restriction explicitly. | `DATASET.md` provenance table & repo attribution. | `CONFIRMED` | AI/ML Lead | **MEDIUM** |
 | `HC-012` | Honest demo & simulation disclosure (no fake sensor/AI claims) | `SRC-016` + Prompt §11 | Dashboard UI, Wokwi, Video | Clearly badge `LIVE AI INFERENCE`, `WOKWI SIMULATION`, `DIGITAL TWIN`, `PHYSICAL HARDWARE`, `MANUAL TEST INPUT`. | UI audit + video voiceover/captions. | `CONFIRMED` | UI / QA | **HIGH** |
-| `HC-013` | Wokwi simulation permitted for hardware demonstration | Prompt §11.9 | `simulation/wokwi/` | Confirm with organizers (`OQ-003`); ensure public Wokwi URL + Browser Digital Twin work remotely. | Organizer reply or Rules check + working public URLs. | `UNVERIFIED` | Team Lead | **LOW-MED** |
+| `HC-013` | Wokwi simulation permitted for hardware demonstration | Prompt §11.9 | `wokwi/PyroGate/` | Confirm with organizers (`OQ-003`); ensure public Wokwi URL + Browser Digital Twin work remotely. | Organizer reply or Rules check + working public URLs. | `UNVERIFIED` | Team Lead | **LOW-MED** |
 | `HC-014` | No AI tools listed as human Git contributors / author integrity | Prompt §9 | Git config | Configure human team member Git identities only; do not add AI agents as Git co-authors if prohibited. | `git shortlog -sn` audit before submission. | `CONFIRMED` | DevOps | **LOW** |
 
 ---
@@ -47,5 +47,5 @@ Maintain the following verifiable records in the repository and team drive from 
 1. **Repository Creation Proof:** GitHub repo creation timestamp (`>= Nov 28, 2026`) and clean commit history from initial scaffold commit.
 2. **Dataset Provenance Manifest:** Exact source URLs, download dates, and license tags for every training/evaluation image (`data/MANIFEST.md`).
 3. **Model Training Logs:** Reproducible training scripts, hyperparameter YAML, validation metrics output, and ONNX export checksums (`SHA-256`).
-4. **Test & Simulation Evidence:** Saved `pytest` XML/text reports and Wokwi `wokwi-cli` / browser simulation logs & screenshots in `simulation/wokwi/evidence/`.
+4. **Test & Simulation Evidence:** Saved `pytest` XML/text reports and Wokwi `wokwi-cli` / browser simulation logs & screenshots in `wokwi/PyroGate/evidence/`.
 5. **Third-Party Notices:** `THIRD_PARTY_NOTICES.md` crediting TACO, TrashNet, Wokwi, FastAPI, ONNX Runtime, and chosen detector architecture.

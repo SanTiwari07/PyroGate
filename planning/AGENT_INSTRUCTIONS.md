@@ -14,8 +14,8 @@ This document governs how human developers and specialized AI coding agents exec
 | **AI/ML Agent** | Prepares `70/15/15` dataset splits, trains detector, exports ONNX, benchmarks CPU latency. | `ml/**`, `backend/models/**`, `data/MANIFEST.json` |
 | **Backend Agent** | Implements FastAPI, OpenCV blur gate, ONNX wrapper, deterministic Safety FSM, SQLite ledger, device broker. | `backend/app/**`, `backend/requirements.txt` |
 | **Frontend / UI-UX Agent** | Implements React 19 + Vite UI, SVG Digital Twin, Hardware Simulation panel, Recharts, Web Serial hook. | `frontend/**` |
-| **Hardware / Wokwi Agent** | Implements `simulation/shared_core/`, `simulation/wokwi/` (`diagram.json`, `sketch.ino`, `wokwi.toml`), `wokwi-cli` scenarios. | `simulation/**` |
-| **Testing & QA Agent** | Authors `pytest`, `Vitest`, `wokwi-cli` regression checks; records **actual** observed outputs in `TESTING.md` / `SIMULATION_TESTING.md`. | `backend/tests/**`, `frontend/src/**/*.test.*`, `simulation/wokwi/scenarios/**` |
+| **Hardware / Wokwi Agent** | Implements `wokwi/PyroGate/`, `wokwi/PyroGate/` (`diagram.json`, `sketch.ino`, `wokwi.toml`), `wokwi-cli` scenarios. | `wokwi/**` |
+| **Testing & QA Agent** | Authors `pytest`, `Vitest`, `wokwi-cli` regression checks; records **actual** observed outputs in `TESTING.md` / `SIMULATION_TESTING.md`. | `backend/tests/**`, `frontend/src/**/*.test.*`, `wokwi/PyroGate/scenarios/**` |
 | **Security Agent** | Audits SQL parameterization, input fuzzing, command TTL/replay, secrets hygiene, AGPL/MIT license compliance. | Security test cases & `THIRD_PARTY_NOTICES.md` |
 | **DevOps Agent** | Maintains `Dockerfile`, `.env.example`, Vercel/Deployxa/HF Spaces deployment, `/healthz` smoke checks. | `backend/Dockerfile`, deployment configs |
 | **Documentation & Adversarial Review Agent** | Reviews diffs for contract drift, fake metrics, `EcoLoop`/`SmartDustBin` leakage, and submission readiness. | Root `README.md`, `planning/**` audits |
@@ -33,8 +33,8 @@ This document governs how human developers and specialized AI coding agents exec
 ## 3. Parallel Execution Strategy
 
 - **Stream A (Days 1–5):** `AI/ML Agent` executes `TASK-003..004` (`ml/` & `models/`).
-- **Stream B (Days 3–7, in parallel):** `Backend Agent` builds `TASK-005`, `TASK-007` (SQLite ledger & Safety FSM using mock detection stubs until `pyro_detector.onnx` lands), and `Hardware Agent` builds `TASK-009` (`simulation/shared_core/`).
-- **Stream C (Days 7–14, in parallel):** `Backend Agent` wires `TASK-008` (`routes_device.py` + ONNX); `Hardware Agent` builds `TASK-010..011` (`simulation/wokwi/`); `Frontend Agent` builds `TASK-013..015` against locked TypeScript contracts (`API_SPECIFICATION.md`).
+- **Stream B (Days 3–7, in parallel):** `Backend Agent` builds `TASK-005`, `TASK-007` (SQLite ledger & Safety FSM using mock detection stubs until `pyro_detector.onnx` lands), and `Hardware Agent` builds `TASK-009` (`wokwi/PyroGate/`).
+- **Stream C (Days 7–14, in parallel):** `Backend Agent` wires `TASK-008` (`routes_device.py` + ONNX); `Hardware Agent` builds `TASK-010..011` (`wokwi/PyroGate/`); `Frontend Agent` builds `TASK-013..015` against locked TypeScript contracts (`API_SPECIFICATION.md`).
 - **Stream D (Days 15–19):** `Testing Agent`, `Security Agent`, `DevOps Agent`, and `Adversarial Review Agent` run full verification, deployment, and submission checks.
 
 ---

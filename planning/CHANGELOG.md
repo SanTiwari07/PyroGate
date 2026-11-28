@@ -4,6 +4,14 @@ All significant planning, requirement, architectural, and compliance updates are
 
 ---
 
+## Prototype V0.1 · 2026-11-28
+
+- Verified the local inspection API, deterministic gate, persistent ledger, and browser Digital Twin.
+- Implemented and exercised the standalone ESP32 Wokwi project under `wokwi/PyroGate/`.
+- Documented local API extensions and deferred integrations in ADR-010. Recorded test scope in [PROTOTYPE_STATUS.md](PROTOTYPE_STATUS.md).
+
+---
+
 ## [1.1.0] — 2026-11-28 — Scandinavian Industrial Editorial Design System Upgrade (`ADR-009`)
 
 ### Changed

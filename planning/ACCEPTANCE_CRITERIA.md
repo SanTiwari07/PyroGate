@@ -20,7 +20,7 @@ No feature or task may be marked `COMPLETED` solely because code compiles. Every
 | `AC-014` | Shared C++ Policy | `NFR-008` | `STC-001..008` | Compiles for ESP32 without warnings; enforces E-Stop latch, TTL/seq validation, and 2500 ms watchdog. |
 | `AC-015` | Wokwi Circuit & Sync | `FR-010`, `FR-012` | `STC-009..012` | All 10 Wokwi components wired properly; public Wokwi URL runs in anonymous browser; HTTPS sync or disclosed standalone fallback works. |
 | `AC-016` | Wokwi 8 Scenarios | `FR-010`, §11.6 | `STC-001..008` | Idle, Clean, Hazard, Uncertain, Comm Fail/Watchdog, E-Stop, Invalid Cmd, and Recovery all pass with captured evidence. |
-| `AC-017` | Wokwi CLI Regression | `NFR-007` | `STC-001..008` | `wokwi-cli --scenario` logs and screenshots archived in `simulation/wokwi/evidence/`. |
+| `AC-017` | Wokwi CLI Regression | `NFR-007` | `STC-001..008` | `wokwi-cli --scenario` logs and screenshots archived in `wokwi/PyroGate/evidence/`. |
 | `AC-018` | Hardware Sim UI Panel | `FR-011`, §11.7 | `TC-029` | Dashboard displays all 13 required fields, explicit mode badges (`LIVE AI`/`WOKWI`/`DIGITAL TWIN`/`PHYSICAL`/`MANUAL`), and Wokwi link. |
 | `AC-019` | Security & Audits | `NFR-004` | `TC-022`, `TC-030` | `pip-audit`/`npm audit` show no critical unmitigated flaws; zero secrets in repo; rate limiter tested. |
 | `AC-020` | Cloud Deployment | `NFR-003` | `TC-030` | Public Vercel + backend HTTPS URLs pass incognito E2E smoke test with zero `localhost` references. |

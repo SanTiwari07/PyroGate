@@ -1,7 +1,7 @@
 # Wokwi Hardware Simulation Testing Specification — PyroGate
 
-**Target Artifact:** `simulation/wokwi/` (`sketch.ino`, `diagram.json`, `wokwi.toml`, `scenarios/*.yaml`)  
-**Policy:** All simulation test results remain `UNTESTED` until executed via `wokwi-cli` or interactive Wokwi verification with saved evidence in `simulation/wokwi/evidence/`.
+**Target Artifact:** `wokwi/PyroGate/` (`sketch.ino`, `diagram.json`, `wokwi.toml`, `scenarios/*.yaml`)
+**Policy:** All simulation test results remain `UNTESTED` until executed via `wokwi-cli` or interactive Wokwi verification with saved evidence in `wokwi/PyroGate/evidence/`.
 
 ---
 
@@ -35,6 +35,6 @@
 ## 3. Evidence Collection Protocol
 
 For each passing run during implementation:
-1. Save raw `wokwi-cli` stdout logs as `simulation/wokwi/evidence/stc_<id>.log`.
-2. Capture screenshots of the Wokwi browser circuit in **Idle (`90°`)**, **Clean Recycle (`180°` Green)**, **Battery Quarantine (`0°` Red)**, and **Emergency Stop (`90°` Red/E-Stop)** states in `simulation/wokwi/evidence/`.
+1. Save raw `wokwi-cli` stdout logs as `wokwi/PyroGate/evidence/stc_<id>.log`.
+2. Capture screenshots of the Wokwi browser circuit in **Idle (`90°`)**, **Clean Recycle (`180°` Green)**, **Battery Quarantine (`0°` Red)**, and **Emergency Stop (`90°` Red/E-Stop)** states in `wokwi/PyroGate/evidence/`.
 3. Record actual measured run date, firmware commit SHA, and pass/fail status in `SIMULATION_TESTING.md` and `PROGRESS.md`.

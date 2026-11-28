@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **Frontend SPA** (`frontend/`) | **Vercel** | Netlify / Cloudflare Pages | Static Vite build; global HTTPS CDN; zero cold starts; configure `VITE_API_BASE_URL` & `VITE_WOKWI_PROJECT_URL` in Vercel env vars. |
 | **Backend + ONNX + SQLite** (`backend/`) | **Deployxa** (if credits active) or **Hugging Face Spaces (Docker SDK)** | **Render Web Service** | Render free tier sleeps after 15 min idle (20–40s cold start) and caps RAM at `512 MB` (tight for OpenCV + ONNX + Uvicorn). HF Spaces free CPU basic offers `2 vCPU / 16 GB RAM` (`7860` port) with much safer memory headroom! |
-| **Hardware Simulation** (`simulation/wokwi/`) | **Wokwi Public Project** (`wokwi.com`) | `wokwi-cli` local/CI evidence | Unlimited public browser runs; verify `Wokwi-GUEST` outbound HTTPS to deployed backend URL. |
+| **Hardware Simulation** (`wokwi/PyroGate/`) | **Wokwi Public Project** (`wokwi.com`) | `wokwi-cli` local/CI evidence | Unlimited public browser runs; verify `Wokwi-GUEST` outbound HTTPS to deployed backend URL. |
 
 ---
 

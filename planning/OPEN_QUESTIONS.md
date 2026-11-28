@@ -16,3 +16,7 @@ Every unresolved ambiguity, unverified rule, or human decision gate is tracked h
 | `OQ-010` | Wokwi Embed | Does `wokwi.com/projects/<ID>/embed` render cleanly inside an `<iframe>` without CSP/X-Frame blocks on Vercel? | `DESIGN.md`, `FRONTEND.md` | **LOW** | No (Primary CTA is external link) | Frontend Lead | Test during `TASK-015`; omit iframe if blocked. |
 | `OQ-011` | `wokwi-cli` Token | Confirm team has `WOKWI_CLI_TOKEN` (`wok_...`) and remains within 50 free CI min / 30 days. | `SIMULATION_TESTING.md` | **MEDIUM** | No (Manual browser sim fallback) | Embedded / QA | Generate free Wokwi CLI token on Day 2. |
 | `OQ-012` | Research Sources | Verify exact primary PDF URLs for U.S. EPA (~25% curbside contamination, 50% 2030 goal), UNEP (<20% global MSW), and EREF/MSW (~\$62–\$65/t landfill tipping) cited in `PyroGate.pdf`. | `RESEARCH.md`, `REFERENCES.md` | **LOW** | No | Research Agent | Look up exact citations before Devpost write-up & video slides. |
+
+## V0.1 public rules check
+
+On 2026-11-28 the public rules listed one submission to one track, team size 1–4, and a 100-point Theme Track rubric with weights 35/25/20/20. Organizer confirmation of Wokwi-only eligibility and account-specific registration and sponsor conditions remains open. [Official Devpost rules](https://arbiter-hacks-v1.devpost.com/rules)

@@ -33,48 +33,35 @@ All parts verified against official Wokwi component library (`SRC-017`):
 | Part ID (`diagram.json`) | Wokwi Type | Purpose | Attributes |
 | :--- | :--- | :--- | :--- |
 | `esp` | `board-esp32-devkit-c-v4` | Main controller & `Wokwi-GUEST` Wi-Fi | Standard ESP32 DevKitC v4 |
-| `ultrasonic` | `wokwi-hc-sr04` | Chute intake distance sensor (interactive slider 2–400 cm) | `distance: 35` (initial idle > 15 cm) |
+| `sonar` | `wokwi-hc-sr04` | Chute intake distance sensor (interactive slider 2–400 cm) | `distance: 35` (initial idle > 15 cm) |
 | `servo` | `wokwi-servo` | Chute diverter baffle (`0°` Quar, `90°` Closed, `180°` Recyc) | `horn: "single"` |
-| `led_red` | `wokwi-led` | Quarantine / E-Stop active indicator | `color: "red"` |
-| `led_green` | `wokwi-led` | Verified Clean Recycle indicator | `color: "green"` |
-| `led_yellow` | `wokwi-led` | Hold / Uncertain / Watchdog Comm Fault indicator | `color: "yellow"` |
+| `red` | `wokwi-led` | Quarantine / E-Stop active indicator | `color: "red"` |
+| `green` | `wokwi-led` | Verified Clean Recycle indicator | `color: "green"` |
+| `yellow` | `wokwi-led` | Hold / Uncertain / Watchdog Comm Fault indicator | `color: "yellow"` |
 | `r_red`, `r_green`, `r_yellow` | `wokwi-resistor` | Current-limiting resistors (`220` Ohm) | `value: "220"` |
 | `buzzer` | `wokwi-buzzer` | Hazard & E-Stop audible alarm | `mode: "smooth"`, `volume: "0.7"` |
 | `btn_estop` | `wokwi-pushbutton` | Emergency Stop momentary button | `color: "red"`, `label: "E-STOP"`, `key: "e"` |
 | `oled` | `board-ssd1306` | 128x64 I2C status screen (State, Angle, Dist, Mode) | `i2cAddress: "0x3c"` |
 
 ### Circuit Connections (`diagram.json` Pin Mapping)
-- `esp:5V` / `esp:VIN` → `ultrasonic:VCC`, `servo:V+` (red)
+- `esp:5V` → `sonar:VCC`, `servo:V+` (red)
 - `esp:3V3` → `oled:VCC` (red)
-- `esp:GND.1` / `esp:GND.2` → `ultrasonic:GND`, `servo:GND`, `oled:GND`, `buzzer:1`, `btn_estop:1.l`, `r_red:2`, `r_green:2`, `r_yellow:2` (black)
-- `esp:4` → `ultrasonic:TRIG` (green)
-- `esp:5` → `ultrasonic:ECHO` (purple)
+- `esp:GND.1` / `esp:GND.2` → `sonar:GND`, `servo:GND`, `oled:GND`, `buzzer:1`, `btn_estop:2.l`, `r_red:2`, `r_green:2`, `r_yellow:2` (black)
+- `esp:4` → `sonar:TRIG` (purple)
+- `esp:5` → `sonar:ECHO` (blue)
 - `esp:18` → `servo:PWM` (orange)
-- `esp:25` → `r_red:1` → `led_red:A` (`led_red:C` → `r_red:2` or series LED→resistor→GND)
-- `esp:26` → `r_green:1` → `led_green:A`
-- `esp:27` → `r_yellow:1` → `led_yellow:A`
+- `esp:25` → `red:A`, then `red:C` → `r_red:1`
+- `esp:26` → `green:A`, then `green:C` → `r_green:1`
+- `esp:27` → `yellow:A`, then `yellow:C` → `r_yellow:1`
 - `esp:14` → `buzzer:2`
-- `esp:33` → `btn_estop:2.l` (`INPUT_PULLUP`)
+- `esp:33` → `btn_estop:1.l` (`INPUT_PULLUP`)
 - `esp:21` → `oled:SDA`, `esp:22` → `oled:SCL`
 
 ---
 
-## 4. Planned Simulation Project Directory (`simulation/wokwi/`)
+## 4. Canonical V0.1 Project Directory
 
-```text
-simulation/
-├── shared_core/
-│   ├── pyrogate_policy.h       # Shared state enum, angles, watchdog & command parser
-│   └── pyrogate_policy.cpp
-└── wokwi/
-    ├── sketch.ino              # ESP32 entrypoint (Wi-Fi Wokwi-GUEST + HAL + loop)
-    ├── diagram.json            # Validated Wokwi circuit schematic
-    ├── libraries.txt           # ESP32Servo, ArduinoJson, Adafruit SSD1306, Adafruit GFX
-    ├── wokwi.toml              # Firmware path + RFC2217/CLI settings
-    ├── README.md               # Judge interaction & CLI reproduction guide
-    ├── scenarios/              # Automated wokwi-cli YAML scenarios (STC-001..STC-008)
-    └── evidence/               # Captured CLI logs, screenshots, and test outputs
-```
+The existing `wokwi/PyroGate/` project contains the browser circuit, `sketch.ino`, header-only controller, libraries, PowerShell compile script, and simulator configuration. See its [README](../wokwi/PyroGate/README.md) for build and browser launch steps, and [browser evidence](../wokwi/PyroGate/evidence/browser-verification.md) for exercised scenarios.
 
 ---
 
@@ -111,5 +98,5 @@ Browser Web Serial (`navigator.serial`) accesses host OS USB/COM serial ports. W
 ## 7. Public Sharing & Judge Interaction Instructions
 
 - Publish Wokwi project publicly under team account and link prominently via **"Open Interactive Hardware Simulation"** in PyroGate's Hardware Simulation panel.
-- Include clear 4-step instructions in `simulation/wokwi/README.md` and on the dashboard telling judges: (1) Click Green Play, (2) Click HC-SR04 to drag distance `< 15 cm`, (3) Run an image inspection on PyroGate (or type `Q`/`R`/`H`/`E`/`X` in Serial Monitor), (4) Press red `E-STOP` button (`e` key) to verify lockout & recovery.
+- Include clear 4-step instructions in `wokwi/PyroGate/README.md` and on the dashboard telling judges: (1) Click Green Play, (2) Click HC-SR04 to drag distance `< 15 cm`, (3) Run an image inspection on PyroGate (or type `Q`/`R`/`H`/`E`/`X` in Serial Monitor), (4) Press red `E-STOP` button (`e` key) to verify lockout & recovery.
 - **Simulation Limitations Disclosure:** Wokwi models electrical logic and firmware timing only; it does not validate mechanical torque, real ultrasonic reflections, battery chemistry, or industrial fire safety.
