@@ -2,6 +2,18 @@
 
 All major architectural choices and resolutions of contradictions found in `PyroGate.pdf` are formally recorded here.
 
+## ADR-019 · Focused three-class demonstration and qualification
+
+**Date** 2026-11-28 · **Status** Accepted for MVP scope. Model qualification remains open.
+
+Focus the hackathon MVP on `li_ion_cell`, `pouch_battery` and `metal_can`. The prior seven-class experiment showed weak vape and powerbank recall and unresolved recyclable provenance. Retain YOLOX-Nano for local inference. Grounding DINO and OWLv2 remain research benchmarks. The fastest measured hybrid operating point took 2,674.75 ms CPU P95 against a 150 ms budget. [Benchmark](../ml/PRETRAINED_BENCHMARK.md)
+
+Keep the existing full seven-class graph as the experimental baseline under a restricted demonstration capability. Preserve the actual output class order and report all detections. `pet_bottle`, `paper_cardboard`, `vape_device` and `powerbank` are deferred from MVP qualification. Existing vape and powerbank detections continue to trigger ADR-002 when applicable. Uncertain detections may quarantine, and a can prediction or an empty result cannot authorize live recycling.
+
+Quarantine qualified battery detections at 0° and hold unresolved uploads at 90°. Keep live uploads restricted to quarantine or hold while unsupported hazards can be missed or mistaken for cans. Explicit diagnostic fixtures retain their labeled 180° path. A dedicated three-class head requires its own training, validation, export parity and fresh independent evaluation. Use random initialization while the previous weight lineage remains unresolved.
+
+Require at least 80% localization recall for each battery class and for both combined, at most 15% can false quarantine and at most 150 ms warmed CPU P95. Measure class precision, artifact size and routing on documented hard negatives, unsupported hazards and genuine mixed and occluded scenes before considering live recycling. Freeze physical specimen and capture-session evaluation reservations before fitting or selecting a successor. Weight distribution requires its own rights review under ADR-007. [Evaluation history](../ml/INDEPENDENT_EVALUATION.md)
+
 ## ADR-018 · Source-only demonstration preview
 
 **Date** 2026-11-28 · **Status** Accepted for the V0.4 demonstration milestone.
