@@ -73,3 +73,15 @@ Download `recybat24.tar.gz` from the v3 Zenodo record and run the audit against 
 ```powershell
 .\.venv-ml\Scripts\python.exe ml/audit_recybat24.py .tools/datasets/RecyBat24-v3-originals.tar.gz
 ```
+
+## Experimental battery subset
+
+The RecyBat24 originals were regrouped by specimen with seed 42. The visually reviewed unlabeled cylindrical image contains a visible object and was excluded. The 660 prismatic images were excluded. SHA-256 and conservative object-crop similarity checks found zero cross-specimen duplicate links in the selected images. The check targets nearly identical crops; it cannot prove independence beyond the source specimen identifiers. Full file checksums and exclusions are in the generated MANIFEST.json. The compact committed snapshot is in [battery-v1-splits.json](../ml/battery-v1-splits.json).
+
+| Split | Images | Specimens | Cylindrical boxes | Pouch boxes |
+| --- | ---: | ---: | ---: | ---: |
+| Train | 1509 | 62 | 339 | 1199 |
+| Validation | 329 | 13 | 59 | 270 |
+| Held out | 329 | 13 | 75 | 269 |
+
+The subset uses COCO format for YOLOX, with category IDs 0 and 1 from ADR-003. The held-out set represents two battery categories under the source capture setup.
