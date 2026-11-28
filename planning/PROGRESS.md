@@ -3,7 +3,7 @@
 **Last Updated:** 2026-11-28  
 **Current Phase:** Integrated educational demonstration verified on `main`.
 
-**Current Milestone:** Offline Virtual Hardware Lab is independently verified. Real experimental ONNX uploads reached the Connected Wokwi ESP32. The detector's minority recall and source provenance keep V0.2 and V0.3 release gates open. [Current checkpoint](PROTOTYPE_STATUS.md) · [Completion matrix](COMPLETION_STATUS.md)
+**Current Milestone:** The source-only demonstration preview adds offline startup, recent CSV export and clearer experimental-model disclosure. The detector's minority recall and source provenance keep V0.2 and V0.3 release gates open. [Current checkpoint](PROTOTYPE_STATUS.md) · [Completion matrix](COMPLETION_STATUS.md)
 
 ---
 
@@ -18,7 +18,7 @@
 | **Frontend & Digital Twin** | `CONSOLE TESTED` | — | Edge fixtures, real experimental ONNX, Connected Wokwi and the offline Virtual Hardware Lab verified. |
 | **Wokwi ESP32 Simulation** | `CONNECTED VERIFIED` | — | Live model and fixture commands verified. Connected reboot registered a fresh boot at 90°, rejected the retired boot and acknowledged a new fixture. [Reboot evidence](../wokwi/PyroGate/evidence/connected-verification.md#connected-esp32-reboot--2026-11-28) |
 | **Physical Hardware Rig (P1)** | `PLAN VERIFIED` | — | Proposed wiring, assembly, estimate and acceptance plan. Construction remains pending. [Bench plan](PHYSICAL_HARDWARE_DEPLOYMENT.md) |
-| **Testing & Benchmarks** | `INTEGRATED REGRESSION TESTED` | — | 54 backend, 14 ML and 10 browser cases passed across compatible profiles. Both ESP32 builds, native controller and lint passed. |
+| **Testing & Benchmarks** | `INTEGRATED REGRESSION TESTED` | — | 55 backend, 14 ML and 11 browser cases passed across compatible profiles. The frontend build, cached launcher, native controller and lint passed. [Demo checkpoint](PROTOTYPE_STATUS.md#v04-demonstration-preview--2026-11-28) |
 | **Cloud Deployment** | `NOT STARTED` | 0% | Vercel + HF Spaces/Deployxa strategy defined (`TASK-017`). |
 | **Demo Video & Submission** | `NOT STARTED` | 0% | Script & checklist ready (`DEMO.md`, `SUBMISSION_CHECKLIST.md`). |
 

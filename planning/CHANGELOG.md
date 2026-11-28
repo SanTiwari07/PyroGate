@@ -2,6 +2,11 @@
 
 All significant planning, requirement, architectural, and compliance updates are recorded chronologically below.
 
+## V0.4 demonstration preview · 2026-11-28
+
+- Added offline startup after initial dependency setup and recent inspection CSV export.
+- Verified the local judge workflow with fixture fallback, genuine ONNX uploads, virtual controller feedback and persistent inspection history. Detector qualification remains separate. [Demo checkpoint](PROTOTYPE_STATUS.md#v04-demonstration-preview--2026-11-28)
+
 ## Release qualification · 2026-11-28
 
 - Verified connected ESP32 reboot with authenticated telemetry, safe hold, retired-boot rejection and a fresh acknowledgement after recovery.

@@ -44,6 +44,8 @@
 
 ## Phase 6: Verification, Deployment & Submission
 
+- [x] V0.4 source-only demonstration workflow verified with cached startup, real local ONNX inference, fixture fallback, Virtual Hardware Lab controls and recent ledger CSV. Stable model qualification remains tracked separately. [Current judge walkthrough](DEMO.md#current-judge-walkthrough)
+
 - [ ] `TASK-016` | Execute `pytest` (`TC-001..TC-030`), `Vitest`, `wokwi-cli` regression, 100-frame CPU benchmark, SQLi/fuzz tests, dependency audit | **Role:** QA / Security | **Priority:** `P0` | **Deps:** `TASK-008`, `TASK-011`, `TASK-015` | **Est:** `4h` | **AC:** `AC-019` | **Status:** `IN PROGRESS` 31 pytest and five Playwright tests pass for V0.1. CLI regression pending.
 - [ ] `TASK-017` | Build `Dockerfile`, deploy backend + Vercel frontend, run incognito E2E & Wokwi live-sync verification | **Role:** DevOps | **Priority:** `P0` | **Deps:** `TASK-016` | **Est:** `3h` | **AC:** `AC-020` | **Status:** `NOT STARTED`
 - [ ] `TASK-018` | Record <=3 min demo video, update `README.md` with measured metrics, complete `SUBMISSION_CHECKLIST.md`, submit on Devpost by Dec 19 | **Role:** All / Demo Lead | **Priority:** `P0` | **Deps:** `TASK-017` | **Est:** `4h` | **AC:** `AC-021`, `AC-022` | **Status:** `NOT STARTED`

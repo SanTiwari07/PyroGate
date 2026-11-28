@@ -1,5 +1,15 @@
 # PyroGate prototype checkpoint
 
+## V0.4 demonstration preview · 2026-11-28
+
+- Added `start.ps1 -Offline` for use after dependency setup. The default launcher started with package indexes disabled. An offline restart on the same database retained the latest inspection and its hash-linked record. [Judge walkthrough](DEMO.md#current-judge-walkthrough)
+- The console explains the historical seven-class detector results and limits. The Virtual Hardware Lab mode stays selected while the controller opens or handles a control request. Operators can download up to 1,000 recent inspections as a source-aware CSV. [Operator workflow](../README.md#judge-demonstration)
+- Passed 55 backend tests, 14 ML tests, the frontend production build, eight fixture/loopback Playwright cases, two real battery-only upload cases and one seven-class ONNX upload through the Virtual Hardware Lab. The fixture invocation skipped three model profiles, which passed in their appropriate model-enabled invocations. The native C++ controller test and Wokwi circuit lint passed with the existing DevKitC notice. No final suite failures.
+- Firmware, actuator policy and connected transport were outside the runtime changes. This milestone used the prior connected ESP32, watchdog, E-stop and reboot evidence alongside the new backend, browser and native contract regressions. A live Wokwi rerun, fresh firmware builds, CLI simulation, the physical bench and external model qualification were unexecuted. [Connected verification](../wokwi/PyroGate/evidence/connected-verification.md)
+- Two CC0 photographs were retrieved but the training and evaluation pool remained frozen. The Bangladesh prep script now produces review records with correct publisher attribution and unresolved material and grouping flags. Run 3 remains deferred. [Autonomous dataset review](../ml/DATA_ACQUISITION.md#bounded-autonomous-review--2026-11-28)
+- The pretrained comparison covered all 794 validation images. OWLv2 improved vape and powerbank recall at selected operating points. The best measured CPU pair for either candidate was still 2,674.75 ms P95, beyond the 150 ms budget. Both auxiliary models remain benchmark-only. The application still uses the frozen local YOLOX profile when authorized weights are installed. [Pretrained comparison](../ml/PRETRAINED_BENCHMARK.md)
+- This milestone is eligible for the [source-only demo preview](https://github.com/SanTiwari07/PyroGate/releases/tag/v0.4.0-demo.1). V0.2 and V0.3 remain pending independent model and rights qualification.
+
 ## V0.2 and V0.3 release qualification · 2026-11-28
 
 - Connected ESP32 reboot passed in browser Wokwi over certificate-verified HTTPS. The new boot registered at 90° with command sequence zero and no pending command. The retired boot's poll returned HTTP 409. The expired recycle was unavailable to the new boot. A fresh hold fixture produced a matching acknowledgement, current dashboard telemetry and a matching SQLite event. [Reboot evidence](../wokwi/PyroGate/evidence/connected-verification.md#connected-esp32-reboot--2026-11-28)

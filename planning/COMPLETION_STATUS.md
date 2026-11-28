@@ -53,3 +53,12 @@ Status values follow the assignment taxonomy: `Complete and verified`, `Implemen
 | `LAB-LOCAL-SIMULATION` | Virtual Lab | Complete and verified | Local API, native policy comparison, loopback-only fixtures and genuine local ONNX dispatch passed | None for source-only simulation | `backend/tests/test_virtual_lab.py`, `frontend/tests/virtual.spec.ts` | Follow the judge runbook | `76e1c4d` |
 | `LAB-PHYSICAL-PLAN` | Virtual Lab | Complete and verified | Proposed components and pin compatibility documented | Bench construction and calibration remain outside simulation scope | `planning/PHYSICAL_HARDWARE_DEPLOYMENT.md` | Use inert props when building the optional bench | This checkpoint |
 | `LAB-PREVIEW-RELEASE` | Virtual Lab | Complete and verified | GitHub prerelease published from the verified source commit | None | [Virtual Hardware Lab preview](https://github.com/SanTiwari07/PyroGate/releases/tag/v0.1.1-virtual-lab) | Preserve `v0.1.0` as the latest stable release | `3a22bc4` |
+
+## V0.4 demonstration preview
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Offline startup after initial setup | Complete and verified | `start.ps1 -Offline` restarted loopback services with package fetches disabled and the same SQLite record. |
+| Operator and judge workflow | Complete and verified | The browser exercised the frozen seven-class model through the Virtual Hardware Lab. Fixture mode exercised all three routes, E-stop, watchdog and offline controls. The dashboard identifies the experimental model and its measured limitations. |
+| Recent ledger CSV | Complete and verified | Local API and browser tests confirmed source-aware audit rows, stored hashes and download. |
+| V0.2 and V0.3 stable qualification | In progress | Independent evaluation, representative minority-class data, material identity and weight distribution remain unresolved. |
