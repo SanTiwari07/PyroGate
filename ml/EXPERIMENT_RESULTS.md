@@ -50,3 +50,23 @@ The candidate remains an unpublished two-class experiment. The next release evid
 V2 added 89 screened cylindrical terminal views from 45 identified cells and 195 screened negative views from one unresolved RealWaste capture block. There are zero new pouch or mixed hazard images, and no new negative set with independent specimen or session documentation. Training, smoke testing, checkpoint recovery, model export and successor evaluation have no E4 results because the training gate is unmet. Nine intake tests, five evaluation tests and 37 backend tests passed. All eight locked E2 artifact hashes matched. [V2 composition](evidence/v2-composition.json)
 
 After representative intake supports a frozen grouped split, start E4 with the verified YOLOX-Nano setup, unchanged preprocessing and validation-selected unclipped training. For the untouched final holdout, measure aggregate and class-aware recall against 80%, CPU P95 against 150 ms, and representative metal-can false quarantine against 15%. Report precision, mAP50, mAP50–95, false positives per negative image, mixed-scene localization and fail-closed behavior. Report localization and routing separately and calculate specimen-level uncertainty intervals where cohorts support them.
+
+## Seven-class Run 1
+
+Run 1 finished epoch 45 on the RTX 5060 Laptop GPU. The final log line and atomically written checkpoint agree. The original process was already gone when this audit began and its exit code was unavailable. The two checkpoints each contain model and optimizer state. The 45 saved epoch records contain 293 steps each. Epoch 1 omitted full validation. [Run 1 hashes and epoch history](evidence/seven-class-run1.json)
+
+| Checkpoint | mAP50 | mAP50–95 | Any hazard overlap recall | Exact hazard overlap recall | Can-only scenes with a hazard prediction ≥ 0.55 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Epoch 40, highest validation mAP50–95 | 62.97% | 42.32% | 82.85% | 81.40% | 2/54 |
+| Epoch 44 | 61.07% | 41.52% | 84.01% | 81.98% | 4/54 |
+| Epoch 45, latest | 60.15% | 40.59% | 84.59% | 83.43% | 2/54 |
+
+Run 1's overlap summaries may count a detection against multiple boxes and differ from one-to-one class-aware recall and actual policy routing. Its generic localization fields cover all seven classes. Epoch 45 retained epoch 40's pouch recall (227/233) and can hazard-prediction count while improving cylindrical recall from 47/76 to 51/76 and vape recall from 0/20 to 1/20. Powerbank recall stayed at 3/15. Epoch 40 vape precision was 0/4. The split inspected here was validation.
+
+The epoch-45 validation sweep found 11 vape boxes with a matching same-class prediction below 0.55 and eight with insufficient overlap. Powerbank had ten low-confidence matches and two localization failures. Cylindrical cell errors included 13 localization failures and five wrong-class overlaps. Paper/cardboard had 30 low-confidence matches, 31 localization failures, ten wrong-class overlaps and eight boxes without a nearby prediction. These categories use box overlap and can differ from one-to-one counts. The local diagnostics directory contains annotated examples and curves. At 0.35, vape recall was 10%, powerbank recall was 26.67% and the can-only hazard prediction rate was 16.67%. The deployed 0.55 threshold stays unchanged.
+
+### Balanced fine-tuning selection protocol
+
+Initialize from epoch 45 for its stronger minority hazard and aggregate validation recall at the same can hazard-prediction rate. Use a fresh SGD optimizer, base LR 0.000875, one warm-up epoch, a ten-epoch bound and patience of five. Sample with replacement for one training-set length per epoch. Use the highest class bonus in a mixed real scene and reduce the bonus by the recorded session size. Keep synthetic and negative scenes in the training pool. The plan records expected exposures and the parent checkpoint hash.
+
+At confidence 0.55, rank balanced checkpoints by whether they meet both the baseline aggregate hazard and can false-prediction limits, then their lowest hazard-class recall, macro hazard recall, can false-prediction rate and mAP50–95. Compare the selected balanced checkpoint with both saved Run 1 checkpoints. Inspect class precision and actual quarantine rates, and retain the experimental restriction if any critical gate fails. Continue to use the canonical deterministic gate. Register one checkpoint and graph before any test inference.

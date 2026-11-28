@@ -1,4 +1,4 @@
-"""Load a verified, battery-only ONNX export from a local directory."""
+"""Load a compatible experimental ONNX export from a local directory."""
 
 import hashlib
 import json
@@ -8,27 +8,48 @@ import numpy as np
 import onnxruntime as ort
 
 from .safety_gate import Detection
-from .yolox import CANDIDATES, EXPERIMENTAL_CLASSES, INPUT_SIZE, OUTPUT, PREPROCESSING, decode, prepare_rgb
+from .yolox import (
+    CANDIDATES,
+    CANONICAL_CLASSES,
+    EXPERIMENTAL_CLASSES,
+    HAZARD_CLASSES,
+    INPUT_SIZE,
+    OUTPUT,
+    PREPROCESSING,
+    RECYCLABLE_CLASSES,
+    decode,
+    prepare_rgb,
+)
+
+SUPPORTED_MODES = {
+    "experimental_battery": EXPERIMENTAL_CLASSES,
+    "seven_class": CANONICAL_CLASSES,
+}
 
 
 class OnnxBatteryDetector:
-    mode = "experimental_battery"
-    supported_classes = EXPERIMENTAL_CLASSES
-
     def __init__(self, directory: Path):
         metadata = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
         version = metadata["model_version"]
+        mode = metadata.get("mode")
+        supported = SUPPORTED_MODES.get(mode) if isinstance(mode, str) else None
         if (
-            metadata["schema_version"] != 1
-            or metadata["mode"] != self.mode
-            or metadata["classes"] != list(self.supported_classes)
+            supported is None
+            or metadata["schema_version"] != 1
+            or metadata["classes"] != list(supported)
             or metadata["input_size"] != INPUT_SIZE
             or metadata["preprocessing"] != PREPROCESSING
             or metadata["output"] != OUTPUT
             or not isinstance(version, str)
             or not version.strip()
+            or mode == "seven_class" and (
+                metadata.get("hazard_classes") != list(HAZARD_CLASSES)
+                or metadata.get("recyclable_classes") != list(RECYCLABLE_CLASSES)
+            )
         ):
-            raise ValueError("Unsupported experimental model metadata")
+            raise ValueError("Unsupported ONNX model metadata")
+        self.mode = mode
+        self.supported_classes = supported
         graph = (directory / "model.onnx").read_bytes()
         if hashlib.sha256(graph).hexdigest() != metadata["onnx_sha256"]:
             raise ValueError("Model hash differs from its metadata")
@@ -45,7 +66,7 @@ class OnnxBatteryDetector:
             or inputs[0].shape != [1, 3, INPUT_SIZE, INPUT_SIZE]
             or outputs[0].shape != [1, CANDIDATES, 5 + len(self.supported_classes)]
         ):
-            raise ValueError("ONNX tensors do not match the battery detector contract")
+            raise ValueError("ONNX tensors do not match the detector contract")
         self.session = session
         self.version = version
 

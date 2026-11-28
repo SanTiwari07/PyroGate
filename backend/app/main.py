@@ -141,6 +141,7 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
             "status": "ok" if db_ready and onnx_ready else "degraded",
             "onnx_ready": onnx_ready, "db_ready": db_ready, "model_version": detector.version,
             "model_mode": getattr(detector, "mode", None),
+            "live_recycle_authorized": False,
             "supported_classes": getattr(detector, "supported_classes", ()),
             "policy_version": POLICY_VERSION, "timestamp_utc": timestamp(),
         }, 200 if ready else 503)
@@ -248,7 +249,7 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
                 if supported is not None and any(d.label not in supported for d in detections):
                     raise ValueError("Detector reported a class outside its metadata")
                 outcome = evaluate(detections, blur, thermal_delta_c)
-                if getattr(detector, "mode", None) == "experimental_battery" and (
+                if getattr(detector, "mode", None) in {"experimental_battery", "seven_class"} and (
                     outcome.decision == "ALLOW_RECYCLE" or outcome.reason == "SUBTHRESHOLD_RECYCLE"
                 ):
                     outcome = hold("EXPERIMENTAL_HOLD", outcome.detection)

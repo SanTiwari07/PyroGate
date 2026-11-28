@@ -13,12 +13,12 @@ import torch
 from yolox.exp import get_exp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
-from app.services.yolox import EXPERIMENTAL_CLASSES, INPUT_SIZE, decode, prepare_rgb
+from app.services.yolox import CANONICAL_CLASSES, EXPERIMENTAL_CLASSES, HAZARD_CLASSES, INPUT_SIZE, decode, prepare_rgb
 
 
-def make_experiment():
+def make_experiment(classes=EXPERIMENTAL_CLASSES):
     exp = get_exp(exp_name="yolox-nano")
-    exp.num_classes = len(EXPERIMENTAL_CLASSES)
+    exp.num_classes = len(classes)
     exp.input_size = exp.test_size = (INPUT_SIZE, INPUT_SIZE)
     return exp
 
@@ -63,7 +63,8 @@ def match_predictions(truth, predictions, class_aware=False):
     return counts
 
 
-def evaluate(data, split, predict, threshold=0.55, observe=None, load_bgr=cv2.imread):
+def evaluate(data, split, predict, threshold=0.55, observe=None, load_bgr=cv2.imread, classes=EXPERIMENTAL_CLASSES):
+    class_count = len(classes)
     coco = COCO(str(data / "annotations" / f"instances_{split}2017.json"))
     results, times = [], []
     confusion, class_matches = Counter(), Counter()
@@ -75,9 +76,9 @@ def evaluate(data, split, predict, threshold=0.55, observe=None, load_bgr=cv2.im
         start = perf_counter()
         tensor, ratio = prepare_rgb(bgr[:, :, ::-1])
         raw = predict(tensor)
-        operating = decode(raw, len(EXPERIMENTAL_CLASSES), ratio, width, height, floor=0.25)
+        operating = decode(raw, class_count, ratio, width, height, floor=0.25)
         times.append((perf_counter() - start) * 1000)
-        detections = decode(raw, len(EXPERIMENTAL_CLASSES), ratio, width, height, floor=0.001)
+        detections = decode(raw, class_count, ratio, width, height, floor=0.001)
         expected = []
         for annotation in coco.imgToAnns[image_id]:
             x, y, w, h = annotation["bbox"]
@@ -101,8 +102,8 @@ def evaluate(data, split, predict, threshold=0.55, observe=None, load_bgr=cv2.im
         evaluator.summarize()
         ap, ap50 = (float(v) for v in evaluator.stats[:2])
     per_class = {}
-    n = len(EXPERIMENTAL_CLASSES)
-    for cls, label in enumerate(EXPERIMENTAL_CLASSES):
+    n = class_count
+    for cls, label in enumerate(classes):
         tp = class_matches[cls, cls]
         fp = class_matches["background", cls]
         fn = class_matches[cls, "background"]
@@ -110,7 +111,7 @@ def evaluate(data, split, predict, threshold=0.55, observe=None, load_bgr=cv2.im
                             "recall": tp / (tp + fn) if tp + fn else None, "tp": tp, "fp": fp, "fn": fn}
     localized = sum(v for (t, p), v in confusion.items() if t != "background" and p != "background")
     positives = sum(len(items) for items in coco.imgToAnns.values())
-    labels = (*EXPERIMENTAL_CLASSES, "background")
+    labels = (*classes, "background")
     ids = (*range(n), "background")
     false_positives = sum(confusion["background", label] for label in range(n))
     return {

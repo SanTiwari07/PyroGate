@@ -7,6 +7,17 @@ import numpy as np
 INPUT_SIZE = 640
 CANDIDATES = 8400
 EXPERIMENTAL_CLASSES = ("li_ion_cell", "pouch_battery")
+CANONICAL_CLASSES = (
+    "li_ion_cell",
+    "pouch_battery",
+    "vape_device",
+    "powerbank",
+    "pet_bottle",
+    "metal_can",
+    "paper_cardboard",
+)
+HAZARD_CLASSES = CANONICAL_CLASSES[:4]
+RECYCLABLE_CLASSES = CANONICAL_CLASSES[4:]
 PREPROCESSING = "bgr-float32-0-255-top-left-114"
 OUTPUT = "decoded-cxcywh-objectness-class-probabilities"
 

@@ -2,6 +2,12 @@
 
 All major architectural choices and resolutions of contradictions found in `PyroGate.pdf` are formally recorded here.
 
+## ADR-015 · Experimental seven-class model
+
+**Date** 2026-11-28 · **Status** Accepted for local experimental use.
+
+Support the canonical seven-class head and metadata profile. A checksum and compatible graph establish load readiness. Automated recycling stays gated pending representative hazard performance, PET material provenance, and authorized distribution. Live uploads using either experimental detector remain quarantine-or-hold only. ADR-002 thresholds and diagnostic fixture routes remain in force.
+
 ---
 
 ## ADR-014 · Connected Wokwi development profile

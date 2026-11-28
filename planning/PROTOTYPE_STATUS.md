@@ -1,5 +1,12 @@
 # PyroGate prototype checkpoint
 
+## Seven-class development checkpoint
+
+- Run 1 completed all 45 epochs and saved two checkpoints with optimizer state. Epoch 40 led validation mAP50–95 at 42.32%. Epoch 45 detected 1/20 vape boxes and 3/15 powerbank boxes. The original process exit code was unavailable. [Validation history and hashes](../ml/evidence/seven-class-run1.json)
+- The validation sweep and source audit leave the model experimental. The Bangladesh Plastic Bottle label covers multiple container types, and several source grouping IDs are visual proxies. Held-out measurements cannot establish physical specimen independence from those IDs. [Data audit](../ml/SEVEN_CLASS_DATA_READINESS.md#4-release-provenance-audit)
+- Balanced fine-tuning began from epoch 45 in a separate run. The 0.55 safety threshold stays unchanged and experimental live uploads can only quarantine or hold.
+- Backend regression passed 49 tests. The ML importer and evaluation suites passed 14 tests. The frontend production build passed.
+
 ## Consolidated repository baseline (`main`)
 
 **Date** 2026-11-28 · **Branch** `main` (consolidated from `codex/pyrogate-v0.1`, `codex/pyrogate-v0.2`, `codex/pyrogate-v0.3-hardware`)

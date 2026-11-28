@@ -1,6 +1,6 @@
 # PyroGate Completion Status Matrix
 
-**Updated:** 2026-11-28 · **Branch:** `main` (`6a3e9f5`) · **Stable Release:** `v0.1.0` (`264169f`)
+**Updated:** 2026-11-28 · **Branch:** `main` · **Stable Release:** `v0.1.0` (`264169f`)
 
 Status values follow the assignment taxonomy: `Complete and verified`, `Implemented but unverified`, `In progress`, `Blocked by external dependency`, `Not implemented`.
 
@@ -25,7 +25,9 @@ Status values follow the assignment taxonomy: `Complete and verified`, `Implemen
 | `V02-DATA-POUCH` | V0.2 | In progress | In progress | Needs external independent pouch specimens | `ml/DATA_ACQUISITION.md` | Acquire independent pouch imagery | `bda9850` |
 | `V02-DATA-VAPE-POWERBANK` | V0.2 | Blocked by external dependency | Not implemented | Roboflow exports (`david-workspace/battery-and-vape/1`, `electronic-waste/electronic-waste-dataset/5`) require `ROBOFLOW_API_KEY`; no verified alternative RGB dataset yet | `ml/DATA_ACQUISITION.md` | Search open alternatives + prepare inert prop workflow + request key if needed | `bda9850` |
 | `V02-DATA-RECYCLABLES` | V0.2 | In progress | In progress | Needs verified PET/can/paper object-level boxes with grouping | `ml/DATA_ACQUISITION.md` | Inspect open CC0/MIT/CC BY 4.0 datasets (HF Drinking Waste, Bangladesh, Mendeley, TACO) | `bda9850` |
-| `V02-SEVEN-CLASS-TRAIN` | V0.2 | Not implemented | Not implemented | Gated on verified 7-class dataset split | `ml/EXPERIMENT_RESULTS.md` | Train YOLOX-nano 7-class model once data passes gate | `bda9850` |
+| `V02-SEVEN-CLASS-TRAIN` | V0.2 | Complete and verified | Complete and verified | Run 1 epoch 45 and optimizer checkpoints verified. Historical exit code unavailable. | `ml/evidence/seven-class-run1.json` | Preserve the original local run | This checkpoint |
+| `V02-BALANCED-TRAIN` | V0.2 | In progress | In progress | Bounded CUDA validation run | `ml/EXPERIMENT_RESULTS.md` | Compare candidate checkpoints on validation | This checkpoint |
+| `V02-DATA-INTEGRITY` | V0.2 | In progress | In progress | PET material, physical groups, and redistribution review remain open | `ml/SEVEN_CLASS_DATA_READINESS.md` | Obtain material and capture IDs and resolve file-specific rights | This checkpoint |
 | `V02-ONNX-BACKEND` | V0.2 | In progress | Implemented but unverified | Current ONNX adapter loads experimental 2-class battery model only | `backend/app/services/onnx_detector.py` | Extend/verify 7-class ONNX loading and policy recycle gate | `662f890` |
 | `V02-RELEASE-GATE` | V0.2 | Not implemented | Not implemented | Requires >=80% hazard recall, <=15% metal-can FP, <=150 ms CPU P95 across 7 classes | `planning/ACCEPTANCE_CRITERIA.md` | Evaluate on fresh independent holdout before tagging `v0.2.0` | `bda9850` |
 

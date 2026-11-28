@@ -55,7 +55,7 @@ export function validateActuation(event: Inspection) {
   const mapping = { DIVERT_QUARANTINE: [0, 'Q'], RESCAN_HOLD: [90, 'H'], ALLOW_RECYCLE: [180, 'R'] }
   const expected = mapping[event?.decision]
   if (!Array.isArray(expected) || event.safety_state !== event.decision || !event.event_id ||
-      (event.model_mode === 'experimental_battery' && event.decision === 'ALLOW_RECYCLE') ||
+      (['experimental_battery', 'seven_class'].includes(event.model_mode ?? '') && event.decision === 'ALLOW_RECYCLE') ||
       event.servo_deg !== expected[0] || event.cmd !== expected[1] || typeof event.reason !== 'string') {
     throw new APIError('The API returned an invalid actuator response. The flap remains closed.')
   }

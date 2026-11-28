@@ -56,6 +56,11 @@ export function Intake({ connection, model, event, busy, error, inspect }: Retur
         <span className="mono">{model.model_version}</span><br />
         {(model.supported_classes ?? []).map(label).join(', ')}. Recycling is disabled for uploads.
       </p>}
+      {model?.model_mode === 'seven_class' && <p className="model-scope">
+        <strong>Experimental seven-class detector</strong><br />
+        <span className="mono">{model.model_version}</span><br />
+        {(model.supported_classes ?? []).map(label).join(', ')}. Uploads can quarantine or hold. Use a test fixture to demonstrate recycling.
+      </p>}
     </div>}
     <button className="primary submit" onClick={() => {
       const input = tab === 'fixture' ? selection : file

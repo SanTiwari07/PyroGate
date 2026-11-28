@@ -149,3 +149,32 @@ def test_corrupt_experimental_metadata_stays_on_hold(tmp_path, monkeypatch):
     with TestClient(create_app(tmp_path / "event.sqlite3")) as client:
         assert client.get("/healthz").status_code == 503
         assert upload(client, image_bytes()).json()["cmd"] == "H"
+
+
+@pytest.mark.parametrize(("label", "confidence", "expected", "reason"), [
+    ("pet_bottle", 0.85, "H", "EXPERIMENTAL_HOLD"),
+    ("metal_can", 0.72, "H", "EXPERIMENTAL_HOLD"),
+    ("paper_cardboard", 0.68, "H", "EXPERIMENTAL_HOLD"),
+    ("vape_device", 0.60, "Q", "HAZARD:vape_device"),
+    ("powerbank", 0.42, "Q", "UNCERTAIN_FAIL_SAFE"),
+    (None, 0.0, "H", "NO_OBJECT_DETECTED"),
+])
+def test_seven_class_detector_routing(tmp_path, label, confidence, expected, reason):
+    from app.services.yolox import CANONICAL_CLASSES
+
+    class SevenDetector:
+        version = "seven-class-test"
+        mode = "seven_class"
+        supported_classes = CANONICAL_CLASSES
+
+        def detect(self, rgb):
+            return [Detection(label=label, conf=confidence)] if label else []
+
+    with TestClient(create_app(tmp_path / "event.sqlite3", SevenDetector())) as client:
+        health = client.get("/healthz").json()
+        assert health["model_mode"] == "seven_class"
+        assert health["supported_classes"] == list(CANONICAL_CLASSES)
+        assert not health["live_recycle_authorized"]
+        result = upload(client, image_bytes()).json()
+        assert (result["cmd"], result["reason"]) == (expected, reason)
+        assert result["model_mode"] == "seven_class"

@@ -12,7 +12,7 @@ const reasons: Record<string, string> = {
   BLUR_QUALITY_FAIL: 'Frame sharpness is below the threshold. Rescan the object.',
   MODEL_NOT_READY: 'The detector is unavailable. The chute stays closed.',
   DETECTOR_FAILURE: 'Detector failure. The chute stays closed.',
-  EXPERIMENTAL_HOLD: 'Battery-only mode holds this image for review.',
+  EXPERIMENTAL_HOLD: 'The experimental detector holds this image for review.',
   NO_OBJECT_DETECTED: 'No object was detected.',
   SUBTHRESHOLD_RECYCLE: 'Confidence is below the recycling threshold.',
   THERMAL_ANOMALY: 'Thermal input reached the quarantine threshold.',
