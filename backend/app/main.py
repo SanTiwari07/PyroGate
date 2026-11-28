@@ -1,0 +1,225 @@
+import logging
+import os
+import sqlite3
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from time import perf_counter
+from typing import Annotated
+from uuid import uuid4
+
+from fastapi import FastAPI, File, Form, Query, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from PIL import Image
+from pydantic import BaseModel, ConfigDict, TypeAdapter
+from starlette.exceptions import HTTPException
+
+from .services.detector import Detector, ModelUnavailable, UnavailableDetector
+from .services.image_quality import MAX_BYTES, decode
+from .services.ledger import Ledger
+from .services.safety_gate import Decision, Detection, Source, evaluate, hold
+from .services.scenarios import SCENARIOS, ScenarioName
+
+POLICY_VERSION = "fsm-v1.0"
+DETECTIONS = TypeAdapter(list[Detection])
+log = logging.getLogger(__name__)
+
+
+class APIError(Exception):
+    def __init__(self, status: int, code: str, message: str):
+        self.status, self.code, self.message = status, code, message
+
+
+class ScenarioRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    scenario: ScenarioName
+
+
+def timestamp() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def error(status: int, code: str, message: str) -> JSONResponse:
+    return JSONResponse({"error": {"code": code, "message": message, "detail": None}}, status)
+
+
+class RequestLimit:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        limits = {"/api/v1/inspect": MAX_BYTES + 65536, "/api/v1/scenarios": 4096}
+        limit = limits.get(scope["path"]) if scope["type"] == "http" and scope["method"] == "POST" else None
+        if not limit:
+            await self.app(scope, receive, send)
+            return
+        body = bytearray()
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            chunk = message.get("body", b"")
+            if len(body) + len(chunk) > limit:
+                await error(413, "PAYLOAD_TOO_LARGE", "The request exceeds the upload limit.")(scope, receive, send)
+                return
+            body.extend(chunk)
+            if not message.get("more_body"):
+                break
+
+        sent = False
+
+        async def replay():
+            nonlocal sent
+            if sent:
+                return await receive()
+            sent = True
+            return {"type": "http.request", "body": bytes(body)}
+
+        await self.app(scope, replay, send)
+
+
+def create_app(db_path: Path | None = None, detector: Detector | None = None) -> FastAPI:
+    default_path = Path(__file__).resolve().parents[1] / "data" / "pyrogate.sqlite3"
+    ledger = Ledger(Path(db_path or os.getenv("PYROGATE_DB_PATH") or default_path).resolve())
+    detector = detector if detector is not None else UnavailableDetector()
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        ledger.initialize()
+        yield
+
+    app = FastAPI(title="PyroGate", version="0.1.0", lifespan=lifespan)
+
+    @app.exception_handler(APIError)
+    async def api_error(_request, exc):
+        return error(exc.status, exc.code, exc.message)
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_request, _exc):
+        return error(422, "INVALID_INPUT", "Check the fields and values in the request.")
+
+    @app.exception_handler(HTTPException)
+    async def http_error(_request, exc):
+        return error(exc.status_code, "HTTP_ERROR", str(exc.detail))
+
+    @app.exception_handler(sqlite3.Error)
+    async def persistence_error(_request, exc):
+        log.error("Inspection ledger operation failed", exc_info=exc)
+        return error(503, "LEDGER_UNAVAILABLE", "The inspection ledger is unavailable.")
+
+    @app.exception_handler(Exception)
+    async def unexpected_error(_request, exc):
+        log.error("Unexpected API error", exc_info=exc)
+        return error(500, "INTERNAL_ERROR", "The request could not be completed. Keep the chute on hold.")
+
+    app.add_middleware(RequestLimit)
+
+    def probe(require_model: bool) -> JSONResponse:
+        db_ready = ledger.ready()
+        onnx_ready = detector.version is not None
+        ready = db_ready and (onnx_ready or not require_model)
+        return JSONResponse({
+            "status": "ok" if db_ready and onnx_ready else "degraded",
+            "onnx_ready": onnx_ready, "db_ready": db_ready, "model_version": detector.version,
+            "policy_version": POLICY_VERSION, "timestamp_utc": timestamp(),
+        }, 200 if ready else 503)
+
+    @app.get("/healthz")
+    def health():
+        return probe(require_model=True)
+
+    @app.get("/livez")
+    def liveness():
+        return probe(require_model=False)
+
+    def record(start, source: Source, blur, thermal, simulated, detections, outcome, scenario=None):
+        top = outcome.detection
+        return ledger.append({
+            "event_id": str(uuid4()), "created_at_utc": timestamp(),
+            "source_mode": source, "scenario": scenario,
+            "model_version": detector.version if scenario is None else None,
+            "policy_version": POLICY_VERSION,
+            "decision": outcome.decision, "safety_state": outcome.decision,
+            "servo_deg": outcome.servo_deg, "cmd": outcome.cmd, "reason": outcome.reason,
+            "top_class": top.label if top else None, "top_conf": top.conf if top else None,
+            "blur_var": blur, "thermal_delta_c": thermal, "is_simulated_thermal": simulated,
+            "latency_ms": round((perf_counter() - start) * 1000, 2),
+            "detections": [d.model_dump(mode="json", exclude_none=True) for d in detections],
+            "command_seq": None,
+        })
+
+    @app.post("/api/v1/scenarios")
+    def run_scenario(request: ScenarioRequest):
+        start = perf_counter()
+        blur, values = SCENARIOS[request.scenario]
+        detections = [Detection(label=label, conf=conf) for label, conf in values]
+        return record(start, "SAMPLE_PRESET", blur, 0.0, False, detections,
+                      evaluate(detections, blur), request.scenario)
+
+    @app.post("/api/v1/inspect")
+    def inspect(
+        image: Annotated[UploadFile, File()],
+        source_mode: Annotated[Source, Form()] = "LIVE_AI_UPLOAD",
+        stream_mode: Annotated[bool, Form()] = False,
+        session_id: Annotated[str | None, Form(max_length=64)] = None,
+        thermal_delta_c: Annotated[float, Form(ge=-20, le=200, allow_inf_nan=False)] = 0.0,
+        is_simulated_thermal: Annotated[bool, Form()] = False,
+        device_id: Annotated[str, Form(pattern=r"^[a-zA-Z0-9_-]{1,64}$")] = "wokwi-esp32-01",
+    ):
+        start = perf_counter()
+        if source_mode == "SAMPLE_PRESET":
+            raise APIError(422, "USE_SCENARIO_ENDPOINT", "Run test fixtures through /api/v1/scenarios.")
+        if stream_mode and not session_id:
+            raise APIError(422, "SESSION_REQUIRED", "A session ID is required for stream mode.")
+        if stream_mode or source_mode == "LIVE_AI_WEBCAM":
+            raise APIError(422, "STREAM_UNSUPPORTED", "Camera and stream inspection are deferred.")
+        if thermal_delta_c != 0 and not is_simulated_thermal:
+            raise APIError(422, "THERMAL_SOURCE_REQUIRED", "Label nonzero thermal input as simulated.")
+        raw = image.file.read(MAX_BYTES + 1)
+        if not raw:
+            raise APIError(400, "EMPTY_FILE", "Select a non-empty image.")
+        if len(raw) > MAX_BYTES:
+            raise APIError(413, "PAYLOAD_TOO_LARGE", "The image exceeds 5 MiB.")
+        try:
+            rgb, blur = decode(raw)
+        except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+            raise APIError(422, "INVALID_IMAGE_FORMAT", "Use a valid single JPEG, PNG, or WebP up to 4096 px per edge.") from exc
+
+        detections = []
+        preliminary = evaluate([], blur, thermal_delta_c)
+        if preliminary.reason != "NO_OBJECT_DETECTED":
+            outcome = preliminary
+        elif detector.version is None:
+            outcome = hold("MODEL_NOT_READY")
+        else:
+            try:
+                raw_detections = detector.detect(rgb)
+                if not isinstance(raw_detections, list):
+                    raise ValueError("Detector must return a list")
+                # Revalidate field values even when an adapter returns Detection instances.
+                validated = [d.model_dump() if isinstance(d, Detection) else d for d in raw_detections]
+                detections = DETECTIONS.validate_python(validated, strict=True)
+                outcome = evaluate(detections, blur, thermal_delta_c)
+            except ModelUnavailable:
+                outcome = hold("MODEL_NOT_READY")
+            except Exception:
+                log.exception("Detector returned invalid data or failed")
+                detections = []
+                outcome = hold("DETECTOR_FAILURE")
+        return record(start, source_mode, blur, thermal_delta_c, is_simulated_thermal, detections, outcome)
+
+    @app.get("/api/v1/events")
+    def events(limit: Annotated[int, Query(ge=1, le=100)] = 20,
+               offset: Annotated[int, Query(ge=0, le=2**63 - 1)] = 0,
+               decision: Decision | None = None):
+        return ledger.recent(limit, offset, decision)
+
+    @app.get("/api/v1/metrics")
+    def metrics():
+        return ledger.metrics()
+
+    return app
+
+
+app = create_app()

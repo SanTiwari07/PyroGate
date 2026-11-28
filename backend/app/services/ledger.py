@@ -1,0 +1,95 @@
+import hashlib
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+from .safety_gate import Decision
+
+GENESIS = "0" * 64
+
+
+def encode(event: dict) -> str:
+    return json.dumps(event, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def event_hash(previous: str, event_json: str) -> str:
+    return hashlib.sha256(f"{previous}|{event_json}".encode()).hexdigest()
+
+
+class Ledger:
+    def __init__(self, path: Path):
+        self.path = path
+
+    def connect(self):
+        return closing(sqlite3.connect(self.path, timeout=5))
+
+    def initialize(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.connect() as db, db:
+            db.execute("PRAGMA journal_mode = WAL")
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS inspection_events (
+                    id TEXT PRIMARY KEY,
+                    created_at_utc TEXT NOT NULL,
+                    source_mode TEXT NOT NULL CHECK(source_mode IN
+                        ('SAMPLE_PRESET','LIVE_AI_UPLOAD','LIVE_AI_WEBCAM')),
+                    decision TEXT NOT NULL CHECK(decision IN
+                        ('ALLOW_RECYCLE','DIVERT_QUARANTINE','RESCAN_HOLD')),
+                    payload_json TEXT NOT NULL,
+                    prev_hash TEXT NOT NULL,
+                    sha256_hash TEXT NOT NULL UNIQUE
+                );
+                CREATE INDEX IF NOT EXISTS events_decision ON inspection_events(decision);
+            """)
+
+    def ready(self) -> bool:
+        try:
+            with closing(sqlite3.connect(self.path.as_uri() + "?mode=rw", uri=True, timeout=1)) as db:
+                db.execute("SELECT 1 FROM inspection_events LIMIT 1")
+            return True
+        except sqlite3.Error:
+            return False
+
+    def append(self, event: dict) -> dict:
+        payload = encode(event)
+        with self.connect() as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            previous = db.execute(
+                "SELECT sha256_hash FROM inspection_events ORDER BY rowid DESC LIMIT 1"
+            ).fetchone()
+            previous_hash = previous[0] if previous else GENESIS
+            digest = event_hash(previous_hash, payload)
+            db.execute(
+                "INSERT INTO inspection_events VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (event["event_id"], event["created_at_utc"], event["source_mode"],
+                 event["decision"], payload, previous_hash, digest),
+            )
+        return {**event, "prev_hash": previous_hash, "sha256_hash": digest}
+
+    def recent(self, limit: int, offset: int, decision: Decision | None) -> dict:
+        condition = " WHERE decision = ?" if decision else ""
+        args = (decision,) if decision else ()
+        with self.connect() as db, db:
+            db.execute("BEGIN")
+            total = db.execute(f"SELECT COUNT(*) FROM inspection_events{condition}", args).fetchone()[0]
+            rows = db.execute(
+                f"""SELECT payload_json, prev_hash, sha256_hash FROM inspection_events{condition}
+                    ORDER BY rowid DESC LIMIT ? OFFSET ?""", (*args, limit, offset),
+            ).fetchall()
+        return {"total": total, "limit": limit, "offset": offset, "items": [
+            {**json.loads(payload), "prev_hash": previous, "sha256_hash": digest}
+            for payload, previous, digest in rows
+        ]}
+
+    def metrics(self) -> dict:
+        with self.connect() as db:
+            total, quarantine, recycle, hold, tests = db.execute("""
+                SELECT COUNT(*), COUNT(CASE WHEN decision = 'DIVERT_QUARANTINE' THEN 1 END),
+                    COUNT(CASE WHEN decision = 'ALLOW_RECYCLE' THEN 1 END),
+                    COUNT(CASE WHEN decision = 'RESCAN_HOLD' THEN 1 END),
+                    COUNT(CASE WHEN source_mode = 'SAMPLE_PRESET' THEN 1 END)
+                FROM inspection_events
+            """).fetchone()
+        return dict(total_scanned=total, quarantined_count=quarantine, recycled_count=recycle,
+                    rescan_hold_count=hold, test_events=tests, upload_events=total - tests)
