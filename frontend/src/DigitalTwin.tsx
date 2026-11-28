@@ -16,6 +16,10 @@ export function ChuteSchematic({ angle, objectId, virtual = false }: { angle: nu
         <path d="M240 53v96m0 0-91 75v36m91-111 91 75v36" fill="none" stroke="#c4cbc2" strokeDasharray="4 6" strokeWidth="1.5"/>
         <path className="route-line" d={path} fill="none" strokeWidth="2" strokeDasharray="3 5"/>
         <path d="M196 50h88M105 260h88m94 0h88" stroke="#455145" strokeWidth="3" strokeLinecap="round"/>
+        {virtual && <g className="virtual-hold-bay">
+          <rect x="205" y="105" width="70" height="39" rx="5"/>
+          <text x="240" y="130" textAnchor="middle">HOLD BAY</text>
+        </g>}
         <circle cx="240" cy="155" r="10" fill="#e8ebe6" stroke="#455145" strokeWidth="2"/>
         <g className="flap" style={{ transform: 'rotate(' + (angle - 90) / 2 + 'deg)' }}>
           <rect x="199" y="150" width="82" height="10" rx="5" fill="currentColor"/><circle cx="240" cy="155" r="3" fill="#fff"/>

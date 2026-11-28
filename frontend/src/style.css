@@ -112,9 +112,12 @@ td:first-child, td:nth-child(2) { white-space: nowrap; }
 .device-data dt, .device-form label { font-size: .77rem; font-weight: 750; }
 .device-data dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 .hardware-modes { display: grid; gap: 8px; margin-top: 20px; }
-.hardware-modes .switch { width: fit-content; max-width: 100%; flex-wrap: wrap; }
+.hardware-modes .switch { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; }
 .virtual-workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .virtual-controls { display: grid; align-content: start; gap: 16px; }
+.virtual-controls .device-data { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.virtual-hold-bay rect { fill: none; stroke: #839182; stroke-dasharray: 3 4; }
+.schematic.hold .virtual-hold-bay rect { stroke: currentColor; stroke-width: 2; }
 .virtual-oled { display: grid; gap: 7px; padding: 13px 16px; margin-top: 16px; border-radius: 12px; background: #172219; color: #d3f6cd; font-family: monospace; }
 .virtual-oled span { display: flex; align-items: center; gap: 7px; font-size: .78rem; }
 .virtual-indicators, .virtual-buttons { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 10px; }
