@@ -4,6 +4,15 @@
 
 Status values follow the assignment taxonomy: `Complete and verified`, `Implemented but unverified`, `In progress`, `Blocked by external dependency`, `Not implemented`.
 
+## Focused three-class MVP demonstration
+
+| Requirement | Status | Evidence or remaining dependency |
+| --- | --- | --- |
+| Focused scope and model reporting | Complete and verified | Health and dashboard report scope and full active output roster. Source, detections, latency, decisions and hardware responses remain visible. |
+| Rights-cleared three-class dataset | Blocked by external dependency | The reviewed battery core is available. Can boxes, grouping, genuine mixed scenes and independent coverage are open. [Dataset profile](../ml/FOCUSED_DATA_PROFILE.md) |
+| Dedicated three-class training and qualification | Blocked by external dependency | No run or export. Frozen seven-class results and fresh diagnostic routing are available. Live recycling and weight distribution remain gated. [Evaluation](../ml/INDEPENDENT_EVALUATION.md#focused-mvp-qualification-follow-up--2026-11-28) |
+| Offline judge workflow and source prerelease | Complete and verified | Offline startup, SQLite persistence, CSV, virtual controls, and model-backed browser inspections passed. [Checkpoint](PROTOTYPE_STATUS.md#focused-three-class-demonstration--2026-11-28) |
+
 ## V0.1 — Functional Prototype
 
 | Requirement ID | Version | Implementation Status | Verification Status | Blocking Condition | Evidence Path | Next Action | Commit Hash |

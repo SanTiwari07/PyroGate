@@ -10,6 +10,8 @@ The operator console supports labeled test scenarios and image uploads. FastAPI 
 
 ## Current project status
 
+**Focused MVP demonstration.** Cylindrical lithium-ion cells and pouch batteries are quarantine targets. Metal cans are recycling candidates. The local demonstration uses the frozen experimental seven-class YOLOX-Nano graph when an authorized copy is available. PET bottles, paper/cardboard, vape devices and powerbanks are deferred from MVP qualification. Vape and powerbank detections remain visible and can trigger quarantine. The focused dataset and fresh independent benchmark are incomplete, so the release is a source-only prerelease. [Download the prerelease](https://github.com/SanTiwari07/PyroGate/releases/tag/v0.4.0-focused-demo.1) · [Architecture decision](planning/DECISION_LOG.md#adr-019--focused-three-class-demonstration-and-qualification) · [Qualification results](ml/INDEPENDENT_EVALUATION.md#focused-mvp-qualification-follow-up--2026-11-28)
+
 The repository history is consolidated on `main`, while each milestone remains tracked against its acceptance criteria:
 
 - **V0.1 — Published functional prototype (`v0.1.0`):** Complete and verified with labeled fixtures, FastAPI safety gate, SQLite ledger, browser Digital Twin, one-command startup (`.\start.ps1`), and standalone Wokwi ESP32 simulation.
@@ -48,7 +50,7 @@ Open the [operator console](http://127.0.0.1:5173) or [FastAPI docs](http://127.
 
 ## Experimental ONNX detectors
 
-Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a compatible local export directory containing `model.onnx` and `metadata.json`, then run `.\start.ps1`. The console reports model version, detections, boxes, confidence, and measured inference time. Both experimental model profiles can quarantine or hold. Diagnostic fixtures exercise all three routes. [Training and export instructions](ml/README.md)
+Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a compatible local export directory containing `model.onnx` and `metadata.json`, then run `.\start.ps1`. The upload panel reports the focused classes, active model output classes, experimental outputs, version, detections, boxes, confidence and measured inference time. Both experimental model profiles can quarantine or hold. Diagnostic fixtures exercise all three routes. Unsupported hazards can produce high-confidence can predictions. [Training and export instructions](ml/README.md)
 
 ## Judge demonstration
 

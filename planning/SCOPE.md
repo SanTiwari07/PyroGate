@@ -4,6 +4,12 @@
 **Final Submission:** December 20, 2026 (9:00 PM PST)  
 **Sprint Capacity Assumption:** ~60 engineering hours across 22 calendar days (Nov 28 – Dec 20, 2026)
 
+## Current MVP scope
+
+The hackathon demonstration focuses on `li_ion_cell` and `pouch_battery` for quarantine and `metal_can` as a recycling candidate. A candidate can holds or quarantines under the current live policy. Labeled fixtures exercise 180° recycling. `pet_bottle`, `paper_cardboard`, `vape_device` and `powerbank` remain experimental outputs of the earlier graph. The full earlier seven-class plan below is retained for reference. The active scope is set by ADR-019. [Decision](DECISION_LOG.md#adr-019--focused-three-class-demonstration-and-qualification)
+
+Demonstrate actual local ONNX measurements when an authorized model is installed, the offline Virtual Hardware Lab, persistent SQLite and CSV, and the separately labeled Wokwi firmware simulation. The physical bench remains documented with prior simulator evidence used for hardware verification. [Judge walkthrough](DEMO.md#current-judge-walkthrough)
+
 ---
 
 ## 1. Priority Tiers (P0–P3)

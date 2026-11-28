@@ -2,6 +2,11 @@
 
 All significant planning, requirement, architectural, and compliance updates are recorded chronologically below.
 
+## Focused three-class demonstration · 2026-11-28
+
+- Adopted a cylindrical cell, pouch battery and metal can MVP scope. Preserved the full seven-class research graph and made the distinction visible in health and the console.
+- Verified the frozen graph's parity and ran challenge uploads with the existing fail-safe policy. The dedicated training dataset and fresh independent qualification remain open. [Checkpoint](PROTOTYPE_STATUS.md#focused-three-class-demonstration--2026-11-28)
+
 ## V0.4 demonstration preview · 2026-11-28
 
 - Added offline startup after initial dependency setup and recent inspection CSV export.

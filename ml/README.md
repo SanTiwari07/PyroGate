@@ -2,6 +2,10 @@
 
 The `Detector` protocol in [backend/app/services/detector.py](../backend/app/services/detector.py) accepts a decoded RGB frame and returns canonical class detections, confidences, and optional normalized boxes. The pipeline validates detector output before evaluating the deterministic gate. V0.1 ships with an unavailable detector and a separate set of labeled, deterministic policy fixtures.
 
+## Focused MVP
+
+The current scope covers `li_ion_cell`, `pouch_battery` and `metal_can`. Install an authorized local copy of the frozen seven-class ONNX export to demonstrate inference. The application reports all seven outputs and retains deferred hazard detections for routing. Uploads can quarantine or hold, and a diagnostic fixture demonstrates recycling. The dedicated three-class profile is blocked before training. [Dataset audit](FOCUSED_DATA_PROFILE.md) · [Baseline and challenge results](INDEPENDENT_EVALUATION.md#focused-mvp-qualification-follow-up--2026-11-28)
+
 ## Windows CUDA environment
 
 V0.2 uses Apache-2.0 YOLOX-nano and Python 3.12. The training environment is separate from the FastAPI `.venv`. Run from the repository root. [Detector decision](../planning/DECISION_LOG.md#adr-007-object-detector-architecture--open-source-license-alignment)

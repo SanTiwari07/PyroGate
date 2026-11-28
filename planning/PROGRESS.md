@@ -3,7 +3,7 @@
 **Last Updated:** 2026-11-28  
 **Current Phase:** Integrated educational demonstration verified on `main`.
 
-**Current Milestone:** The source-only demonstration preview adds offline startup, recent CSV export and clearer experimental-model disclosure. The detector's minority recall and source provenance keep V0.2 and V0.3 release gates open. [Current checkpoint](PROTOTYPE_STATUS.md) · [Completion matrix](COMPLETION_STATUS.md)
+**Current Milestone:** The focused demonstration covers cylindrical cells, pouch batteries and metal cans. The existing experimental graph runs locally with full detection reporting and quarantine-or-hold uploads. Offline startup, CSV and the virtual hardware workflow passed regression. Fresh model qualification and weight redistribution remain open. [Current checkpoint](PROTOTYPE_STATUS.md) · [Completion matrix](COMPLETION_STATUS.md)
 
 ---
 

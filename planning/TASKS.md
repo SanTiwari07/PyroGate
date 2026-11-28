@@ -3,6 +3,16 @@
 **Status Legend:** `NOT STARTED` | `IN PROGRESS` | `BLOCKED` | `IMPLEMENTED` | `TESTED` | `VERIFIED` | `COMPLETED`  
 *(Per governance rules, no task may be marked `COMPLETED` without actual implementation and verification evidence.)*
 
+## Focused MVP qualification backlog
+
+| Task | Status | Evidence or dependency |
+| --- | --- | --- |
+| Adopt focused scope and display experimental capability | VERIFIED | ADR-019, health probe, backend routing regression and model-enabled Playwright. |
+| Verify offline judge workflow | VERIFIED | Fixture fallback, local ONNX uploads, virtual controls, SQLite restart and CSV. [Checkpoint](PROTOTYPE_STATUS.md#focused-three-class-demonstration--2026-11-28) |
+| Assemble training and validation data | BLOCKED | Resolve can box rights and grouping. Add reviewed hard negatives and genuine mixed captures while preserving all frozen reservations. |
+| Run bounded dedicated experiment and independent evaluation | BLOCKED | Freeze a new grouped evaluation roster and clear training data readiness. |
+| Qualify live recycling and publish model weights | BLOCKED | Independent class, routing and unsupported-hazard evaluation plus model lineage review. |
+
 ---
 
 ## Pre-Implementation Human Gates
