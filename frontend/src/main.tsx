@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Activity, ArrowRight, CircleAlert, ClipboardList, Cpu, FlaskConical, PackageCheck, Shield, Wifi, WifiOff } from 'lucide-react'
 import { DigitalTwin } from './DigitalTwin'
+import { ConnectedWokwi } from './ConnectedWokwi'
 import { Intake } from './Intake'
 import { decisions, label, percent, reason, source, useInspection } from './inspection'
 import './style.css'
@@ -65,7 +66,7 @@ function App() {
       </section>
 
       <section className="hardware" id="hardware">
-        <div><span className="eyebrow"><Cpu size={16}/> ESP32 hardware</span><h2>Wokwi simulation</h2>
+        <div><span className="eyebrow"><Cpu size={16}/> ESP32 hardware</span><h2>Standalone Wokwi</h2>
           <p>Run the ESP32 circuit independently with serial commands and a virtual distance sensor.</p>
           <a className="primary" href={wokwi} target="_blank" rel="noreferrer">
             Launch Interactive Wokwi Simulation <ArrowRight size={17}/></a>
@@ -75,6 +76,7 @@ function App() {
           <p>Start the simulation, set the sensor to 10 cm, and send <code>R</code>, <code>Q</code>, or <code>H</code> in Serial Monitor. Release E-stop before sending <code>X</code>.</p>
         </div>
       </section>
+      <ConnectedWokwi onRecorded={state.refresh}/>
     </main>
     <footer className="wrap footer">
       <div><span>PyroGate · Educational prototype</span>

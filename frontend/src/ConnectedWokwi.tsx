@@ -1,0 +1,116 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { Cpu } from 'lucide-react'
+import { request, validateActuation, type Decision, type Inspection } from './api'
+import { decisions, label } from './inspection'
+
+interface DeviceStatus {
+  device_id: string
+  connection: 'connected' | 'disconnected' | 'unavailable'
+  last_heartbeat_at_utc: string | null
+  last_telemetry_at_utc: string | null
+  command: { seq: number; safety_state: Decision; delivery: 'pending' | 'delivered' | 'expired' } | null
+  acknowledgement: { seq: number; result: string; received_at_utc: string } | null
+  telemetry: {
+    safety_state: string
+    servo_deg: number
+    distance_cm: number | null
+    estop_active: boolean
+    watchdog_ok: boolean
+  } | null
+}
+
+function DeviceTime({ value }: { value?: string | null }) {
+  return value ? <time dateTime={value} title={value}>{new Date(value).toLocaleTimeString()}</time> : '—'
+}
+
+export function ConnectedWokwi({ onRecorded }: { onRecorded: () => Promise<void> }) {
+  const [status, setStatus] = useState<DeviceStatus | null>(null)
+  const [scenario, setScenario] = useState('clean')
+  const [token, setToken] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const connected = status?.connection === 'connected'
+
+  useEffect(() => {
+    let mounted = true
+    let timer: ReturnType<typeof setTimeout>
+    async function poll() {
+      const next = await request<DeviceStatus>('/api/v1/device/status').catch(() => null)
+      if (!mounted) return
+      setStatus(next)
+      timer = setTimeout(poll, 500)
+    }
+    void poll()
+    return () => { mounted = false; clearTimeout(timer) }
+  }, [])
+
+  async function sendFixture(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!connected || !status || busy) return
+    setMessage('')
+    setError('')
+    setBusy(true)
+    try {
+      const result = await request<Inspection>('/api/v1/device/command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Operator-Token': token },
+        body: JSON.stringify({ device_id: status.device_id, scenario }),
+      })
+      const decision = validateActuation(result)
+      setMessage('Queued fixture · ' + decisions[decision.decision][0])
+      void onRecorded()
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Fixture could not be queued.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const telemetry = status?.telemetry
+  const command = status?.command
+  const ack = status?.acknowledgement
+  return <section className="panel device-panel" aria-labelledby="device-title">
+    <div className="panel-head">
+      <div><span className="eyebrow"><Cpu size={15}/> ESP32 telemetry</span><h2 id="device-title">Connected Wokwi</h2></div>
+      <span className={'pill ' + (connected ? 'recycle' : 'hold')} role="status">
+        {connected ? 'Connected' : status?.connection === 'disconnected' ? 'Disconnected' : 'Unavailable'}
+      </span>
+    </div>
+    <div className="device-workspace">
+      <div>
+        {!connected && telemetry && <p className="muted">Last received values. The simulator is disconnected.</p>}
+        <dl className="device-data">
+          <div><dt>Device</dt><dd className="mono">{status?.device_id ?? '—'}</dd></div>
+          <div><dt>Operating mode</dt><dd>{telemetry ? 'Wokwi simulation' : '—'}</dd></div>
+          <div><dt>Safety state</dt><dd>{label(telemetry?.safety_state).toLowerCase()}</dd></div>
+          <div><dt>Reported servo position</dt><dd data-testid="reported-servo">{telemetry ? telemetry.servo_deg + '°' : '—'}</dd></div>
+          <div><dt>Reported distance</dt><dd>{telemetry?.distance_cm == null ? '—' : telemetry.distance_cm.toFixed(1) + ' cm'}</dd></div>
+          <div><dt>Emergency stop</dt><dd>{telemetry ? telemetry.estop_active ? 'Latched' : 'Clear' : '—'}</dd></div>
+          <div><dt>Watchdog</dt><dd>{telemetry ? telemetry.watchdog_ok ? 'Ready' : 'Timed out' : '—'}</dd></div>
+          <div><dt>Last heartbeat</dt><dd><DeviceTime value={status?.last_heartbeat_at_utc}/></dd></div>
+          <div><dt>Last telemetry</dt><dd><DeviceTime value={status?.last_telemetry_at_utc}/></dd></div>
+          <div><dt>Current command</dt><dd>{command ? decisions[command.safety_state][0] + ' · ' + command.delivery : '—'}</dd></div>
+          <div><dt>Command acknowledgement</dt><dd data-testid="device-ack">
+            {ack ? <>{label(ack.result).toLowerCase()} · <DeviceTime value={ack.received_at_utc}/></> : '—'}
+          </dd></div>
+        </dl>
+      </div>
+      <form className="device-form" onSubmit={sendFixture}>
+        <h3>Deterministic integration test</h3>
+        <label>Test fixture<select value={scenario} onChange={event => setScenario(event.target.value)}>
+          <option value="clean">Clean PET bottle · recycle</option>
+          <option value="hazard">Lithium-ion cell · quarantine</option>
+          <option value="blur">Blurry frame · safe hold</option>
+        </select></label>
+        <label>Operator token<input type="password" autoComplete="off" value={token}
+          onChange={event => setToken(event.target.value)} maxLength={128}/></label>
+        <button className="primary" disabled={!connected || token.length < 32 || busy}>
+          {busy ? 'Sending…' : 'Send fixture to Wokwi'}
+        </button>
+        {message && <small role="status">{message}</small>}
+        {error && <small className="error" role="alert">{error}</small>}
+      </form>
+    </div>
+  </section>
+}

@@ -116,5 +116,5 @@ export function useInspection() {
     }
   }
 
-  return { connection, model, event: connection === 'online' ? event : null, events, metrics, busy, error, historyError, inspect }
+  return { connection, model, event: connection === 'online' ? event : null, events, metrics, busy, error, historyError, inspect, refresh }
 }
