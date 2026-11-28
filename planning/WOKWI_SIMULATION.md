@@ -1,0 +1,115 @@
+# Wokwi Hardware Simulation Specification — PyroGate
+
+**Platform:** [https://wokwi.com/](https://wokwi.com/) | **Docs:** [https://docs.wokwi.com/](https://docs.wokwi.com/)  
+**Priority:** **P0 Mandatory Core Deliverable**
+
+---
+
+## 1. Simulation Objectives
+
+1. Provide remote Arbiter Hacks V1 judges an interactive, zero-hardware-required public URL demonstrating PyroGate's complete embedded controller behavior.
+2. Execute real compiled ESP32 C++ firmware (`sketch.ino` + shared core) enforcing deterministic safety states, ultrasonic object detection, servo chute diversion, LEDs, buzzer alarm, OLED telemetry, emergency stop, and `2500 ms` watchdog fail-safe recovery.
+3. Support live integration with the deployed FastAPI backend via Wokwi's `Wokwi-GUEST` virtual Wi-Fi (when online) **and** full standalone interactive operation via Serial/virtual controls so the simulation never depends on fragile external tunnels.
+4. Enable automated regression testing via `wokwi-cli` YAML scenarios ([SIMULATION_TESTING.md](./SIMULATION_TESTING.md)).
+
+---
+
+## 2. Microcontroller Selection & Justification (`ADR-004`)
+
+| Criterion | Arduino Uno (`ATmega328P`) | ESP32 DevKitC v4 (`board-esp32-devkit-c-v4`) |
+| :--- | :--- | :--- |
+| **Network Connectivity in Wokwi** | None (USB Serial only; **cannot** reach browser Web Serial or deployed backend from public Wokwi URL) | Built-in `Wokwi-GUEST` Wi-Fi (`10.10.0.2`) supporting outbound HTTP/HTTPS/MQTT directly in judge's browser |
+| **Remote Judge Interactivity** | Manual Serial Monitor typing only | **Both** automatic HTTPS command/telemetry sync with deployed PyroGate backend AND manual Serial/button controls |
+| **GPIO & I2C OLED Support** | Limited pins (`0/1` shared with UART); tight 2 KB RAM with SSD1306 + JSON | Abundant GPIOs, 520 KB SRAM, native hardware I2C (`GPIO 21/22`) for `board-ssd1306` |
+| **Wokwi & Physical Cost** | \$0 Wokwi / ~\$5–\$10 physical | \$0 Wokwi / ~\$6–\$12 physical |
+| **Selection** | Fallback for physical benchtop only | **SELECTED PRIMARY** |
+
+---
+
+## 3. Supported Wokwi Components & Complete Circuit Design
+
+All parts verified against official Wokwi component library (`SRC-017`):
+
+| Part ID (`diagram.json`) | Wokwi Type | Purpose | Attributes |
+| :--- | :--- | :--- | :--- |
+| `esp` | `board-esp32-devkit-c-v4` | Main controller & `Wokwi-GUEST` Wi-Fi | Standard ESP32 DevKitC v4 |
+| `ultrasonic` | `wokwi-hc-sr04` | Chute intake distance sensor (interactive slider 2–400 cm) | `distance: 35` (initial idle > 15 cm) |
+| `servo` | `wokwi-servo` | Chute diverter baffle (`0°` Quar, `90°` Closed, `180°` Recyc) | `horn: "single"` |
+| `led_red` | `wokwi-led` | Quarantine / E-Stop active indicator | `color: "red"` |
+| `led_green` | `wokwi-led` | Verified Clean Recycle indicator | `color: "green"` |
+| `led_yellow` | `wokwi-led` | Hold / Uncertain / Watchdog Comm Fault indicator | `color: "yellow"` |
+| `r_red`, `r_green`, `r_yellow` | `wokwi-resistor` | Current-limiting resistors (`220` Ohm) | `value: "220"` |
+| `buzzer` | `wokwi-buzzer` | Hazard & E-Stop audible alarm | `mode: "smooth"`, `volume: "0.7"` |
+| `btn_estop` | `wokwi-pushbutton` | Emergency Stop momentary button | `color: "red"`, `label: "E-STOP"`, `key: "e"` |
+| `oled` | `board-ssd1306` | 128x64 I2C status screen (State, Angle, Dist, Mode) | `i2cAddress: "0x3c"` |
+
+### Circuit Connections (`diagram.json` Pin Mapping)
+- `esp:5V` / `esp:VIN` → `ultrasonic:VCC`, `servo:V+` (red)
+- `esp:3V3` → `oled:VCC` (red)
+- `esp:GND.1` / `esp:GND.2` → `ultrasonic:GND`, `servo:GND`, `oled:GND`, `buzzer:1`, `btn_estop:1.l`, `r_red:2`, `r_green:2`, `r_yellow:2` (black)
+- `esp:4` → `ultrasonic:TRIG` (green)
+- `esp:5` → `ultrasonic:ECHO` (purple)
+- `esp:18` → `servo:PWM` (orange)
+- `esp:25` → `r_red:1` → `led_red:A` (`led_red:C` → `r_red:2` or series LED→resistor→GND)
+- `esp:26` → `r_green:1` → `led_green:A`
+- `esp:27` → `r_yellow:1` → `led_yellow:A`
+- `esp:14` → `buzzer:2`
+- `esp:33` → `btn_estop:2.l` (`INPUT_PULLUP`)
+- `esp:21` → `oled:SDA`, `esp:22` → `oled:SCL`
+
+---
+
+## 4. Planned Simulation Project Directory (`simulation/wokwi/`)
+
+```text
+simulation/
+├── shared_core/
+│   ├── pyrogate_policy.h       # Shared state enum, angles, watchdog & command parser
+│   └── pyrogate_policy.cpp
+└── wokwi/
+    ├── sketch.ino              # ESP32 entrypoint (Wi-Fi Wokwi-GUEST + HAL + loop)
+    ├── diagram.json            # Validated Wokwi circuit schematic
+    ├── libraries.txt           # ESP32Servo, ArduinoJson, Adafruit SSD1306, Adafruit GFX
+    ├── wokwi.toml              # Firmware path + RFC2217/CLI settings
+    ├── README.md               # Judge interaction & CLI reproduction guide
+    ├── scenarios/              # Automated wokwi-cli YAML scenarios (STC-001..STC-008)
+    └── evidence/               # Captured CLI logs, screenshots, and test outputs
+```
+
+---
+
+## 5. Backend Integration Strategy & Public Gateway Verification
+
+### Why Web Serial Cannot Bridge to Wokwi Browser
+Browser Web Serial (`navigator.serial`) accesses host OS USB/COM serial ports. Wokwi runs simulated ESP32 firmware in WebAssembly inside `wokwi.com`, completely isolated from `navigator.serial`.
+
+### Selected Live Sync Protocol: Outbound HTTPS Polling via `Wokwi-GUEST`
+1. Simulated ESP32 connects to `Wokwi-GUEST` (open Wi-Fi, no password, DHCP `10.10.0.2`).
+2. Firmware syncs SNTP (`configTime(0, 0, "pool.ntp.org")`) if TLS verification is enabled (or targets HTTPS deployed backend endpoint).
+3. Every `500 ms` (or immediately on `DROP_DETECTED`), ESP32 calls `GET https://<DEPLOYED_BACKEND>/api/v1/device/command?device_id=wokwi-esp32-01&last_seq=<N>`.
+4. When a judge runs an inspection on the PyroGate web dashboard (or sends a `MANUAL TEST INPUT` command), the backend queues `{cmd, seq, ttl_ms: 2000}`.
+5. ESP32 receives the command, validates sequence & TTL, actuates Servo/LEDs/Buzzer/OLED, and posts `POST /api/v1/device/telemetry` with `source_mode: "WOKWI_SIMULATION"`.
+6. **Note on Public Gateway Rate/Timeout & Proof of Concept (`TASK-015`):** During implementation, we will run an actual proof-of-concept test from public Wokwi (`wokwi.com`) to the deployed HTTPS backend. If cloud cold starts or gateway latency exceed `2500 ms` in shared Wokwi browser sessions, the firmware **automatically** falls back to **Standalone Interactive Mode** (driven by Serial `Q`/`R`/`H`/`E`/`X` commands + ultrasonic slider + E-Stop button) and displays `STANDALONE MODE` on the OLED—and the dashboard explicitly discloses the demonstration boundary without faking synchronization!
+
+---
+
+## 6. Mandatory 8 Simulation Scenarios
+
+| Scenario | Trigger / Input | Expected Hardware & Firmware Behavior |
+| :--- | :--- | :--- |
+| **1. Idle** | Boot / `dist >= 15 cm` | Servo `90°` Closed; all 3 LEDs OFF (or standby heartbeat); buzzer OFF; OLED `IDLE 90d`. |
+| **2. Clean Recyclable** | `dist < 15 cm` + valid `R` command | Servo `180°`; Green LED ON; Red/Yellow OFF; buzzer OFF; event logged. |
+| **3. Battery Hazard** | `dist < 15 cm` + valid `Q` command | Servo `0°`; Red LED ON; buzzer alarm pulses; event logged. |
+| **4. Uncertain Detection** | Valid `H` / `UNCERTAIN_FAIL_SAFE` (`0°` Quar or `90°` Hold) | Yellow LED ON (or Red+Yellow for uncertain quarantine); **never** moves to `180°` Recycle. |
+| **5. Communication Failure** | Drop Wi-Fi / stop heartbeat `> 2500 ms` | Watchdog fires → `COMM_FAULT_SAFE` → Servo returns to `90°`, Yellow LED ON, Red/Green OFF, emits `WATCHDOG_TIMEOUT`. |
+| **6. Emergency Stop** | Press `btn_estop` (`GPIO 33` LOW) or `E` cmd | Latch `EMERGENCY_STOP` → Servo `90°`, Red LED flashes/ON, buzzer alert; `Q`/`R` commands rejected until explicit `X` reset! |
+| **7. Invalid Command** | Send malformed JSON, unknown byte `Z`, or expired `age_ms > ttl_ms` | Command rejected; emits `INVALID_CMD` / `EXPIRED_CMD`; servo stays safely closed (`90°`) or unchanged in safe state. |
+| **8. System Recovery** | Restore heartbeat/comm OR send `X` after E-Stop released | Runs recovery check (`estop_pin == HIGH` + valid `P` ping) → clears fault → returns to `IDLE (90°)`. |
+
+---
+
+## 7. Public Sharing & Judge Interaction Instructions
+
+- Publish Wokwi project publicly under team account and link prominently via **"Open Interactive Hardware Simulation"** in PyroGate's Hardware Simulation panel.
+- Include clear 4-step instructions in `simulation/wokwi/README.md` and on the dashboard telling judges: (1) Click Green Play, (2) Click HC-SR04 to drag distance `< 15 cm`, (3) Run an image inspection on PyroGate (or type `Q`/`R`/`H`/`E`/`X` in Serial Monitor), (4) Press red `E-STOP` button (`e` key) to verify lockout & recovery.
+- **Simulation Limitations Disclosure:** Wokwi models electrical logic and firmware timing only; it does not validate mechanical torque, real ultrasonic reflections, battery chemistry, or industrial fire safety.

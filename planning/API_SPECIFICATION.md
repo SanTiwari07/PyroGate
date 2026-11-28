@@ -1,0 +1,172 @@
+# API & Communication Contracts — PyroGate
+
+**Base Prefix:** `/api/v1` (except `/healthz`)  
+**Content Type:** `application/json` (except `POST /api/v1/inspect` using `multipart/form-data`, and `/export/*` returning streamable `.jsonl` / `.csv`).
+
+---
+
+## 1. Endpoint Summary
+
+| ID | Method | Path | Purpose | Auth |
+| :--- | :--- | :--- | :--- | :--- |
+| `API-001` | `GET` | `/healthz` | Container, ONNX session & SQLite readiness probe | Public |
+| `API-002` | `POST` | `/api/v1/inspect` | Run blur gate + ONNX detection + safety FSM + ledger write | Public (Rate-limited) |
+| `API-003` | `GET` | `/api/v1/events` | Paginated inspection audit ledger | Public |
+| `API-004` | `GET` | `/api/v1/metrics` | Aggregated counts, purity %, P95 latency, modeled avoided risk | Public |
+| `API-005` | `POST` | `/api/v1/quarantine/{event_id}/label` | Submit ground-truth operator label (`confirm_hazard` / `mark_safe`) | Public demo / Optional token |
+| `API-006` | `GET` | `/api/v1/export/jsonl` | Export reviewed samples in YOLO/JSONL manifest format | Public |
+| `API-007` | `GET` | `/api/v1/export/csv` | Export inspection audit ledger as CSV | Public |
+| `API-008` | `GET` | `/api/v1/device/command` | Poll latest valid non-expired actuator command (Wokwi ESP32) | Device Key / Demo ID |
+| `API-009` | `POST` | `/api/v1/device/telemetry` | Ingest Wokwi ESP32 or physical hardware telemetry | Device Key / Demo ID |
+| `API-010` | `POST` | `/api/v1/device/command` | Enqueue manual test command (`Q`, `R`, `H`, `E`, `X`) from UI | Demo Rate-limited / Token |
+
+---
+
+## 2. Detailed Endpoint Specifications
+
+### `API-001`: `GET /healthz`
+- **Response `200 OK`:**
+```json
+{
+  "status": "ok",
+  "onnx_ready": true,
+  "db_ready": true,
+  "model_version": "pyro-v1.0-onnx",
+  "policy_version": "fsm-v1.0",
+  "timestamp_utc": "2026-12-05T10:15:30Z"
+}
+```
+- **Error `503 Service Unavailable`:** Returned if `onnx_ready` or `db_ready` is `false`.
+
+### `API-002`: `POST /api/v1/inspect`
+- **Request (`multipart/form-data`):**
+  - `image`: binary file (`.jpg`, `.jpeg`, `.png`, `.webp`, max `5 MB`) — **Required**
+  - `source_mode`: `"LIVE_AI_UPLOAD" | "LIVE_AI_WEBCAM" | "SAMPLE_PRESET"` (default `"LIVE_AI_UPLOAD"`)
+  - `stream_mode`: boolean (`false` default; enables 3-frame temporal voting when `true`)
+  - `session_id`: string (required when `stream_mode=true`, max 64 chars)
+  - `thermal_delta_c`: float (`0.0` default; range `[-20.0, 200.0]`)
+  - `is_simulated_thermal`: boolean (`false` default; must be `true` if `thermal_delta_c != 0` without hardware IR)
+  - `device_id`: string (default `"wokwi-esp32-01"`)
+- **Validation Rules:** Reject zero-byte file (`400`), `> 5 MB` (`413`), non-image/corrupt bytes (`422`), invalid `source_mode` (`422`).
+- **Response `200 OK`:**
+```json
+{
+  "event_id": "a7c2f9c0-9c3c-4f20-9a14-83e49c1a1234",
+  "created_at_utc": "2026-12-05T10:16:02Z",
+  "source_mode": "LIVE_AI_UPLOAD",
+  "decision": "DIVERT_QUARANTINE",
+  "servo_deg": 0,
+  "cmd": "Q",
+  "reason": "HAZARD:li_ion_cell",
+  "blur_var": 214.6,
+  "thermal_delta_c": 0.0,
+  "is_simulated_thermal": false,
+  "latency_ms": 84.2,
+  "detections": [
+    {
+      "label": "li_ion_cell",
+      "conf": 0.89,
+      "bbox": [0.31, 0.24, 0.54, 0.62]
+    }
+  ],
+  "command_seq": 14,
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256_hash": "6f8a2b1c..."
+}
+```
+- **Error Responses:** `400 EMPTY_FILE`, `413 PAYLOAD_TOO_LARGE`, `422 INVALID_IMAGE_FORMAT`, `429 RATE_LIMITED`.
+
+### `API-003`: `GET /api/v1/events`
+- **Query Params:** `limit` (`1..100`, default `20`), `offset` (`>= 0`, default `0`), `decision` (optional filter).
+- **Response `200 OK`:** `{"total": 42, "limit": 20, "offset": 0, "items": [ ... ]}`.
+
+### `API-004`: `GET /api/v1/metrics`
+- **Response `200 OK`:**
+```json
+{
+  "total_scanned": 120,
+  "quarantined_count": 19,
+  "recycled_count": 94,
+  "rescan_hold_count": 7,
+  "stream_purity_pct": 83.19,
+  "p50_latency_ms": 72.4,
+  "p95_latency_ms": 118.9,
+  "modeled_avoided_risk_usd_low": 15.20,
+  "modeled_avoided_risk_usd_high": 76.00,
+  "pricing_model_note": "Illustrative model based on National Academies $8-$40/ton MRF insurance surcharge range"
+}
+```
+
+### `API-005`: `POST /api/v1/quarantine/{event_id}/label`
+- **Request:** `{"operator_label": "mark_safe", "ground_truth_class": "metal_can", "notes": "Shiny soda can false positive"}`
+- **Validation:** `operator_label` in `{"confirm_hazard", "mark_safe", "uncertain"}`; parameterized lookup on `event_id`.
+- **Response `200 OK`:** `{"event_id": "...", "operator_label": "mark_safe", "reviewed_at_utc": "..."}`. (`404 EVENT_NOT_FOUND` if missing).
+
+### `API-006` & `API-007`: `GET /api/v1/export/jsonl` & `GET /api/v1/export/csv`
+- `API-006` returns `application/x-ndjson` lines containing `image_rel_path`, `decision`, `operator_label`, `ground_truth_class`, and normalized YOLO bounding-box annotations.
+- `API-007` returns `text/csv` with `Content-Disposition: attachment; filename="pyrogate_audit.csv"`.
+
+### `API-008`: `GET /api/v1/device/command`
+- **Query Params:** `device_id` (required, e.g., `wokwi-esp32-01`), `last_seq` (integer, default `0`).
+- **Response `200 OK`:**
+```json
+{
+  "device_id": "wokwi-esp32-01",
+  "has_new_command": true,
+  "seq": 14,
+  "cmd": "Q",
+  "servo_deg": 0,
+  "reason": "HAZARD:li_ion_cell",
+  "ttl_ms": 2000,
+  "age_ms": 310,
+  "expired": false
+}
+```
+*Note:* If `age_ms > ttl_ms`, `expired` is `true` and firmware ignores actuation (or defaults to heartbeat/safe).
+
+### `API-009`: `POST /api/v1/device/telemetry`
+- **Request:**
+```json
+{
+  "device_id": "wokwi-esp32-01",
+  "source_mode": "WOKWI_SIMULATION",
+  "distance_cm": 11.4,
+  "servo_deg": 0,
+  "safety_state": "DIVERT_QUARANTINE",
+  "estop_active": false,
+  "watchdog_ok": true,
+  "last_cmd_seq": 14
+}
+```
+- **Response `200 OK`:** `{"status": "recorded", "received_at_utc": "2026-12-05T10:16:03Z"}`.
+
+### `API-010`: `POST /api/v1/device/command`
+- **Purpose:** Allows dashboard's explicitly labeled `MANUAL TEST INPUT` controls to enqueue `Q`, `R`, `H`, `E` (E-Stop), or `X` (Reset) for the Wokwi ESP32 or Digital Twin.
+- **Request:** `{"device_id": "wokwi-esp32-01", "cmd": "E", "reason": "MANUAL_TEST_ESTOP"}`
+- **Response `200 OK`:** `{"seq": 15, "cmd": "E", "ttl_ms": 2000}`.
+
+---
+
+## 3. Rate Limiting & Security Headers
+
+- `POST /api/v1/inspect`: max `30 requests/minute` per IP in public cloud demo (prevents DoS on CPU inference).
+- `POST /api/v1/device/command` & `telemetry`: max `120 requests/minute` per IP/device.
+- Standardized error payload across all 4xx/5xx responses:
+```json
+{
+  "error": {
+    "code": "INVALID_IMAGE_FORMAT",
+    "message": "Uploaded file could not be decoded as a valid RGB image.",
+    "detail": null
+  }
+}
+```
+
+---
+
+## 4. Serial & Digital Twin Message Contracts
+
+- **Web Serial / USB UART (`115200` baud, newline-terminated):**
+  - Host → MCU: `Q`, `R`, `H`, `E`, `X`, `P` (1-byte ASCII command + `\n`).
+  - MCU → Host: JSON line `{"event":"DROP_DETECTED","distance_cm":12.1,"state":"IDLE"}` or `{"event":"STATE_CHANGE","state":"DIVERT_QUARANTINE","servo_deg":0,"estop":false}`.
+- **Digital Twin Contract (Frontend State):** Mirrors identical `decision`, `servo_deg` (`0`/`90`/`180`), `safety_state`, and `reason` enums directly from `API-002` and `API-009`.

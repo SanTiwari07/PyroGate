@@ -1,0 +1,35 @@
+# Judge Demonstration Plan & Video Script — PyroGate
+
+**Official Video Requirement (`HC-007`):** **2 to 3 minutes maximum** on YouTube or Vimeo (`<= 180 seconds` strictly).  
+**Honesty Rule:** Every demonstration clearly labels `LIVE AI INFERENCE`, `WOKWI SIMULATION`, `DIGITAL TWIN`, `PHYSICAL HARDWARE`, or `MANUAL TEST INPUT`. All performance numbers spoken/shown must match actual measured results from `TASK-016`.
+
+---
+
+## 1. Pitches
+
+### 30-Second Elevator Pitch
+> "Misplaced lithium-ion batteries, vapes, and powerbanks burn down recycling trucks and Material Recovery Facilities—adding \$8 to \$40 per ton in facility fire insurance. Existing moisture smart bins treat dry batteries like harmless cardboard, while industrial robotic sorters cost over \$100,000. Meet **PyroGate**: a sub-\$50 edge-AI optical chute gate. Our CPU ONNX detector identifies battery hazards in real time, routes every decision through a deterministic fail-safe state machine—never letting AI touch hardware pins directly—slams the diverter to fire-safe quarantine, logs a SHA-256 audit event, and runs live in both a browser Digital Twin and an interactive Wokwi ESP32 simulation."
+
+### 60-Second Pitch
+Adds the three-tier proof: (1) Real 7-class ONNX detection on clean bottles (`180°` Recycle) vs. 18650 cells/vapes (`0°` Quarantine); (2) Deterministic safety invariants (blur rejection → `90°` Hold, `[0.35, 0.65)` uncertainty → Quarantine, `2500 ms` Wokwi ESP32 watchdog & Emergency Stop); (3) Operational impact (avoided insurance exposure model, SHA-256 ledger, and AdaptionLabs-aligned JSONL active-learning export).
+
+---
+
+## 2. Full 2m45s Demo Video Script & Shot List (`165 Seconds`)
+
+| Timecode | Segment | Visual / Screen Shot | Spoken Voiceover Summary & Disclosure |
+| :--- | :--- | :--- | :--- |
+| `0:00–0:22` | **Opening Hook & Problem** | PyroGate sage-canvas split hero (`#e8ebe6`) + chunky `900`-weight headline & MRF fire cost callout (`+$8–$40/t` National Academies stat). Quick contrast showing why moisture/ultrasonic bins miss dry 18650 cells. | Explain the \$8–\$40/t MRF fire crisis and why moisture probes fail on dry lithium batteries. |
+| `0:22–0:45` | **Clean Recyclable Scenario** | Live deployed Vercel URL (incognito). Present inert PET bottle to webcam/upload inside the white `ChuteInspectorCard` → `LIVE AI INFERENCE` badge → positive green bbox (`#2ead4b`, `pet_bottle`) → Digital Twin smoothly opens `180° RECYCLE`. | Show real CPU ONNX inference, measured latency readout, and deterministic `ALLOW_RECYCLE` state. |
+| `0:45–1:12` | **Battery Hazard Scenario** | Present inert 18650 cell / intact powerbank → crimson bbox (`#d03238`, `li_ion_cell` / `powerbank`) → maroon quarantine banner (`#320707`) + Digital Twin slams `0° QUARANTINE` → avoided-risk & incident counter increment (optional P1 physical servo clip side-by-side if filmed). | Emphasize pre-compaction diversion and strict AI-to-safety separation. |
+| `1:12–1:42` | **Safety Edge Cases (Blur + Uncertainty)** | (1) Fast-shaken blurred frame → Laplacian Gate triggers amber `RESCAN_HOLD (90°)`; (2) Partially occluded item scoring inside `[0.35, 0.65)` → deterministic `UNCERTAIN_FAIL_SAFE` Quarantine (`0°`). | Prove ambiguous or blurred frames **never** default to clean recycling. |
+| `1:42–2:15` | **Wokwi ESP32 Hardware Simulation** | Scroll to the polarity-flipped dark `#0e0f0c` Hardware Simulation band, click lime `#9fe870` **"Open Interactive Hardware Simulation"** → live Wokwi ESP32 circuit: slide HC-SR04 `< 15 cm`, trigger `Q` (Red LED + Buzzer + `0°` Servo + OLED), press `btn_estop` (E-Stop locks out `R`), demonstrate `2500 ms` watchdog recovery. | Explicitly state: *"Here is our live Wokwi ESP32 hardware simulation running our compiled C++ safety firmware—testable remotely by every judge."* |
+| `2:15–2:35` | **Audit Trail, Metrics & Active Learning** | Scroll to SHA-256 Audit Ledger table, Recharts metrics, and Quarantine Review Queue → click `Mark Safe` on a flagged can → click lime `Export YOLO/JSONL`. | Highlight rock-solid data auditability and AdaptionLabs continuous dataset export. |
+| `2:35–2:45` | **Closing & Scope Honesty** | Summary slide: `<$50 BOM`, measured Recall & P95 ms, transparent note on open-chute RGB boundary, live Devpost URL & GitHub link. | *"PyroGate: sub-\$50 upstream fire prevention, verifiable live in your browser today."* |
+
+---
+
+## 3. Live / Judge Self-Serve 8-Step Sequence & Backup Plan
+
+- **8 Scenarios Demonstrated:** (1) Clean recyclable (`180°`), (2) Battery hazard (`0°`), (3) Uncertain `[0.35, 0.65)` (`0°`), (4) Blurred frame (`90°`), (5) Wokwi communication watchdog (`90°`), (6) Wokwi Emergency Stop lockout & reset, (7) Browser Digital Twin standalone fallback, (8) SHA-256 audit ledger + JSONL export.
+- **Backup Plan:** If cloud host experiences cold start during live recording, warm `/healthz` 5 minutes prior; if `Wokwi-GUEST` HTTPS lags during live walkthrough, switch Wokwi explicitly to `STANDALONE` mode and demonstrate identical `Q`/`R`/`H`/`E`/`X` firmware logic cleanly with full disclosure.

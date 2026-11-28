@@ -1,0 +1,29 @@
+# Planning & Engineering Changelog — PyroGate
+
+All significant planning, requirement, architectural, and compliance updates are recorded chronologically below.
+
+---
+
+## [1.1.0] — 2026-11-28 — Scandinavian Industrial Editorial Design System Upgrade (`ADR-009`)
+
+### Changed
+- Upgraded [DESIGN.md](./DESIGN.md) from generic dark-slate styling to a Wise-inspired light-first **Scandinavian Industrial Editorial** design system (`#e8ebe6` sage canvas, `#ffffff` `24px`-rounded cards, `#0e0f0c` warm olive-black ink, `#9fe870` lime primary CTAs, polarity-flipped `#0e0f0c` Hardware Simulation dark band).
+- Enforced strict **Brand-vs-Safety Color Firewall** separating `#9fe870` CTA lime from `#2ead4b` / `#054d28` `ALLOW_RECYCLE`, `#ffd11a` / `#4a3b1c` `RESCAN_HOLD`, and `#d03238` / `#320707` `DIVERT_QUARANTINE` states.
+- Replaced proprietary `Wise Sans` reference with open-source `Inter` (`900`/`600`/`400`) / `Manrope` (`800`) + `JetBrains Mono` (`tabular-nums`) for millisecond telemetry and SHA-256 hashes; synced updates across [FRONTEND.md](./FRONTEND.md), [TECH_STACK.md](./TECH_STACK.md), [DEMO.md](./DEMO.md), and [DECISION_LOG.md](./DECISION_LOG.md).
+
+---
+
+## [1.0.0] — 2026-11-28 — Initial Complete Planning Knowledge Base (42 Documents)
+
+### Added
+- Created complete `planning/` directory containing all 42 engineering, product, hackathon compliance, architecture, UI/UX, AI/ML, dataset, hardware, Wokwi simulation, firmware, safety, testing, deployment, business, demo, and governance documents.
+- Integrated **Mandatory Wokwi ESP32 Hardware Simulation** (`WOKWI_SIMULATION.md`, `FIRMWARE.md`, `SIMULATION_TESTING.md`) covering 8 required scenarios, shared C++ core (`simulation/shared_core/`), `wokwi-cli` YAML scenario testing, and Dashboard Hardware Simulation telemetry panel.
+
+### Changed / Corrected From `PyroGate.pdf` Baseline
+- **ADR-001 (Deadline Timezone):** Corrected `PyroGate.pdf` error pairing `9:00 PM PST` with `23:59 UTC`; documented verified `Dec 20, 2026 9:00 PM PST` (`Dec 21 05:00 UTC` / `10:30 AM IST`) and flagged Devpost Theme rubric sum discrepancy (`105%`) in `OPEN_QUESTIONS.md`.
+- **ADR-002 (Safety Gate Logic):** Fixed detection iteration order so hazards always override recyclables, eliminated undocumented `[0.65, 0.70)` deadzone via `SUBTHRESHOLD_RECYCLE`, standardized blur `< 80.0` to return `RESCAN_HOLD (90°)` JSON cleanly, and integrated 3-frame temporal voting.
+- **ADR-003 (Taxonomy):** Standardized `vape` vs `vape_device` to `vape_device` across all 7 classes.
+- **ADR-004 & ADR-005 (MCU & Protocol):** Upgraded primary hardware target from Arduino Uno (Web Serial only) to **ESP32 DevKitC v4** (`Wokwi-GUEST` outbound HTTPS polling + Serial fallback + safe GPIOs avoiding SPI flash `GPIO 6–11`).
+- **ADR-006 (Watchdog):** Unified watchdog timeout at `2500 ms` with complete LED/servo safe reset.
+- **ADR-007 (Model Licensing):** Documented Ultralytics `YOLOv8n` (`AGPL-3.0`) vs. `YOLOX-nano`/`RT-DETR` (`Apache-2.0`) conflict against MIT repository claims so licensing is legally consistent before coding begins.
+- **ADR-008 (Container & Hosting):** Replaced heavyweight runtime assumptions with slim `FastAPI + onnxruntime + opencv-python-headless` Docker container targeting HF Spaces / Deployxa alongside Vercel frontend.

@@ -1,0 +1,89 @@
+# Architecture Decision Records (DECISION_LOG) — PyroGate
+
+All major architectural choices and resolutions of contradictions found in `PyroGate.pdf` are formally recorded here.
+
+---
+
+## `ADR-001`: Authoritative Submission Deadline & Timezone Correction
+- **Date:** 2026-11-28 | **Status:** `PROPOSED` (Pending Devpost Portal Timer Check `OQ-001`)
+- **Context / Problem:** `PyroGate.pdf` (pp. 1, 3) states `"Dec 20, 2026 at 9:00 PM PST (23:59 UTC)"`. Mathematically, `9:00 PM PST (UTC-8)` is `05:00 UTC` on **Dec 21** (`10:30 AM IST`), whereas `23:59 UTC` on Dec 20 is `3:59 PM PST` (`05:29 AM IST` Dec 21) — a 5-hour discrepancy. Indexed Devpost search (`SRC-001`) reports `December 20, 2026, at 9:00 PM PST`.
+- **Selected Approach:** Treat **Dec 20, 2026 at 9:00 PM PST (Dec 21 05:00 UTC / 10:30 AM IST)** as the primary external deadline, verify the live countdown in the Devpost portal on Day 1, and enforce a conservative **internal submission cutoff of Dec 19, 2026 at 23:59 IST**.
+- **Consequences:** Eliminates timezone submission mistakes with ~34.5 hours of buffer.
+- **Documents Affected:** `README.md`, `HACKATHON_CONDITIONS.md`, `HACKATHON_COMPLIANCE.md`, `ROADMAP.md`, `SUBMISSION_CHECKLIST.md`.
+
+---
+
+## `ADR-002`: Deterministic Safety Gate Precedence, Deadzone & Blur Response Resolution
+- **Date:** 2026-11-28 | **Status:** `ACCEPTED`
+- **Context / Problem:** `PyroGate.pdf` (pp. 11–12) contained three safety ambiguities: (1) linear loop iteration over `detections` could allow arbitrary order dependencies, (2) recyclables scoring in `[0.65, 0.70)` fell through an undocumented gap, (3) blur `< 80` was described as HTTP `422` in the API table but `RESCAN_HOLD (90°)` JSON in the code & test matrix, and (4) diagram showed 3-frame voting while code was stateless single-frame.
+- **Alternatives Considered:** Keep single-loop PDF snippet; reject blur with HTTP 422.
+- **Selected Approach:**
+  1. Multi-pass priority evaluation across **all** detections: Thermal guard (`>= 18.0°C`) → Any `HAZARD_CLASSES >= 0.55` → Any detection in `[0.35, 0.65)` (`UNCERTAIN_FAIL_SAFE`) → Empty (`NO_OBJECT_DETECTED`) → `RECYCLABLE_CLASSES >= 0.70` (`ALLOW_RECYCLE`) → Explicit `RESCAN_HOLD` for `[0.65, 0.70)` (`SUBTHRESHOLD_RECYCLE`).
+  2. Valid decoded images with `blur_var < 80.0` return HTTP `200` with `decision="RESCAN_HOLD"`, `servo_deg=90`, `reason="BLUR_QUALITY_FAIL"` and are logged in the ledger; HTTP `422` is reserved for corrupt/non-image payloads.
+  3. Add explicit `TemporalVoteTracker` (`2/3` clean required for `stream_mode=true`, `1` hazard frame triggers immediate quarantine).
+- **Documents Affected:** `SAFETY_AND_SECURITY.md`, `BACKEND.md`, `API_SPECIFICATION.md`, `AI_ML.md`, `TESTING.md`.
+
+---
+
+## `ADR-003`: Canonical 7-Class Object Taxonomy
+- **Date:** 2026-11-28 | **Status:** `ACCEPTED`
+- **Context / Problem:** `PyroGate.pdf` used `vape` in code (p.12), `vape_device` in dataset table (p.14), and title-case labels in diagrams (p.11).
+- **Selected Approach:** Standardize on exact snake_case IDs everywhere: `li_ion_cell` (0), `pouch_battery` (1), `vape_device` (2), `powerbank` (3), `pet_bottle` (4), `metal_can` (5), `paper_cardboard` (6). Enforce startup assertion checking `models/metadata.json` against these 7 keys.
+- **Documents Affected:** `AI_ML.md`, `DATASET.md`, `DATABASE.md`, `BACKEND.md`, `API_SPECIFICATION.md`.
+
+---
+
+## `ADR-004`: Microcontroller Selection — ESP32 DevKitC v4 Over Arduino Uno for Wokwi & Live Sync
+- **Date:** 2026-11-28 | **Status:** `ACCEPTED`
+- **Context / Problem:** `PyroGate.pdf` targeted Arduino Uno + Chrome Web Serial (`SmartDustBin` pins 6, 7, 9, 11, 12). However, Wokwi browser simulations run in WebAssembly and **cannot** bridge to browser Web Serial (`navigator.serial`), making Arduino Uno silent/isolated for remote judges unless they manually type serial commands. Additionally, Uno pins `6–11` conflict with ESP32 internal SPI flash!
+- **Alternatives Considered:** Arduino Uno (serial-only Wokwi), ESP32 MQTT broker, ESP32 HTTPS polling.
+- **Selected Approach:** Select **ESP32 DevKitC v4** (`board-esp32-devkit-c-v4`) as primary MCU with safe GPIO remapping (`TRIG=4`, `ECHO=5`, `SERVO=18`, `RED=25`, `GREEN=26`, `YELLOW=27`, `BUZZER=14`, `ESTOP=33`, `SDA=21`, `SCL=22`), using `Wokwi-GUEST` Wi-Fi outbound HTTPS polling (`/api/v1/device/command` & `/telemetry`) plus full Serial fallback (`115200` baud). Keep Uno pinout solely as an optional P1 physical benchtop compatibility note.
+- **Trade-offs:** Physical ESP32 `HC-SR04 ECHO` requires a `1k/2k` 5V-to-3.3V resistor divider; gains full remote judge Wokwi connectivity and I2C OLED display.
+- **Documents Affected:** `WOKWI_SIMULATION.md`, `FIRMWARE.md`, `HARDWARE.md`, `ARCHITECTURE.md`, `TECH_STACK.md`.
+
+---
+
+## `ADR-005`: Wokwi-to-Backend Communication Protocol (HTTPS Polling + Standalone Fallback)
+- **Date:** 2026-11-28 | **Status:** `ACCEPTED`
+- **Context / Problem:** Public Wokwi browser sessions cannot accept inbound HTTP requests or reach `localhost` without a paid Private Gateway (`SRC-017`). MQTT requires an external public broker (`test.mosquitto.org`/`broker.hivemq.com`) adding another external point of failure.
+- **Selected Approach:** Direct outbound HTTPS polling from Wokwi ESP32 to the deployed PyroGate FastAPI backend (`/api/v1/device/command` every `500 ms` + `/telemetry`), with automatic fallback to `STANDALONE` mode (Serial + HC-SR04 + E-Stop) if backend is unreachable after 3 boot retries. Never fake synchronization.
+- **Documents Affected:** `WOKWI_SIMULATION.md`, `FIRMWARE.md`, `API_SPECIFICATION.md`, `DEPLOYMENT.md`.
+
+---
+
+## `ADR-006`: Firmware Watchdog Timeout & Safe-State Reset Alignment
+- **Date:** 2026-11-28 | **Status:** `ACCEPTED`
+- **Context / Problem:** `PyroGate.pdf` p.13 prose specified a `2-second` watchdog while code checked `> 2500` ms, initialized `lastCmdMs = 0`, and never turned off `LED_RED`/`LED_GREEN` on timeout.
+- **Selected Approach:** Standardize watchdog timeout at **`2500 ms`**, initialize `lastValidCommMs = millis()` in `setup()`, and on timeout transition cleanly once to `COMM_FAULT_SAFE` (`90°` Servo, `LED_YELLOW = HIGH`, `LED_RED = LOW`, `LED_GREEN = LOW`, `BUZZER = OFF`).
+- **Documents Affected:** `FIRMWARE.md`, `WOKWI_SIMULATION.md`, `SAFETY_AND_SECURITY.md`, `SIMULATION_TESTING.md`.
+
+---
+
+## `ADR-007`: Object Detector Architecture & Open-Source License Alignment
+- **Date:** 2026-11-28 | **Status:** `PROPOSED` (Final Team Choice Required Before Day 2 `GATE-002`)
+- **Context / Problem:** `PyroGate.pdf` p.5 proposes `"Publish clean MIT-licensed repo"` while p.14 specifies `YOLOv8n` (`ultralytics`), which is licensed under **AGPL-3.0**. Per `SRC-015`, exporting `YOLOv8n` to `.onnx` does not detach AGPL-3.0 network obligations.
+- **Options:**
+  - **Option A (`YOLOv8n` + `AGPL-3.0` Repo License):** Fastest 22-day training turnaround; licensing the public GitHub repo under `AGPL-3.0` satisfies network disclosure requirements cleanly for a public hackathon submission.
+  - **Option B (`YOLOX-nano` / `RT-DETR` + `MIT`/`Apache-2.0` Repo License):** Preserves full permissive MIT/Apache-2.0 commercial compatibility with slightly more training setup work.
+- **Consequences:** Prevents accidental license contradiction regardless of which option is chosen on Day 1.
+- **Documents Affected:** `TECH_STACK.md`, `AI_ML.md`, `HACKATHON_COMPLIANCE.md`, `BUSINESS_MODEL.md`.
+
+---
+
+## `ADR-008`: Single-Container Backend vs. Node+Python Split & Production Runtime Slimming
+- **Date:** 2026-11-28 | **Status:** `ACCEPTED`
+- **Context / Problem:** `EcoLoop` used Express 5 + separate local Ollama/Python models (`localhost`). Bundling PyTorch inside Docker balloons image size (>2 GB) and breaks free-tier RAM limits (`512 MB` on Render).
+- **Selected Approach:** Consolidate into a single `FastAPI` + `onnxruntime` + `opencv-python-headless` Docker container (`< 450 MB`), running training separately offline/Colab. Target **Hugging Face Spaces (Docker SDK, 16 GB RAM)** or **Deployxa** as primary backend host with Render as secondary backup.
+- **Documents Affected:** `TECH_STACK.md`, `BACKEND.md`, `DEPLOYMENT.md`.
+
+---
+
+## `ADR-009`: Wise-Inspired Scandinavian Industrial Editorial Design System & Open-Source Font Substitution
+- **Date:** 2026-11-28 | **Status:** `ACCEPTED`
+- **Context / Problem:** User provided a Wise-inspired design specification (`#e8ebe6` sage canvas, `#ffffff` `24px`-rounded cards, `#0e0f0c` warm olive-black ink, `#9fe870` lime primary CTA, weight-`900` `Wise Sans` + `Inter 600`/`400`, surface-contrast elevation, and polarity-flipped dark hero/promotional bands) and requested taking inspiration from it to build an elevated PyroGate UI. Two technical risks existed: (1) `Wise Sans` is proprietary/unlicensed for open-source use, and (2) using `#9fe870` lime as both CTA and "clean recycle" indicator could blur action vs. safety status.
+- **Selected Approach:**
+  1. Adopt the light-first `#e8ebe6` sage canvas, `#ffffff` `24px` (`rounded-xl`) cards, `#0e0f0c` olive-black ink, and `#0e0f0c` polarity-flipped dark Hardware Simulation command band.
+  2. Enforce a strict **Brand-vs-Safety Color Firewall**: `#9fe870` lime is reserved exclusively for primary CTAs and dark-band accents; `ALLOW_RECYCLE (180°)` uses semantic forest green (`#2ead4b` / `#054d28` on `#e2f6d5`), `RESCAN_HOLD` uses `#ffd11a`/`#4a3b1c`, and `DIVERT_QUARANTINE` / `EMERGENCY_STOP` uses `#d03238`/`#320707`.
+  3. Substitute proprietary `Wise Sans` with open-source `Inter` (`900` Black) / `Manrope` (`800` ExtraBold) under `OFL-1.1`, and add `JetBrains Mono` (`tabular-nums`) for telemetry/hashes.
+  4. Replace Wise's `currency-converter-card` with PyroGate's split-hero `ChuteInspectorCard` (live AI + SVG Digital Twin) and add `1px solid #d4d9d1` structural hairlines inside dense operational tables.
+- **Documents Affected:** `DESIGN.md`, `FRONTEND.md`, `TECH_STACK.md`, `DEMO.md`, `CHANGELOG.md`.
