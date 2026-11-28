@@ -1,5 +1,13 @@
 # PyroGate prototype checkpoint
 
+## V0.2 and V0.3 release qualification · 2026-11-28
+
+- Connected ESP32 reboot passed in browser Wokwi over certificate-verified HTTPS. The new boot registered at 90° with command sequence zero and no pending command. The retired boot's poll returned HTTP 409. The expired recycle was unavailable to the new boot. A fresh hold fixture produced a matching acknowledgement, current dashboard telemetry and a matching SQLite event. [Reboot evidence](../wokwi/PyroGate/evidence/connected-verification.md#connected-esp32-reboot--2026-11-28)
+- Run 2 epoch 3 stays frozen and experimental. The graph passed a full ONNX check and matched the registered SHA-256. The Run 1 and Run 2 training evidence, holdout manifests and reservations verified against local artifacts. The historical holdout was excluded from development decisions. [Freeze check](../ml/EXPERIMENT_RESULTS.md#release-follow-up--2026-11-28)
+- The provenance review confirmed the source record for the Bangladesh archive and found conflicting historical manifest attribution. Original Drinking Waste image rights and material labels still need a verified join to the mirror. Commons retains file-level author and license summaries. Physical independence, PET material, genuine mixed scenes and model distribution remain unresolved. No new photos or specimens were admitted and Run 3 was deferred. [Source review](../ml/SEVEN_CLASS_DATA_READINESS.md#5-release-qualification-follow-up--2026-11-28) · [Acquisition handoff](../ml/DATA_ACQUISITION.md#release-intake-handoff--2026-11-28)
+- The focused check passed nine device API tests, 14 ML tests, native C++ controller tests, the connected ESP32 build, and the browser reboot rerun. An initial reboot attempt missed the brief post-reboot quarantine angle in dashboard telemetry. Initial pytest invocations used the wrong working directory or incomplete dependency paths and failed at collection. Both targeted suites passed with the correct environments. The final focused suites recorded zero skipped tests. The full regression, standalone build, Wokwi CLI scenario, physical bench and fresh external inference were unexecuted in this follow-up. Earlier regression results remain recorded below.
+- V0.2 and V0.3 remain unpublished. The detector continues to support experimental quarantine or hold. The existing stable and source-only preview releases remain available.
+
 ## Integrated demonstration checkpoint
 
 **Date** 2026-11-28 · **Branch** `main`

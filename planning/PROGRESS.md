@@ -16,7 +16,7 @@
 | **AI/ML & Dataset** | `EXPERIMENTAL ONNX VERIFIED` | — | Run 2 epoch 3 scored 87.78% aggregate hazard recall, 15.79% vape recall and 20.00% powerbank recall on the grouped internal holdout. Release gates remain open. [Evaluation](../ml/INDEPENDENT_EVALUATION.md) |
 | **Backend & Safety FSM** | `DEVICE BROKER TESTED` | — | Authenticated fixture delivery, telemetry, and status tested. Streaming stays deferred. |
 | **Frontend & Digital Twin** | `CONSOLE TESTED` | — | Edge fixtures, real experimental ONNX, Connected Wokwi and the offline Virtual Hardware Lab verified. |
-| **Wokwi ESP32 Simulation** | `CONNECTED VERIFIED` | — | Actual live model and fixture commands, matching acknowledgements, servo movement and recovery verified. CLI simulation requires a token. |
+| **Wokwi ESP32 Simulation** | `CONNECTED VERIFIED` | — | Live model and fixture commands verified. Connected reboot registered a fresh boot at 90°, rejected the retired boot and acknowledged a new fixture. [Reboot evidence](../wokwi/PyroGate/evidence/connected-verification.md#connected-esp32-reboot--2026-11-28) |
 | **Physical Hardware Rig (P1)** | `PLAN VERIFIED` | — | Proposed wiring, assembly, estimate and acceptance plan. Construction remains pending. [Bench plan](PHYSICAL_HARDWARE_DEPLOYMENT.md) |
 | **Testing & Benchmarks** | `INTEGRATED REGRESSION TESTED` | — | 54 backend, 14 ML and 10 browser cases passed across compatible profiles. Both ESP32 builds, native controller and lint passed. |
 | **Cloud Deployment** | `NOT STARTED` | 0% | Vercel + HF Spaces/Deployxa strategy defined (`TASK-017`). |

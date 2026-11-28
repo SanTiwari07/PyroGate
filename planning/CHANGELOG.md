@@ -2,6 +2,11 @@
 
 All significant planning, requirement, architectural, and compliance updates are recorded chronologically below.
 
+## Release qualification · 2026-11-28
+
+- Verified connected ESP32 reboot with authenticated telemetry, safe hold, retired-boot rejection and a fresh acknowledgement after recovery.
+- Verified the experimental model and frozen data evidence. Documented attribution and material gaps and the fresh evaluation protocol. Dataset acquisition and redistribution approval remain open. [Release qualification checkpoint](PROTOTYPE_STATUS.md#v02-and-v03-release-qualification--2026-11-28)
+
 ## Integrated demonstration · 2026-11-28
 
 - Preserved Run 1 and completed bounded balanced fine-tuning. Froze, exported and scored the experimental seven-class detector. Documented its provenance and release blockers.
