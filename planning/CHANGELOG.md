@@ -3,6 +3,12 @@
 [Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
 
 
+## Final A-to-Z audit · 2026-11-28
+
+- Fixed Connected Wokwi command lease expiry reporting (`TTL_MS / 1000` in `DeviceBroker.status()`), bounded remaining `POST /api/v1/*` JSON payloads, improved frontend error/stale-session recovery, and removed unused frontend exports and legacy CSS rules.
+- Verified backend, ML, Virtual Hardware Lab, Playwright E2E across all three model profiles, standalone firmware build, native C++ policy tests, Wokwi lint, and Markdown link integrity. [Checkpoint](PROTOTYPE_STATUS.md#final-a-to-z-audit-and-reliability-fixes--2026-11-28)
+
+
 ## V0.5 — 2026-11-28
 
 - Added product storytelling, guided inspection, dedicated history and technical exploration.
