@@ -65,7 +65,7 @@ def report(cohort, root, split, model, rows, freeze):
             classes[label][group][0] += aware[index, index]
             classes[label][group][1] += aware[index, index] + aware[index, "background"]
         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-        sharp = cv2.Laplacian(gray, cv2.CV_64F).var() >= 80
+        sharp = bool(cv2.Laplacian(gray, cv2.CV_64F).var() >= 80)
         quarantine = sharp and any(p[1] >= .35 for p in candidates)
         frames["images"] += 1
         frames["primary_detection_frames"] += bool(predictions)

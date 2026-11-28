@@ -103,6 +103,15 @@ def mixed_recyclables(sources):
         yield (root / name).read_bytes(), name, "conveyor_unresolved_session", None, {"visible_target": "unlabeled_clutter"}
 
 
+def packaging_controls(sources):
+    root = sources / "realwaste-cardboard"
+    selected = (103, 113, 123, 133, 143, 153, 163, 173, 183, 193,
+                202, 212, 222, 232, 242, 252, 262, 272, 282, 292)
+    for index in selected:
+        name = f"Cardboard_{index}.jpg"
+        yield (root / name).read_bytes(), name, "realwaste_unresolved_capture_block", None, {"visible_target": "packaging"}
+
+
 def prismatic(sources):
     path = sources / "RecyBat24-v3-originals.tar.gz"
     if sha256(path) != ARCHIVE_SHA256:
@@ -165,7 +174,7 @@ if __name__ == "__main__":
     parser.add_argument("development", type=Path)
     parser.add_argument("sources", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--only", choices=("cerbea_terminal", "xbat_closed_devices", "recybat_prismatic", "mixed_waste_unlabeled"))
+    parser.add_argument("--only", choices=("cerbea_terminal", "xbat_closed_devices", "recybat_prismatic", "mixed_waste_unlabeled", "realwaste_packaging"))
     args = parser.parse_args()
     manifest = validate(args.development)
     index = development_index(args.development, manifest)
@@ -175,6 +184,7 @@ if __name__ == "__main__":
         ("xbat_closed_devices", "https://zenodo.org/records/18022530", "XBAT+ device imaging", "single", xbat),
         ("recybat_prismatic", "https://zenodo.org/records/15232653", "RecyBat24 controlled capture", "single", prismatic),
         ("mixed_waste_unlabeled", "https://zenodo.org/records/10972941", "FORTH RECLAIM conveyor", "mixed", mixed_recyclables),
+        ("realwaste_packaging", "https://doi.org/10.24432/C5SS4G", "RealWaste landfill tabletop", "single", packaging_controls),
     ):
         if args.only is None or cohort == args.only:
             emit(args.output, cohort, source, environment, scene, samples(args.sources), index, digest)
