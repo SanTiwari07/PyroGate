@@ -81,6 +81,8 @@ npm.cmd --prefix frontend run test:e2e -- --workers=1
 
 The browser suite uses installed Microsoft Edge and both local servers. It writes test inspection events. Set `$env:PYROGATE_DB_PATH` to a separate SQLite path before launching the API for tests if your local ledger contains other work.
 
+With the authorized frozen export and the local cylindrical diagnostic image installed, run `.\.venv\Scripts\python.exe -m pytest -q backend/tests/launcher_integration.py` from the repository root to verify automatic discovery, overrides, genuine inference and SQLite restart.
+
 The [Wokwi guide](wokwi/PyroGate/README.md) covers eight manual scenarios, local firmware compilation, and optional CLI testing. The [prototype checkpoint](planning/PROTOTYPE_STATUS.md) records the application and simulator test results.
 
 ## Prototype limits

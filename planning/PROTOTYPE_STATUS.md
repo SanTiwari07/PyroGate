@@ -1,5 +1,14 @@
 # PyroGate prototype checkpoint
 
+## Automatic detector startup · 2026-11-28
+
+- The running API and dashboard proxy both returned model readiness HTTP 503 with a healthy SQLite ledger. The launcher supplied no `PYROGATE_MODEL_DIR`, so FastAPI skipped model loading. The on-disk graph passed the full ONNX check and direct ONNX Runtime 1.32.0 CPU inference before the repair.
+- Normal and offline launchers auto-selected `.tools/seven-class-run2-best-onnx` with no model environment variable. The 3,732,379-byte graph matched SHA-256 `7445578a73c5abd83ebf86b677d5e6ccdc2e3dac5b3b666bd1e50447dba45729`. Model `pyrogate-seven-e3-7445578a` accepts `[1,3,640,640]` and returns `[1,8400,12]`. Readiness requires the metadata, checksum, class order, tensors and CPU inference self-check. Tested the environment override, a repository-relative `-ModelDir` override from a different working directory and an absolute path with spaces.
+- All ten functional diagnostic cases passed. Recognition missed the vape, returned the powerbank at 26.46% below the hazard threshold and labeled the out-of-taxonomy prismatic cell as pouch. The mixed sample was a labeled synthetic composite. The lab recorded matching simulated receipts for genuine quarantine at 0°, genuine hold at 90° and a diagnostic recycling fixture at 180°. The offline restart retained the normal-run inspection and receipt in SQLite. [Actual detections, timing, decisions and receipts](../ml/evidence/model-loading-diagnostics.json)
+- The normal and offline Playwright runs verified the live guided workflow through the final report. The offline browser allowed loopback requests only. Captures are local under `.tools/model-loading-verification/screenshots`. The existing listeners on 8000 and 5173 were left in place. Verification used free loopback ports and isolated SQLite files.
+- One connected Wokwi attempt lasted about three minutes. The connected firmware built and booted in the browser at 90°. The receiver timed out after 55 seconds without fresh authenticated telemetry. No connected inspection or command was issued. The Virtual Hardware Lab provided the verified hardware fallback. Wokwi CLI simulation and the physical bench were unexecuted.
+- Passed 60 backend tests, two launcher integration tests, 14 ML tests, the production build, all 11 distinct Playwright cases across fixture and model profiles, the native C++ policy test and Wokwi circuit lint. The battery-only browser rerun used a verified sharp prismatic sample for the hold case after its earlier input quarantined. Circuit lint emitted the existing DevKitC v4 notice. The experimental model remains local.
+
 ## V0.5 interface polish · 2026-11-28
 
 - Centered landing content, page headings, progress, intake panels and primary actions. Simplified landing and inspection copy, replaced dash placeholders with status text, and removed the header GitHub link and footer credit block.
