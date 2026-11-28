@@ -8,7 +8,7 @@ from time import perf_counter
 from typing import Annotated
 from uuid import uuid4
 
-from fastapi import FastAPI, File, Form, Query, UploadFile
+from fastapi import FastAPI, File, Form, Header, Query, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from PIL import Image
@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, TypeAdapter
 from starlette.exceptions import HTTPException
 
 from .services.detector import Detector, ModelUnavailable, UnavailableDetector
+from .services.device import DEVICE_ID, DeviceBroker, device_routes
 from .services.image_quality import MAX_BYTES, decode
 from .services.onnx_detector import OnnxBatteryDetector
 from .services.ledger import Ledger
@@ -37,6 +38,10 @@ class ScenarioRequest(BaseModel):
     scenario: ScenarioName
 
 
+class DeviceScenarioRequest(ScenarioRequest):
+    device_id: str
+
+
 def timestamp() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
@@ -50,7 +55,10 @@ class RequestLimit:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        limits = {"/api/v1/inspect": MAX_BYTES + 65536, "/api/v1/scenarios": 4096}
+        limits = {
+            "/api/v1/inspect": MAX_BYTES + 65536, "/api/v1/scenarios": 4096,
+            "/api/v1/device/command": 1024, "/api/v1/device/telemetry": 1024,
+        }
         limit = limits.get(scope["path"]) if scope["type"] == "http" and scope["method"] == "POST" else None
         if not limit:
             await self.app(scope, receive, send)
@@ -84,6 +92,7 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
     default_path = Path(__file__).resolve().parents[1] / "data" / "pyrogate.sqlite3"
     ledger = Ledger(Path(db_path or os.getenv("PYROGATE_DB_PATH") or default_path).resolve())
     detector = detector if detector is not None else UnavailableDetector()
+    broker = DeviceBroker()
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -122,6 +131,7 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
         return error(500, "INTERNAL_ERROR", "The request could not be completed. Keep the chute on hold.")
 
     app.add_middleware(RequestLimit)
+    app.include_router(device_routes(broker))
 
     def probe(require_model: bool) -> JSONResponse:
         db_ready = ledger.ready()
@@ -143,7 +153,8 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
     def liveness():
         return probe(require_model=False)
 
-    def record(start, source: Source, blur, thermal, simulated, detections, outcome, scenario=None, inference_ms=None):
+    def record(start, source: Source, blur, thermal, simulated, detections, outcome, scenario=None,
+               inference_ms=None, command_seq=None):
         top = outcome.detection
         return ledger.append({
             "event_id": str(uuid4()), "created_at_utc": timestamp(),
@@ -158,16 +169,34 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
             "blur_var": blur, "thermal_delta_c": thermal, "is_simulated_thermal": simulated,
             "latency_ms": round((perf_counter() - start) * 1000, 2),
             "detections": [d.model_dump(mode="json", exclude_none=True) for d in detections],
-            "command_seq": None,
+            "command_seq": command_seq,
         })
+
+    def fixture(scenario: ScenarioName, connected=False):
+        start = perf_counter()
+        blur, values = SCENARIOS[scenario]
+        detections = [Detection(label=label, conf=conf) for label, conf in values]
+        outcome = evaluate(detections, blur)
+
+        def record_fixture(seq=None):
+            return record(start, "SAMPLE_PRESET", blur, 0.0, False, detections,
+                          outcome, scenario, command_seq=seq)
+
+        return broker.enqueue(outcome, record_fixture) if connected else record_fixture()
 
     @app.post("/api/v1/scenarios")
     def run_scenario(request: ScenarioRequest):
-        start = perf_counter()
-        blur, values = SCENARIOS[request.scenario]
-        detections = [Detection(label=label, conf=conf) for label, conf in values]
-        return record(start, "SAMPLE_PRESET", blur, 0.0, False, detections,
-                      evaluate(detections, blur), request.scenario)
+        return fixture(request.scenario)
+
+    @app.post("/api/v1/device/command")
+    def run_connected_scenario(
+        request: DeviceScenarioRequest,
+        token: Annotated[str | None, Header(alias="X-Operator-Token", max_length=128)] = None,
+    ):
+        broker.authorize(token, operator=True)
+        if request.device_id != DEVICE_ID:
+            raise APIError(422, "INVALID_DEVICE", "Use the configured Wokwi device identifier.")
+        return fixture(request.scenario, connected=True)
 
     @app.post("/api/v1/inspect")
     def inspect(
