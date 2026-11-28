@@ -42,3 +42,11 @@ The selected model is pyrogate-battery-alpha-e8-bf988d7f. ONNX opset 17 passed g
 ![E2 precision-recall, confidence and localization distributions](evidence/e2-validation-curves.png)
 
 The candidate remains an unpublished two-class experiment. The next release evidence is a fresh rights-verified holdout with independent cylindrical and pouch specimens, varied capture sessions, mixed objects and hard negatives. Avoid choosing further settings on that holdout. Final seven-class coverage still lacks licensed, verified vape, powerbank, PET bottle, metal can and paper/cardboard samples.
+
+## E4 Dataset V2 readiness
+
+**Training gated.** E2 remains the frozen baseline. On its historical RecyBat24 test E2 measured 89.24% localization recall, 87.22% localization precision, 50.67% cylindrical recall, 95.91% pouch recall and 23.45 ms CPU P95. It missed all 42 external cylindrical terminal boxes and routed all 20 packaging controls to quarantine. Fresh external pouch performance is unmeasured. [Independent evaluation](INDEPENDENT_EVALUATION.md)
+
+V2 added 89 screened cylindrical terminal views from 45 identified cells and 195 screened negative views from one unresolved RealWaste capture block. There are zero new pouch or mixed hazard images, and no new negative set with independent specimen or session documentation. Training, smoke testing, checkpoint recovery, model export and successor evaluation have no E4 results because the training gate is unmet. Nine intake tests, five evaluation tests and 37 backend tests passed. All eight locked E2 artifact hashes matched. [V2 composition](evidence/v2-composition.json)
+
+After representative intake supports a frozen grouped split, start E4 with the verified YOLOX-Nano setup, unchanged preprocessing and validation-selected unclipped training. For the untouched final holdout, measure aggregate and class-aware recall against 80%, CPU P95 against 150 ms, and representative metal-can false quarantine against 15%. Report precision, mAP50, mAP50–95, false positives per negative image, mixed-scene localization and fail-closed behavior. Report localization and routing separately and calculate specimen-level uncertainty intervals where cohorts support them.

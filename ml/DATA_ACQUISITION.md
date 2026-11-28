@@ -7,7 +7,7 @@ The five missing classes are still gated for training. Keep supported battery-on
 | vape_device | Roboflow `david-workspace/battery-and-vape/1` advertises relevant boxes and CC BY 4.0. Original image rights and specimen groups could not be established from catalog data. | Authorized COCO export, depositor and base-image rights records, source device IDs, and a review of vape boxes. Team-owned inert shells with session IDs are an alternative. |
 | powerbank | Roboflow `electronic-waste/electronic-waste-dataset/5` advertises a powerbank class and CC BY 4.0. XBAT+ RGB uses enclosed WEEE categories and cannot replace it. | Authorized COCO export, original image permissions, sample and session IDs, and a review for powerbanks versus other electronics. |
 | pet_bottle | FORTH RECLAIM explicitly documents PET in conveyor imagery. A ranged inspection found 5,000 JPEG files and no annotation files. The Bangladesh source uses generic Plastic Bottle labels. | Obtain box and PET material labels tied to image IDs plus sequence/capture records. Generic visually similar plastic is insufficient. |
-| metal_can | FORTH documents aluminum imagery in its conveyor release. Original RealWaste photographs include a broad metal category under CC BY 4.0. Its UCI archive ignored the suffix byte range and only the cardboard prefix was inspected. | Review verified separate metal images for actual cans, annotate boxes, and establish physical-item or capture grouping. Keep a separate reserved can-negative set. |
+| metal_can | FORTH documents aluminum imagery in its conveyor release. Original RealWaste photographs include a broad metal category under CC BY 4.0. V2 verified the author's pinned JPEGs and reviewed 81 beverage- and food-can views. Independent item and capture IDs are unavailable. | Review verified separate metal images for actual cans, annotate boxes, and establish physical-item or capture grouping. Keep a separate reserved can-negative set. |
 | paper_cardboard | The original RealWaste collection is CC BY 4.0, and 20 publisher cardboard/packaging images were CRC-verified and visually reviewed as negative controls. Bangladesh provides paper annotations and a CC BY 4.0 source record. | Hold the reviewed 20 files out of training. For new samples, verify the object is paper/cardboard, inspect boxes, and record capture provenance and groups. |
 
 Do not infer rights from a label on a republished collection. Record the photographer/depositor, source version, original image rights, training permission, redistribution terms, image checksum, physical item aliases and capture session. Different views or exports of the same item keep the same stable specimen ID. For photos created by the team, use inert demonstration objects and store a signed attribution/permission record with the original images.
@@ -29,7 +29,64 @@ $reserveArgs = @('--reserve', '.tools/datasets/battery-v1/MANIFEST.json')
 Get-ChildItem .tools/e2-cohorts -Recurse -Filter manifest.json | ForEach-Object {
     $reserveArgs += @('--reserve', $_.FullName)
 }
-& $mlPython ml/prepare_seven_class.py .tools/pyrogate-seven-v1 @($sourceManifests.FullName) @reserveArgs
+& $mlPython ml/prepare_seven_class.py .tools/seven-class-intake.json @($sourceManifests.FullName) --profile seven --audit-only --require-e2-reservations @reserveArgs
 ```
 
 [FORTH RECLAIM](https://zenodo.org/records/10972941) · [RealWaste, Single, Iranmanesh and Raad](https://doi.org/10.24432/C5SS4G) · [Bangladesh Recyclable Waste](https://zenodo.org/records/22043339)
+
+## Dataset V2 acquisition and review
+
+| Source | Verified intake | Limits and rights |
+| --- | --- | --- |
+| [CERBEA Zenodo record 14878726](https://zenodo.org/records/14878726) | Publisher checksums verified for `images.zip` and `Data_cells.csv`. Seeded per-brand sampling selected 45 distinct 18650 IDs from 318 non-reserved IDs in the source table. The reviewer accepted 89 proposed terminal boxes and omitted `10000012_C.png` after the contour check failed. | CC BY 4.0, attributed to Daniel Hernández de la Iglesia, Carlos Chinchilla Corbacho, Jorge Zakour Dib, Vidal Alonso Secades and Alfonso José López-Rivero. Both annotated variants are end views from one bench. Session IDs were unavailable and one conservative block covers this intake. |
+| [RealWaste publisher record](https://doi.org/10.24432/C5SS4G) and [authors' pinned image tree](https://github.com/sam-single/realwaste/tree/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste) | Verified Git blob SHA-1 and local SHA-256 for 237 original JPEGs (198 metal and 13 each cardboard, paper and plastic). Visually reviewed all seven contact sheets and accepted 195 battery-free views. Ambiguous objects, including potential aerosol or electronic items, were omitted. | CC BY 4.0, attributed to Sam Single, Saeid Iranmanesh and Raad Raad. The original categories are image-level. Item and session identity, material of generic plastic bottles, and seven-class boxes are unavailable. Keep the intake in one unresolved audit-only block. The 20 reserved packaging filenames were excluded from acquisition. |
+
+For both sources, retain attribution and a license link and describe the added review or annotations when sharing adapted data. The [CERBEA approval roster](evidence/v2-cerbea-review.txt), [RealWaste approval roster](evidence/v2-realwaste-review.csv) and [composition](evidence/v2-composition.json) are versioned. Originals, contact sheets and the generated source manifests stay under `.tools/datasets`.
+
+From the checkout root, this replays V2 with the publisher's `images.zip` and `Data_cells.csv` staged under `.tools/datasets/14878726`. The draft and audit commands expect fresh output paths. Use the frozen cohort paths from the existing independent evaluation.
+
+```powershell
+$mlPython = '.\.venv-ml\Scripts\python.exe'
+$datasets = '.tools/datasets'
+$cohorts = '.tools/e2-cohorts'
+& $mlPython ml/fetch_realwaste_v2.py "$datasets/realwaste-v2-originals" "$cohorts/realwaste_packaging/manifest.json"
+& $mlPython ml/prepare_v2_review.py cerbea-draft "$datasets/14878726" "$datasets/v2-cerbea" "$cohorts/cerbea_terminal/manifest.json"
+& $mlPython ml/prepare_v2_review.py cerbea-reviewed "$datasets/v2-cerbea" ml/evidence/v2-cerbea-review.txt
+& $mlPython ml/prepare_v2_review.py realwaste-contact "$datasets/realwaste-v2-originals" "$datasets/v2-realwaste-review"
+& $mlPython ml/prepare_v2_review.py realwaste-reviewed "$datasets/realwaste-v2-originals" ml/evidence/v2-realwaste-review.csv "$datasets/v2-realwaste-review"
+$reserveArgs = @('--reserve', "$datasets/battery-v1/MANIFEST.json")
+Get-ChildItem $cohorts -Directory | Sort-Object Name | ForEach-Object {
+    $reserveArgs += @('--reserve', (Join-Path $_.FullName 'manifest.json'))
+}
+& $mlPython ml/prepare_seven_class.py "$datasets/v2-composition.json" "$datasets/v2-cerbea/source.json" "$datasets/v2-realwaste-review/source.json" --profile battery --audit-only --require-e2-reservations @reserveArgs
+Get-FileHash "$datasets/v2-composition.json" -Algorithm SHA256
+```
+
+| V2 artifact | SHA-256 |
+| --- | --- |
+| RealWaste acquisition roster | `12261353046aa51c13c8a2b6d561844b1f20080ad1701aca94e2db6abdaa6e4a` |
+| CERBEA reviewed COCO | `4cce6b24834102d675de747918f6eeda58ce6b77c746197b1cfc28aef017f701` |
+| RealWaste reviewed COCO | `fb29615a92768a60dc49341a397e04aa35a09c9478927242eed74ac35d228c6c` |
+| V2 composition | `78aee641f3899b048f1c9ae51647f898968b9f2d1c866c51d735c6827024a9f7` |
+
+A two-class source may declare `negative_verified: true` and `negative_scope: "battery_free"` only after a reviewer confirms that no battery or unsupported hazard is visible. Use empty annotations and retain any known item and capture IDs. Seven-class negatives require `canonical_empty` and no visible canonical targets. A source with unresolved capture identity can use `purpose: "review_candidate"` for audit only. The two audited V2 cohorts have this status. Use `training_pool` after resolving rights, annotations and grouping. If negatives are present, the splitter requires one or more independent negative groups in each partition.
+
+### Required inputs for the next intake
+
+- **Vape and powerbank.** An account with download access should supply the authorized COCO exports and original image rights and provenance. Include the source license and attribution, original filename-to-specimen and session mapping, and reviewed vape or powerbank boxes. Use the commands below for the exact [Battery and Vape v1](https://universe.roboflow.com/david-workspace/battery-and-vape/dataset/1) and [Electronic Waste Dataset v5](https://universe.roboflow.com/electronic-waste/electronic-waste-dataset/dataset/5) versions.
+- **Cylindrical, pouch and mixed scenes.** Provide links to existing original research images or authorized archives and reviewed COCO boxes under `.tools/datasets/reviewed-sources/<source-id>/`. No external pouch source with verified identity, rights, and adequate grouping was admitted. Supply side and oblique cylindrical views across sizes, scales, wrapper designs, clutter, occlusion and lighting, independently photographed genuine pouch cells and labeled battery-plus-recyclable scenes. Provide original per-image specimen and capture IDs and permissions, and identify a separate untouched source or capture cohort for release evaluation. Use existing photographs for real batteries and mark inert demonstration props distinctly.
+- **Cans, paper and PET.** Supply additional authorized images and the original physical item and session IDs using the same folder layout. Include an independently grouped mix of intact and crushed cans, tubes, packaging, caps, reflective objects, empty trays/chutes and recycling clutter. The reviewed RealWaste candidates cover 81 can views toward the proposed 200 and have unknown item independence. Supply pixel-space boxes for all visible paper, cardboard, metal cans and verified PET bottles. Include material evidence for PET. The [FORTH RECLAIM record](https://zenodo.org/records/10972941) is a lead for PET, pending image-level boxes, PET identity and capture sequence records. The [Bangladesh record](https://zenodo.org/records/22043339) has paper labels and generic plastic bottle labels. TACO and TrashNet remain subject to their earlier image-level rights and grouping review. [Source audit](../planning/DATASET.md#7-v02-acquisition-audit--2026-11-28)
+
+Run the authorized exports in a Python environment with the Roboflow SDK. Keep the key in the local PowerShell session.
+
+```powershell
+$env:ROBOFLOW_API_KEY = Read-Host -MaskInput 'Roboflow API key'
+try {
+    python -c 'import os; from roboflow import Roboflow; rf=Roboflow(api_key=os.environ["ROBOFLOW_API_KEY"]); rf.workspace("david-workspace").project("battery-and-vape").version(1).download("coco", location=".tools/datasets/vape-v1")'
+    python -c 'import os; from roboflow import Roboflow; rf=Roboflow(api_key=os.environ["ROBOFLOW_API_KEY"]); rf.workspace("electronic-waste").project("electronic-waste-dataset").version(5).download("coco", location=".tools/datasets/powerbank-v5")'
+} finally {
+    Remove-Item Env:ROBOFLOW_API_KEY
+}
+```
+
+After writing reviewed `source.json` and COCO files, run the [intake validation command](#preparing-the-next-pool) with `--profile seven` for full canonical labels or `--profile battery` for verified two-class sources. Pass the frozen E2 reservations plus any new test reservations. Review the composition and capture blocks before producing the grouped split.

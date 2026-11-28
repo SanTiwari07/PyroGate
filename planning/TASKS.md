@@ -19,8 +19,8 @@
 
 ## Phase 2: Dataset & AI/ML Pipeline
 
-- [ ] `TASK-003` | Acquire licensed seven-class detection data and create a leakage-free `70/15/15` split (`data/MANIFEST.json`) | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-002` | **Est:** `5h` | **AC:** `AC-003` | **Status:** `BLOCKED` Audited RecyBat24 originals and obtained TACO annotations. Vape and powerbank exports require authorized access. Recyclable rights and material mapping remain open. See `DATASET.md`.
-- [ ] `TASK-004` | Train 7-class detector, run Day 5 holdout eval (`>= 80%` hazard recall target), export `pyro_detector.onnx` + `metadata.json`, benchmark CPU latency | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-003` | **Est:** `5h` | **AC:** `AC-004`, `AC-005` | **Status:** `NOT STARTED`
+- [ ] `TASK-003` | Acquire licensed seven-class detection data and create a leakage-free `70/15/15` split (`data/MANIFEST.json`) | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-002` | **Est:** `5h` | **AC:** `AC-003` | **Status:** `BLOCKED` Dataset V2 audited 89 new CERBEA terminal views and 195 RealWaste negative candidates. Grouped side and oblique cylindrical, external pouch and mixed scenes, three independently documented negative groups or more, and a fresh holdout are open. Five canonical classes still need verified box coverage. See `DATASET.md`.
+- [ ] `TASK-004` | Train 7-class detector, run Day 5 holdout eval (`>= 80%` hazard recall target), export `pyro_detector.onnx` + `metadata.json`, benchmark CPU latency | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-003` | **Est:** `5h` | **AC:** `AC-004`, `AC-005` | **Status:** `NOT STARTED` E4 remains gated on representative rights-verified data and a frozen grouped split.
 
 ## Phase 3: Backend, Safety Policy & Database
 

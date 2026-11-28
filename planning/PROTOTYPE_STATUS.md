@@ -32,6 +32,12 @@
 - Kept the experimental prerelease unpublished. Added a reviewed-source COCO importer for the seven-class pipeline. Authorized vape/powerbank exports, verified recyclable annotations and groups, and a fresh external pouch cohort remain open. [Acquisition handoff](../ml/DATA_ACQUISITION.md)
 - Regression passed 37 backend tests, seven browser tests, 11 ML tests, and the frontend build. Frozen E2 upload decisions and SQLite records were verified. A truncated graph produced a 90° hold. The launcher and standalone Wokwi link remain available.
 
+### Dataset V2 recovery
+
+- Pushed the reviewed intake evidence in `a286616`. The screening audit accepted 284 candidate images across two conservative capture blocks. CERBEA contributed 89 end-on images and boxes from 45 distinct 18650 cells outside the reserved IDs. RealWaste contributed 195 visually battery-free candidate views from 237 verified originals, including 51 beverage-can and 30 food-can views. RealWaste item and capture IDs remain unknown. Both publisher records list CC BY 4.0. [Composition and checksums](../ml/evidence/v2-composition.json)
+- E4 remains gated. The added battery data covers one bench and one view family. External pouch, side and oblique cylindrical views, mixed hazard scenes, independently grouped negatives and a fresh holdout are still required. Vape, powerbank, PET bottle, metal can, and paper/cardboard still lack reviewed, grouped seven-class boxes. [Acquisition and validation commands](../ml/DATA_ACQUISITION.md#dataset-v2-acquisition-and-review)
+- Verified eight frozen E2 hashes and six reserved manifests, including image and annotation checksums. Nine importer tests, five evaluation tests and 37 backend tests passed. The V2 composition reproduced byte for byte in a second audit. E4 has no training, smoke, checkpoint recovery, or evaluation results. [Experiment record](../ml/EXPERIMENT_RESULTS.md#e4-dataset-v2-readiness)
+
 ## V0.1 release checkpoint
 
 **Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.1` · **Milestone** V0.1 release baseline verified.
