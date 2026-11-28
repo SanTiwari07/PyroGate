@@ -122,6 +122,7 @@ def test_restart_pagination_metrics_and_concurrent_hashes(tmp_path):
 @pytest.mark.parametrize(("label", "confidence", "expected", "reason"), [
     (None, 0, "H", "NO_OBJECT_DETECTED"),
     ("li_ion_cell", 0.4, "Q", "UNCERTAIN_FAIL_SAFE"),
+    ("li_ion_cell", 0.33, "H", "EXPERIMENTAL_HOLD"),
     ("pouch_battery", 0.6, "Q", "HAZARD:pouch_battery"),
     ("pet_bottle", 0.99, "H", "DETECTOR_FAILURE"),
 ])

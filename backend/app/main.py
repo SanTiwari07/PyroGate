@@ -219,7 +219,9 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
                 if supported is not None and any(d.label not in supported for d in detections):
                     raise ValueError("Detector reported a class outside its metadata")
                 outcome = evaluate(detections, blur, thermal_delta_c)
-                if getattr(detector, "mode", None) == "experimental_battery" and outcome.decision == "ALLOW_RECYCLE":
+                if getattr(detector, "mode", None) == "experimental_battery" and (
+                    outcome.decision == "ALLOW_RECYCLE" or outcome.reason == "SUBTHRESHOLD_RECYCLE"
+                ):
                     outcome = hold("EXPERIMENTAL_HOLD", outcome.detection)
             except ModelUnavailable:
                 outcome = hold("MODEL_NOT_READY")

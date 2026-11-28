@@ -8,6 +8,7 @@ All significant planning, requirement, architectural, and compliance updates are
 - Selected Apache-2.0 YOLOX-nano for local training under ADR-007.
 - Verified PyTorch CUDA operations on the RTX 5060 and pinned the Windows ML dependencies.
 - Acquired RecyBat24 originals, validated its detection annotations, and documented specimen leakage and the remaining seven-class data blockers.
+- Built specimen-separated COCO splits, trained and resumed the experimental battery pipeline, and evaluated a compatible ONNX export. Verified live 0° and 90° upload routes in the browser. Held-out recall remains below target.
 
 ---
 
