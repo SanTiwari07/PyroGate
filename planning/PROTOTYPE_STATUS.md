@@ -5,6 +5,7 @@
 - Centered landing content, page headings, progress, intake panels and primary actions. Simplified landing and inspection copy, replaced dash placeholders with status text, and removed the header GitHub link and footer credit block.
 - Passed the frontend production build and eight fixture and loopback browser cases. The three model-dependent cases were skipped in this visual follow-up. Checked centering and overflow at 1440, 768 and 375 px and reviewed desktop and mobile captures.
 - Refined the alignment after visual review. The landing hero, key actions and progress stay centered. Forms and inspection content read from the left within centered containers. Removed the secondary Technology navigation across all routes. The build and eight fixture browser cases passed. Checked 1440, 768 and 375 px layouts. The three model cases were outside this layout check.
+- Simplified the chute to a flat, solid-background diagram and increased type for key controls. Hid the page scrollbar and verified keyboard scrolling and narrow layouts from 320 to 1440 px. The production build and five focused browser cases passed.
 
 ## V0.5 guided demonstration · 2026-11-28
 
