@@ -41,7 +41,7 @@ When resolving conflicts during implementation, follow this strict precedence or
 2. **Architecture Decision Records** ([DECISION_LOG.md](./DECISION_LOG.md)) — authoritative for resolved contradictions from `PyroGate.pdf`.
 3. **Canonical Technical Contracts** ([API_SPECIFICATION.md](./API_SPECIFICATION.md), [DATABASE.md](./DATABASE.md), [SAFETY_AND_SECURITY.md](./SAFETY_AND_SECURITY.md), [FIRMWARE.md](./FIRMWARE.md)).
 4. **Product & Scope Baselines** ([PRD.md](./PRD.md), [SRS.md](./SRS.md), [SCOPE.md](./SCOPE.md)).
-5. **Primary Source PDF** ([../PyroGate.pdf](../PyroGate.pdf)) — treated as initial research input; where errors or contradictions were found in the PDF, the updated specifications in `planning/` take precedence.
+5. **Primary Source PDF** ([../PyroGate.pdf](../docs/archive/PyroGate.pdf)) — treated as initial research input; where errors or contradictions were found in the PDF, the updated specifications in `planning/` take precedence.
 
 ---
 

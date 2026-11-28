@@ -12,10 +12,10 @@ Run `.\start.ps1 -Offline` after dependencies and any authorized model are insta
 
 | View | Actual screenshots |
 | --- | --- |
-| Before | [Desktop console](../docs/screenshots/console-desktop.png) · [Mobile console](../docs/screenshots/console-mobile.png) |
-| Discover and choose | [Landing](../docs/screenshots/v05-landing.png) · [Get Started](../docs/screenshots/v05-get-started.png) · [Mobile landing](../docs/screenshots/v05-mobile-landing.png) |
-| Inspect | [Upload](../docs/screenshots/v05-upload.png) · [Scenarios](../docs/screenshots/v05-scenario.png) · [Analysis](../docs/screenshots/v05-analysis.png) · [Mobile analysis](../docs/screenshots/v05-mobile-analysis.png) · [Decision](../docs/screenshots/v05-decision.png) |
-| Review | [Virtual sorting](../docs/screenshots/v05-virtual-sorting.png) · [Connected sorting](../docs/screenshots/v05-connected.png) · [Report](../docs/screenshots/v05-report.png) · [Mobile report](../docs/screenshots/v05-mobile-report.png) · [History](../docs/screenshots/v05-history.png) · [Technology](../docs/screenshots/v05-technology.png) |
+| Before | [Desktop console](../docs/screenshots/archive/console-desktop.png) · [Mobile console](../docs/screenshots/archive/console-mobile.png) |
+| Discover and choose | [Landing](../docs/screenshots/archive/v05-landing.png) · [Get Started](../docs/screenshots/archive/v05-get-started.png) · [Mobile landing](../docs/screenshots/archive/v05-mobile-landing.png) |
+| Inspect | [Upload](../docs/screenshots/archive/v05-upload.png) · [Scenarios](../docs/screenshots/archive/v05-scenario.png) · [Analysis](../docs/screenshots/archive/v05-analysis.png) · [Mobile analysis](../docs/screenshots/archive/v05-mobile-analysis.png) · [Decision](../docs/screenshots/archive/v05-decision.png) |
+| Review | [Virtual sorting](../docs/screenshots/archive/v05-virtual-sorting.png) · [Connected sorting](../docs/screenshots/archive/v05-connected.png) · [Report](../docs/screenshots/archive/v05-report.png) · [Mobile report](../docs/screenshots/archive/v05-mobile-report.png) · [History](../docs/screenshots/archive/v05-history.png) · [Technology](../docs/screenshots/archive/v05-technology.png) |
 
 The battery image visible in the V0.5 captures is from RecyBat24 v3 by Ximena Carolina Acaro Chacón, Fabrizio Lo Scudo, Gregorio Cappuccino and Carmine Dodaro, under CC BY 4.0. The screenshots scale the source image and show the actual application’s detection overlay where applicable. [Source dataset](https://zenodo.org/records/15232653) · [License](https://creativecommons.org/licenses/by/4.0/)
 

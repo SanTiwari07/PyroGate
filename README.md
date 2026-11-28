@@ -1,38 +1,181 @@
-# PyroGate
+![PyroGate: Intelligent Waste Inspection and Battery Hazard Detection](docs/brand/banner.svg)
 
-**Team** — Sanskar Tiwari, Kanishka Salgude, and Shambhavi Patil.
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![React 19](https://img.shields.io/badge/React-19-149ECA) ![ONNX Runtime](https://img.shields.io/badge/Inference-ONNX_Runtime-555555) ![Experimental prototype](https://img.shields.io/badge/Status-experimental-a4371f)
 
-PyroGate is an educational recycling-intake prototype for the Arbiter Hacks V1 Rethinking Waste track. Lithium-ion cells and battery-containing products can be damaged during recycling and ignite. PyroGate tests a workflow that holds or diverts an incoming object before it reaches ordinary recycling.
+[The problem](#before-the-compactor) ? [Walkthrough](#walk-through-an-inspection) ? [Architecture](#system-architecture) ? [Results](#what-the-evidence-shows) ? [Run locally](#run-locally-on-windows) ? [Documentation](docs/README.md)
 
-The guided application takes visitors through an image upload or diagnostic fixture, analysis, a deterministic decision, sorting and a final report. FastAPI stores the inspection in SQLite and dispatches only after an explicit sorting action. The local Virtual Hardware Lab runs a backend-owned controller. Connected Wokwi runs the actual ESP32 firmware in simulation.
+## Before the compactor
 
-[Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) · Open the shared project and press **Start the simulation**. The ESP32 circuit runs independently of the dashboard.
+A discarded battery can look like an ordinary object in a recycling stream. Crushing or damaging a lithium-ion cell can start a fire. An intake inspection creates an opportunity to separate a visible hazard before compaction, but a camera prediction alone cannot establish that an item is safe.
 
-## Current project status
+PyroGate explores that boundary: inspect a photograph, explain the detection, apply deterministic routing rules and record what the controller actually acknowledged. It is a local educational prototype for inert demonstration objects, not a certified industrial safety system.
 
-**Focused MVP demonstration.** Cylindrical lithium-ion cells and pouch batteries are quarantine targets. Metal cans are recycling candidates. The local demonstration uses the frozen experimental seven-class YOLOX-Nano graph when an authorized copy is available. PET bottles, paper/cardboard, vape devices and powerbanks are deferred from MVP qualification. Vape and powerbank detections remain visible and can trigger quarantine. The focused dataset and fresh independent benchmark are incomplete, so the release is a source-only prerelease. [Download the prerelease](https://github.com/SanTiwari07/PyroGate/releases/tag/v0.4.0-focused-demo.1) · [Architecture decision](planning/DECISION_LOG.md#adr-019--focused-three-class-demonstration-and-qualification) · [Qualification results](ml/INDEPENDENT_EVALUATION.md#focused-mvp-qualification-follow-up--2026-11-28)
+## What PyroGate does
 
-The repository history is consolidated on `main`, while each milestone remains tracked against its acceptance criteria:
+The application guides an operator from an image or labeled test scenario to a saved inspection report. It combines real CPU inference, explicit safety decisions and a simulated sorting controller.
 
-- **V0.1 — Published functional prototype (`v0.1.0`):** Complete and verified with labeled fixtures, FastAPI safety gate, SQLite ledger, browser Digital Twin, one-command startup (`.\start.ps1`), and standalone Wokwi ESP32 simulation.
-- **V0.2 — Experimental seven-class AI.** Local YOLOX-nano training and ONNX inference support the seven canonical labels. Minority hazard accuracy, PET material provenance and distribution rights remain release gates. The historical battery-only E2 experiment stays available as a separate local profile. [Experiments](ml/EXPERIMENT_RESULTS.md) · [Provenance](ml/SEVEN_CLASS_DATA_READINESS.md)
-- **V0.3 — Connected Wokwi.** Verified real ONNX upload decisions at 0° and 90° with matching ESP32 acknowledgement and SQLite event IDs. Fixtures cover 180° recycling, E-stop, watchdog and recovery. A connected ESP32 reboot held at 90°, rejected the retired boot and acknowledged a fresh fixture. [Connected evidence](wokwi/PyroGate/evidence/connected-verification.md)
-- **Virtual Hardware Lab.** Run the local controller with adjustable ultrasonic distance, a servo schematic, I/O status, simulated acknowledgements, E-stop, watchdog and recovery. The source-only preview uses the local backend and SQLite after setup. [Preview release](https://github.com/SanTiwari07/PyroGate/releases/tag/v0.1.1-virtual-lab)
-- **V0.5 — Guided UI prerelease.** Start on the landing page, inspect an image or preset, view the deterministic decision, and see the controller response in the report. [Source-only prerelease](https://github.com/SanTiwari07/PyroGate/releases/tag/v0.5.0-ui.1) · [Acceptance evidence](wokwi/PyroGate/evidence/v05-guided-verification.md)
+- Inspect JPEG, PNG and WebP images with an authorized local ONNX model; see boxes, class confidence and measured inference time.
+- Apply image-quality checks and hazard-first policy across all detections.
+- Run an explicit sorting action through the Virtual Hardware Lab or configured connected Wokwi firmware.
+- Review immutable inspection results, controller receipts and source-aware history; export up to 1,000 records as CSV.
+- Restart locally without package downloads after dependencies are installed.
 
-- **V0.4 — Demo preview.** Use offline startup after setup, review experimental model results in the console and export recent audit records. The pretrained detector benchmark runs separately from the application. [Judge walkthrough](planning/DEMO.md#current-judge-walkthrough) · [Benchmark](ml/PRETRAINED_BENCHMARK.md)
+**Live uploads can only quarantine or hold.** Recycling remains a labeled diagnostic-fixture capability. The focused demonstration covers cylindrical cells, pouch batteries and metal cans; the actual frozen detector still has seven outputs. No dedicated three-class model has been qualified.
 
-Releases `v0.2.0` and `v0.3.0` will not be tagged until their respective acceptance criteria genuinely pass.
+## Walk through an inspection
 
-| Path | Contents |
+These are fresh captures of the running application on 28 November 2026. The image inspection used `pyrogate-seven-e3-7445578a`; controller output came from the local Virtual Hardware Lab. These screens do not claim a physical connection or an independent accuracy benchmark.
+
+![Current desktop landing page](docs/screenshots/current/landing.png)
+
+*Start with the purpose of the inspection and the three gate positions.*
+
+| Choose an input | Exercise a diagnostic scenario |
 | --- | --- |
-| `backend/` | FastAPI, OpenCV quality check, detector interface, deterministic policy, SQLite ledger, and pytest |
-| `frontend/` | React 19, TypeScript, Vite, Tailwind CSS, SVG twin, and Playwright tests |
-| `wokwi/PyroGate/` | Arduino ESP32 C++ firmware, Wokwi circuit, standalone scenario, and browser evidence |
-| `ml/` | Dataset preparation, experimental training, evaluation, and ONNX export |
-| `planning/` | Engineering contracts, backlog, and verification checkpoint |
+| ![Inspection method selection](docs/screenshots/current/selection.png) | ![Labeled diagnostic scenario selection](docs/screenshots/current/scenario.png) |
+| Upload a photograph for genuine inference. | Fixtures test policy paths without pretending to be model predictions. |
 
-[Desktop console](docs/screenshots/console-desktop.png) · [Mobile console](docs/screenshots/console-mobile.png) · [Virtual Lab desktop](docs/screenshots/virtual-lab-desktop.png) · [Virtual Lab mobile](docs/screenshots/virtual-lab-mobile.png)
+![Real ONNX analysis with battery bounding box and measured inference](docs/screenshots/current/analysis.png)
+
+*The model found a cylindrical cell at 95.6% confidence in this known diagnostic photograph. The displayed 22.72 ms is this request's inference time, not an end-to-end latency guarantee.*
+
+| Safety decision | Local sorting controller |
+| --- | --- |
+| ![Quarantine decision for the uploaded battery image](docs/screenshots/current/decision.png) | ![Virtual Hardware Lab sorting receipt](docs/screenshots/current/sorting.png) |
+| The decision gives its reason and permitted angle. | Sorting requires an explicit action; simulated acknowledgement is labeled. |
+
+| Inspection report | Inspection history |
+| --- | --- |
+| ![Saved inspection report](docs/screenshots/current/report.png) | ![Inspection ledger history](docs/screenshots/current/history.png) |
+| Review detection, decision and controller evidence together. | Reopening a record does not issue another command. |
+
+| Technology | Model performance |
+| --- | --- |
+| ![Technology overview](docs/screenshots/current/technology.png) | ![Experimental model performance page](docs/screenshots/current/models.png) |
+| Explore architecture and controller behavior. | Read historical results alongside known weaknesses. |
+
+| Mobile landing | Mobile analysis | Mobile report |
+| --- | --- | --- |
+| ![Mobile landing](docs/screenshots/current/mobile-landing.png) | ![Mobile detection analysis](docs/screenshots/current/mobile-analysis.png) | ![Mobile inspection report](docs/screenshots/current/mobile-report.png) |
+
+## System architecture
+
+```mermaid
+flowchart LR
+  UI[React inspection console] --> API[FastAPI]
+  API --> QC[Image quality and ONNX inference]
+  QC --> FSM[Deterministic safety policy]
+  FSM --> DB[(SQLite inspection ledger)]
+  UI -->|Explicit sorting action| Broker[Command broker]
+  DB --> Broker
+  Broker --> Lab[Local Virtual Hardware Lab]
+  Broker --> ESP[Authenticated Wokwi ESP32]
+  Lab --> Receipt[Matched controller receipt]
+  ESP --> Receipt
+  Receipt --> DB
+  DB --> UI
+```
+
+React 19, TypeScript and Vite implement the guided console and SVG twin. FastAPI owns image validation, OpenCV quality checks, ONNX Runtime CPU inference, policy and SQLite persistence. ESP32 firmware is Arduino C++; the canonical circuit lives in `wokwi/PyroGate/`.
+
+### Inspection workflow
+
+```mermaid
+flowchart LR
+  Input[Upload or labeled fixture] --> Analysis[Review analysis]
+  Analysis --> Decision[Read safety decision]
+  Decision --> Action[Explicit sorting request]
+  Action --> Report[Report and controller receipt]
+  Report --> History[History and CSV]
+```
+
+### AI inference
+
+```mermaid
+flowchart LR
+  Image[Uploaded image] --> Validate[Validate size and decode]
+  Validate --> Blur[Image quality gate]
+  Blur --> Tensor[YOLOX input preparation]
+  Tensor --> ONNX[Local ONNX Runtime CPU]
+  ONNX --> Boxes[Decode and filter bounding boxes]
+  Boxes --> Policy[Safety policy and capability restriction]
+```
+
+The launcher validates model metadata, checksum, class order and tensors and runs a CPU self-check. The frozen graph takes `[1,3,640,640]` and returns `[1,8400,12]`. Its labels are `li_ion_cell`, `pouch_battery`, `vape_device`, `powerbank`, `metal_can`, `pet_bottle` and `paper_cardboard`; metadata defines the actual ordered roster. A failed or missing model does not become a clean inspection. See the [detector guide](ml/README.md) and [model diagnostics](ml/MODEL_DIAGNOSTICS.md).
+
+### Deterministic safety engine
+
+Image quality and model availability are checked before a usable detection result reaches routing. ADR-002 defines priority across all detections; detection iteration order cannot allow a clean object to override a hazard. The live experimental capability further blocks recycling.
+
+```mermaid
+flowchart TD
+  Start[Inspection] --> Valid{Usable input and detector?}
+  Valid -->|No| Hold[Reject invalid payload or hold at 90 degrees]
+  Valid -->|Yes| Hazard{Thermal guard or eligible hazard?}
+  Hazard -->|Yes| Q[Quarantine at 0 degrees]
+  Hazard -->|No| Uncertain{Uncertain detection?}
+  Uncertain -->|Yes| Q
+  Uncertain -->|No| Clean{Eligible clean diagnostic fixture?}
+  Clean -->|Yes| R[Recycle at 180 degrees]
+  Clean -->|No| Hold
+```
+
+This overview omits threshold detail; the [safety contract](planning/SAFETY_AND_SECURITY.md) and [ADR-002](planning/DECISION_LOG.md) define precedence, empty-input handling, thresholds and stream voting. Invalid, blurred, empty and unavailable inputs never open recycling.
+
+### Hardware routing
+
+```mermaid
+flowchart LR
+  Command[Valid leased command] --> Controller[Controller checks]
+  Presence[Object presence] --> Controller
+  Stop[E-stop and watchdog] --> Controller
+  Controller --> Q[0 degrees: quarantine]
+  Controller --> H[90 degrees: hold]
+  Controller --> R[180 degrees: diagnostic recycle]
+  Controller --> Ack[Boot and sequence matched receipt]
+```
+
+The twin follows API decisions and closes on disconnect. Firmware requires a valid command and object presence for recycling. Releasing the emergency stop and explicitly resetting clears its latch. A command without a matching receipt remains unconfirmed.
+
+| Mode | What it demonstrates |
+| --- | --- |
+| Diagnostic fixtures | Named policy test cases; no claim of AI recognition |
+| Virtual Hardware Lab | Backend-owned behavioral controller with simulated distance, servo, watchdog and E-stop |
+| Connected Wokwi | Actual ESP32 firmware executing in a simulator with authenticated transport |
+| Physical hardware | Proposed bench work; not established by browser or simulator evidence |
+
+[Open the standalone Wokwi circuit](https://wokwi.com/projects/481904698586963969) and press Start. Standalone simulation does not automatically connect to the dashboard. Follow the [hardware guide](wokwi/PyroGate/README.md) for connected mode. This documentation capture used the local lab because connected credentials were not configured; [earlier connected evidence](wokwi/PyroGate/evidence/connected-verification.md) remains preserved.
+
+## What the evidence shows
+
+| Recorded experiment | Result | Interpretation |
+| --- | --- | --- |
+| Frozen seven-class internal holdout | 87.78% hazard localization recall; 22.80 ms CPU P95 | Historical internal evaluation, not independent qualification |
+| Vape / powerbank recall | 15.79% / 20.00% | Major minority-hazard weaknesses |
+| Focused diagnostic requests | 174 quarantines, 173 holds, zero recycle commands | Routing restriction held across 347 requests; not a recognition score |
+| Earlier battery-only external cylindrical cohort | Zero localized batteries in 42 specimens | Domain-generalization failure retained in the record |
+
+Read [evaluation methodology and results](ml/INDEPENDENT_EVALUATION.md), [experiment history](ml/EXPERIMENT_RESULTS.md) and [diagnostic evidence](ml/evidence/focused-baseline.json). The frozen graph's SHA-256 is `7445578a73c5abd83ebf86b677d5e6ccdc2e3dac5b3b666bd1e50447dba45729`.
+
+## Limits and qualification
+
+Visible hazards can be missed or mistaken for cans. Occlusion, unfamiliar objects and image quality constrain optical detection. The focused dataset lacks admitted can boxes, hard negatives, genuine mixed scenes and a fresh independent evaluation roster. Dataset provenance, physical specimen independence and model redistribution rights remain unresolved. Model weights and restricted raw datasets are not included.
+
+SQLite records are hash-linked but have no external trust anchor. Simulated telemetry is not physical sensor evidence. Use inert objects for demonstrations; the prototype does not establish industrial fire protection, safe compaction or live recycling qualification.
+
+## Repository map
+
+| Path | Responsibility |
+| --- | --- |
+| `backend/` | API, inference boundary, safety rules, ledger and pytest |
+| `frontend/` | Guided console, SVG twin and browser tests |
+| `wokwi/PyroGate/` | Canonical circuit, firmware and simulator evidence |
+| `ml/` | Research tools, dataset documentation and retained evaluation evidence |
+| `docs/brand/` | Original editable branding |
+| `docs/screenshots/current/` | Fresh application walkthrough |
+| `docs/screenshots/archive/` | Historical screenshots, retained as dated evidence |
+| `docs/archive/` | Original source proposal |
+| `planning/` | ADRs, technical contracts, roadmap and historical compliance records |
 
 ## Run locally on Windows
 
@@ -56,18 +199,6 @@ Open the [PyroGate application](http://127.0.0.1:5173) or [FastAPI docs](http://
 
 The launcher reports model readiness after a CPU inference self-check. The analysis page shows the model version, boxes, labels, confidence and measured inference time. Technology → Models shows the focused classes, active output roster and historical results. Both experimental model profiles can quarantine or hold. Diagnostic fixtures exercise all three routes. Unsupported hazards can produce high-confidence can predictions. [Training and export instructions](ml/README.md)
 
-## Judge demonstration
-
-Follow the [guided judge walkthrough](planning/DEMO.md#v05-guided-demonstration). Start from the landing page and choose an image upload or a labeled scenario. Use **History** to reopen the report or download up to 1,000 recent inspections as CSV.
-
-## Run an inspection
-
-1. Select **Get Started**, then choose **Upload an image** or **Run a test scenario**. Uploads accept JPEG, PNG or WebP up to 5 MiB and 4096 px per edge. The browser keeps the most recent uploaded preview. SQLite stores the inspection result and controller evidence.
-2. Review the analysis and the safety decision. The Clean PET bottle scenario permits 180° recycling. Lithium-ion cell and Ambiguous power bank exercise different 0° quarantine rules. Blurry frame demonstrates 90° hold.
-3. Select **View sorting process**, then **Run sorting process**. Automatic mode prefers authenticated, ready Wokwi when an operator token is present. Otherwise it uses the local Virtual Hardware Lab. You can select either controller explicitly.
-4. Open the report to see the actual command result. Refreshing or revisiting results makes no sorting requests. A connected command that expires without a receipt remains unconfirmed. A separate local simulation requires a second explicit action after the connected dwell window.
-
-The test endpoint is `POST /api/v1/scenarios` with a named fixture such as `{"scenario":"mixed"}`. Uploads use `POST /api/v1/inspect` and the multipart `image` field. Metrics and paginated history come from `GET /api/v1/metrics` and `GET /api/v1/events`. `/livez` reports API and ledger availability. `/healthz` follows the model-readiness contract and returns 503 until a detector is ready.
 
 ## Test and simulate
 
@@ -85,8 +216,19 @@ With the authorized frozen export and the local cylindrical diagnostic image ins
 
 The [Wokwi guide](wokwi/PyroGate/README.md) covers eight manual scenarios, local firmware compilation, and optional CLI testing. The [prototype checkpoint](planning/PROTOTYPE_STATUS.md) records the application and simulator test results.
 
-## Prototype limits
 
-Without an available ONNX model, sharp uploads hold at 90° and record `MODEL_NOT_READY`. The experimental models remain restricted to quarantine and hold. Virtual Lab telemetry comes from the local behavioral controller. Connected Wokwi telemetry reports simulated ESP32 firmware output. The inspection ledger chains events with SHA-256 and has no external anchor. The project is an educational demonstration for inert objects.
+## Configuration and troubleshooting
 
-See the [prototype checkpoint](planning/PROTOTYPE_STATUS.md), [API contract](planning/API_SPECIFICATION.md), [safety policy](planning/SAFETY_AND_SECURITY.md), and [architecture decisions](planning/DECISION_LOG.md).
+Use [.env.example](.env.example) for supported settings. `/livez` checks API and ledger availability; `/healthz` returns 503 when the detector is unavailable. Inspect `.tools/startup/` logs if the detector is missing. Confirm the authorized export contains matching `model.onnx` and `metadata.json`; never replace a failed selection with an unverified graph.
+
+For occupied ports, pass `-BackendPort` and `-FrontendPort`. Offline mode requires prior dependency installation. Connected Wokwi additionally needs device/operator credentials and fresh authenticated telemetry; use the local lab when it is unavailable. Never commit tokens or local databases.
+
+## Documentation and roadmap
+
+The [documentation index](docs/README.md) links installation, architecture, API, data, hardware, tests and evidence. The [checkpoint](planning/PROTOTYPE_STATUS.md) distinguishes current verified behavior from planning targets.
+
+Next qualification work is a properly licensed focused dataset, independent specimen reservations, a separately trained and evaluated model, genuine mixed-scene coverage and an inert physical bench. See the [roadmap](planning/ROADMAP.md) and [focused data profile](ml/FOCUSED_DATA_PROFILE.md). These are future requirements, not completed capabilities.
+
+## Authors and licensing
+
+Created by Sanskar Tiwari, Kanishka Salgude and Shambhavi Patil. Historical compliance and provenance records remain in `planning/`. No repository-wide license file is currently present; public source availability does not by itself grant an open-source license. Model and dataset redistribution require separate rights review under ADR-007. Upstream dependencies retain their own licenses.
