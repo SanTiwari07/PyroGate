@@ -77,8 +77,8 @@ export function Analysis({ event, localFile }: { event: Inspection; localFile?: 
   const preview = useSavedPreview(event)
   return <>
     <div className="page-heading"><p className="eyebrow">{source(event)}</p><h1>Inspection analysis</h1>
-      <p>{isFixture(event) ? 'These preset observations exercise the safety policy.' : event.inference_ms == null
-        ? 'The inspection returned a safety result without a completed inference.' : 'Review what the local model detected.'}</p>
+      <p>{isFixture(event) ? 'This scenario uses preset observations.' : event.inference_ms == null
+        ? 'The model did not analyze this image.' : 'Here’s what the local model found.'}</p>
     </div>
     <div className="analysis-grid">
       <div className="panel image-panel">
@@ -101,7 +101,7 @@ export function DecisionPage({ event }: { event: Inspection }) {
   const [title, tone] = decisions[event.decision]
   return <>
     <div className="page-heading"><p className="eyebrow">{source(event)}</p><h1>Safety decision</h1>
-      <p>The safety policy turns the inspection observations into a permitted route.</p></div>
+      <p>The safety rules determine where the item can go.</p></div>
     <div className={'route-result ' + tone} data-testid="decision">
       <ShieldCheck size={29}/><div><p className="eyebrow">Permitted route</p><h2>{title}</h2><p>{reason(event.reason)}</p></div>
       <strong className="mono">{event.servo_deg}°</strong>

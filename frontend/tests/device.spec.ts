@@ -24,7 +24,7 @@ test('renders device snapshots independently of fixture decisions and the digita
   const panel = page.getByRole('region', { name: 'Connected Wokwi' })
   const send = panel.getByRole('button', { name: 'Send fixture to Wokwi' })
   await expect(panel.getByText('Disconnected', { exact: true })).toBeVisible()
-  await expect(panel.getByTestId('reported-servo')).toHaveText('—')
+  await expect(panel.getByTestId('reported-servo')).toHaveText('Unavailable')
   await expect(send).toBeDisabled()
   connection = 'connected'
   telemetry = { servo_deg: 90, distance_cm: 10, safety_state: 'IDLE', watchdog_ok: true, estop_active: false }
@@ -33,7 +33,7 @@ test('renders device snapshots independently of fixture decisions and the digita
   await send.click()
   await expect(panel.getByText('Queued fixture · Quarantine')).toBeVisible()
   await expect(panel.getByTestId('reported-servo')).toHaveText('90°')
-  await expect(panel.getByTestId('device-ack')).toHaveText('—')
+  await expect(panel.getByTestId('device-ack')).toHaveText('Unavailable')
   telemetry = { ...telemetry, servo_deg: 0, safety_state: 'DIVERT_QUARANTINE' }
   acknowledgement = { seq: 17, result: 'ACCEPTED', received_at_utc: time }
   await expect(panel.getByTestId('reported-servo')).toHaveText('0°')

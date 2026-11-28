@@ -3,12 +3,14 @@ import { scenario, start } from './journey'
 
 test('presents the landing page and links to the standalone Wokwi circuit', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Catch battery hazards before the crush.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Spot batteries before compaction' })).toBeVisible()
+  await expect(page.getByRole('banner').getByRole('link', { name: 'GitHub' })).toHaveCount(0)
+  await expect(page.getByRole('contentinfo')).not.toContainText('Educational prototype')
   await expect(page.getByRole('button', { name: /Hold 90/ })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: /Recycle 180/ }).click()
   await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '180')
   await page.getByRole('link', { name: 'How It Works' }).click()
-  await expect(page.getByRole('heading', { name: 'A battery can look like ordinary waste.' })).toBeInViewport()
+  await expect(page.getByRole('heading', { name: 'Why batteries are a sorting risk' })).toBeInViewport()
   await page.getByRole('link', { name: 'Technology', exact: true }).click()
   await page.getByRole('link', { name: /Hardware lab Explore/ }).click()
   const launch = page.getByRole('link', { name: 'Open standalone Wokwi' })

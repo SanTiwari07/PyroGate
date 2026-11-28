@@ -17,10 +17,10 @@ const reasons: Record<string, string> = {
   THERMAL_ANOMALY: 'Thermal input reached the quarantine threshold.',
 }
 const names: Record<string, string> = { li_ion_cell: 'Lithium-ion cell', pet_bottle: 'PET bottle', powerbank: 'Power bank' }
-export const label = (value?: string | null) => value ? names[value] ?? value.replaceAll('_', ' ') : '—'
+export const label = (value?: string | null) => value ? names[value] ?? value.replaceAll('_', ' ') : 'Unavailable'
 export const reason = (code: string) => code.startsWith('HAZARD:')
   ? 'A potential hazard takes priority over other detections. ' + label(code.split(':')[1]) + ' triggered quarantine.' : reasons[code] || code
-export const percent = (conf?: number | null) => conf == null ? '—' : (conf * 100).toFixed(1) + '%'
+export const percent = (conf?: number | null) => conf == null ? 'Unavailable' : (conf * 100).toFixed(1) + '%'
 export const source = (event: Inspection) => event.source_mode === 'SAMPLE_PRESET' ? 'Diagnostic fixture' : 'Image upload'
 export function hardwareName(mode: Execution['hardware_mode'] | undefined) {
   return mode === 'LOCAL_VIRTUAL_LAB' ? 'Virtual Hardware Lab' : mode === 'WOKWI_SIMULATION' ? 'Connected ESP32 Simulation' : 'No controller selected'

@@ -24,7 +24,7 @@ export interface DeviceStatus {
 }
 
 function DeviceTime({ value }: { value?: string | null }) {
-  return value ? <time dateTime={value} title={value}>{new Date(value).toLocaleTimeString()}</time> : '—'
+  return value ? <time dateTime={value} title={value}>{new Date(value).toLocaleTimeString()}</time> : 'Unavailable'
 }
 
 export function useDeviceStatus() {
@@ -89,22 +89,22 @@ export function ConnectedWokwi({ token, setToken }: {
       <div>
         {!connected && telemetry && <p className="muted">Last received values. The simulator is disconnected.</p>}
         <dl className="device-data">
-          <div><dt>Device</dt><dd className="mono">{status?.device_id ?? '—'}</dd></div>
-          <div><dt>Operating mode</dt><dd>{telemetry ? 'Wokwi simulation' : '—'}</dd></div>
+          <div><dt>Device</dt><dd className="mono">{status?.device_id ?? 'Unavailable'}</dd></div>
+          <div><dt>Operating mode</dt><dd>{telemetry ? 'Wokwi simulation' : 'Unavailable'}</dd></div>
           <div><dt>Safety state</dt><dd>{label(telemetry?.safety_state).toLowerCase()}</dd></div>
-          <div><dt>Reported servo position</dt><dd data-testid="reported-servo">{telemetry ? telemetry.servo_deg + '°' : '—'}</dd></div>
-          <div><dt>Reported distance</dt><dd>{telemetry?.distance_cm == null ? '—' : telemetry.distance_cm.toFixed(1) + ' cm'}</dd></div>
-          <div><dt>Emergency stop</dt><dd>{telemetry ? telemetry.estop_active ? 'Latched' : 'Clear' : '—'}</dd></div>
-          <div><dt>Watchdog</dt><dd>{telemetry ? telemetry.watchdog_ok ? 'Ready' : 'Timed out' : '—'}</dd></div>
+          <div><dt>Reported servo position</dt><dd data-testid="reported-servo">{telemetry ? telemetry.servo_deg + '°' : 'Unavailable'}</dd></div>
+          <div><dt>Reported distance</dt><dd>{telemetry?.distance_cm == null ? 'Unavailable' : telemetry.distance_cm.toFixed(1) + ' cm'}</dd></div>
+          <div><dt>Emergency stop</dt><dd>{telemetry ? telemetry.estop_active ? 'Latched' : 'Clear' : 'Unavailable'}</dd></div>
+          <div><dt>Watchdog</dt><dd>{telemetry ? telemetry.watchdog_ok ? 'Ready' : 'Timed out' : 'Unavailable'}</dd></div>
           <div><dt>Last heartbeat</dt><dd><DeviceTime value={status?.last_heartbeat_at_utc}/></dd></div>
           <div><dt>Last telemetry</dt><dd><DeviceTime value={status?.last_telemetry_at_utc}/></dd></div>
-          <div><dt>Current command</dt><dd>{command ? decisions[command.safety_state][0] + ' · ' + command.delivery : '—'}</dd></div>
+          <div><dt>Current command</dt><dd>{command ? decisions[command.safety_state][0] + ' · ' + command.delivery : 'Unavailable'}</dd></div>
           {command?.decision_source && <div><dt>Decision source</dt><dd>{command.decision_source === 'LIVE_AI_UPLOAD' ? 'Live image upload' : 'Diagnostic fixture'}</dd></div>}
           {command?.servo_deg != null && <div><dt>Backend commanded angle</dt><dd>{command.servo_deg}°</dd></div>}
           {command?.event_id && <div><dt>Inspection</dt><dd className="mono">{command.event_id}</dd></div>}
           {command?.command_id && <div><dt>Command identifier</dt><dd className="mono">{command.command_id}</dd></div>}
           <div><dt>Command acknowledgement</dt><dd data-testid="device-ack">
-            {ack ? <>{label(ack.result).toLowerCase()} · <DeviceTime value={ack.received_at_utc}/></> : '—'}
+            {ack ? <>{label(ack.result).toLowerCase()} · <DeviceTime value={ack.received_at_utc}/></> : 'Unavailable'}
           </dd></div>
         </dl>
       </div>

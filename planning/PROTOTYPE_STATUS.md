@@ -1,5 +1,10 @@
 # PyroGate prototype checkpoint
 
+## V0.5 interface polish · 2026-11-28
+
+- Centered landing content, page headings, progress, intake panels and primary actions. Simplified landing and inspection copy, replaced dash placeholders with status text, and removed the header GitHub link and footer credit block.
+- Passed the frontend production build and eight fixture and loopback browser cases. The three model-dependent cases were skipped in this visual follow-up. Checked centering and overflow at 1440, 768 and 375 px and reviewed desktop and mobile captures.
+
 ## V0.5 guided demonstration · 2026-11-28
 
 - Replaced the one-page console with a landing story and a guided inspection from upload or diagnostic scenario through analysis, decision, sorting and report. History, CSV and technical pages have separate navigation. [Walkthrough and screenshots](DEMO.md#v05-guided-demonstration)

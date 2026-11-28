@@ -12,7 +12,7 @@ test('runs receiver simulation with loopback only and never replays on refresh o
   })
   await scenario(page, /Clean PET bottle/)
   await toSorting(page)
-  await expect(page.getByText('Automatic will use the Virtual Hardware Lab', { exact: false })).toBeVisible()
+  await expect(page.getByText('Automatic uses the Virtual Hardware Lab', { exact: false })).toBeVisible()
   const id = page.url().split('/').at(-2)
   const getRecord = async () => (await request.get('/api/v1/events/' + id)).json()
   expect((await getRecord()).executions).toHaveLength(0)

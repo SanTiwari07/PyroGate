@@ -22,8 +22,7 @@ export function History() {
   }, [offset, decision])
   const changePage = (next: number) => { setPage(undefined); setOffset(next) }
   return <>
-    <div className="page-heading"><p className="eyebrow">Local audit ledger</p><h1>Inspection history</h1>
-      <p>Browse saved decisions and controller outcomes.</p></div>
+    <div className="page-heading"><h1>Inspection history</h1></div>
     <section className="panel">
       <div className="history-bar">
         <label>Decision<select value={decision} onChange={event => {
@@ -42,13 +41,13 @@ export function History() {
               <td role="cell" data-label="Time"><Link className="text-link" href={'/history/' + event.event_id}>
                 <time dateTime={event.created_at_utc}>{new Date(event.created_at_utc).toLocaleString()}</time></Link></td>
               <td role="cell" data-label="Source">{source(event)}</td>
-              <td role="cell" data-label="Objects">{[...new Set(event.detections?.map(item => label(item.label)))].join(', ') || '—'}</td>
+              <td role="cell" data-label="Objects">{[...new Set(event.detections?.map(item => label(item.label)))].join(', ') || 'None'}</td>
               <td role="cell" data-label="Decision"><span className={'pill ' + decisions[event.decision][1]}>{decisions[event.decision][0]}</span></td>
               <td role="cell" data-label="Hardware">{event.executions?.length ? event.executions.map(execution =>
                 <div key={execution.command_id}>{hardwareName(execution.hardware_mode)}<small>{executionStatus(execution)}</small></div>)
                 : event.hardware_mode ? <>{hardwareName(event.hardware_mode)}<small>{event.controller_result
-                  ? label(event.controller_result).toLowerCase() : 'Unconfirmed'}</small></> : '—'}</td>
-              <td role="cell" data-label="Model">{event.model_version ?? '—'}</td>
+                  ? label(event.controller_result).toLowerCase() : 'Unconfirmed'}</small></> : 'No command'}</td>
+              <td role="cell" data-label="Model">{event.model_version ?? 'No model'}</td>
             </tr>)}</tbody>
           </table>
         </div>

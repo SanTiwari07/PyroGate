@@ -4,10 +4,10 @@ import type { Inspection, ModelStatus } from './api'
 import { Link } from './navigation'
 
 export const scenarios = [
-  { id: 'hazard', name: 'Lithium-ion cell', detail: 'See how a known battery hazard is diverted.', Icon: BatteryCharging },
-  { id: 'clean', name: 'Clean PET bottle', detail: 'See the recycling route with a clean diagnostic fixture.', Icon: PackageCheck },
-  { id: 'uncertain', name: 'Ambiguous power bank', detail: 'See how the policy treats uncertain detections.', Icon: ScanLine },
-  { id: 'blur', name: 'Blurry frame', detail: 'See how poor image quality keeps the chute on hold.', Icon: Focus },
+  { id: 'hazard', name: 'Lithium-ion cell', detail: 'A known battery hazard.', Icon: BatteryCharging },
+  { id: 'clean', name: 'Clean PET bottle', detail: 'A known recyclable.', Icon: PackageCheck },
+  { id: 'uncertain', name: 'Ambiguous power bank', detail: 'A low-confidence detection.', Icon: ScanLine },
+  { id: 'blur', name: 'Blurry frame', detail: 'An image too blurry to evaluate.', Icon: Focus },
 ]
 
 export function useImageURL(file: File | null) {
@@ -35,14 +35,13 @@ export function InspectionImage({ file, event }: { file: File | null; event?: In
 
 export function GetStarted({ model }: { model: ModelStatus | null }) {
   return <section className="page-body">
-    <div className="page-heading"><p className="eyebrow">Guided inspection</p><h1>Choose how to inspect</h1>
-      <p>Follow one item from image analysis to a sorting decision and a final report.</p></div>
+    <div className="page-heading"><h1>Choose how to inspect</h1></div>
     <div className="choice-grid">
       <Link href="/inspect/upload" className="choice"><ImageUp size={26}/><h2>Upload an image</h2>
-        <p>Look for visible hazards in your own waste image using the local experimental detector.</p>
+        <p>Use the experimental detector to check a photo for visible hazards.</p>
         <span>{model?.onnx_ready ? 'Local detector ready' : model ? model.model_status_reason ?? 'Local detector unavailable' : 'Checking local detector'}</span><ArrowRight size={19}/></Link>
       <Link href="/inspect/scenario" className="choice"><FlaskConical size={26}/><h2>Run a test scenario</h2>
-        <p>Use a preset example to see how PyroGate routes a potential hazard, a recyclable, or an unclear input.</p>
+        <p>Try a preset battery, clean bottle, or blurry image.</p>
         <span>Diagnostic fixtures</span><ArrowRight size={19}/></Link>
     </div>
   </section>

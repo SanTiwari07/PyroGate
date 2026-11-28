@@ -4,9 +4,9 @@ import { ChuteSchematic } from './DigitalTwin'
 import { Link, Next } from './navigation'
 
 const steps = [
-  { icon: ScanLine, name: 'Detect', detail: 'Computer vision looks for visible batteries, containers, and other objects in an intake image.' },
-  { icon: ShieldCheck, name: 'Decide', detail: 'A deterministic safety policy checks image quality and gives potential hazards priority.' },
-  { icon: CircuitBoard, name: 'Sort', detail: 'A simulated controller receives the permitted route and reports what happened at the chute.' },
+  { icon: ScanLine, name: 'Detect', detail: 'The model checks a photo for visible batteries and other objects.' },
+  { icon: ShieldCheck, name: 'Decide', detail: 'Safety rules check image quality and give possible hazards priority.' },
+  { icon: CircuitBoard, name: 'Sort', detail: 'The controller moves the sorting gate and reports its position.' },
 ]
 
 export function Landing() {
@@ -15,13 +15,12 @@ export function Landing() {
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="signal-light"/> Recycling intake safety</p>
-          <h1>Catch battery hazards <em>before the crush.</em></h1>
-          <p>PyroGate looks for visible battery hazards in waste images and shows how a safety controller can route them before compaction.</p>
+          <h1>Spot batteries before compaction</h1>
+          <p>Try a recycling intake demo that uses a photo to spot possible battery hazards and route them away from ordinary recycling.</p>
           <div className="actions"><Next href="/get-started">Get Started</Next><a className="secondary" href="#how-it-works">How It Works <ArrowDown size={16}/></a></div>
         </div>
         <figure className="hero-machine" aria-label="Interactive chute illustration">
-          <figcaption><span><CircuitBoard size={16}/> Sorting gate</span><span>Illustrated preview</span></figcaption>
+          <figcaption><CircuitBoard size={16}/> Sorting gate preview</figcaption>
           <ChuteSchematic angle={angle}/>
           <div className="preview-controls" aria-label="Preview sorting positions">
             {([[0, 'Quarantine'], [90, 'Hold'], [180, 'Recycle']] as const).map(([position, title]) =>
@@ -32,18 +31,17 @@ export function Landing() {
     </section>
     <section className="wrap story" id="how-it-works">
       <div className="story-lead">
-        <p className="eyebrow">Why it matters</p>
-        <h2>A battery can look like ordinary waste.</h2>
-        <p>When a lithium-ion battery is crushed or damaged during sorting, it can start a fire. PyroGate demonstrates how an image and a conservative routing policy can help flag potential hazards earlier.</p>
+        <h2>Why batteries are a sorting risk</h2>
+        <p>Lithium-ion batteries can catch fire when damaged or crushed. Checking items at intake gives sorting staff another chance to catch them.</p>
       </div>
       <div className="process" aria-label="From detection to sorting">
         {steps.map(({ icon: Icon, name, detail }) => <article key={name}><Icon size={23}/><h3>{name}</h3><p>{detail}</p></article>)}
       </div>
       <div className="story-end">
-        <div><h2>Try an inspection.</h2><p>Use your own image or follow a diagnostic scenario from intake to the final report.</p></div>
+        <h2>Try it with a photo or a test scenario</h2>
         <Next href="/get-started">Get Started</Next>
       </div>
-      <p className="story-technology">Built with YOLOX-Nano, ONNX Runtime, and an ESP32 sorting controller. The demo can use connected Wokwi or a local hardware simulation. <Link href="/technology">Explore the technology <ArrowRight size={15}/></Link></p>
+      <p className="story-technology">YOLOX-Nano runs through ONNX Runtime. Sorting runs in Wokwi or the local lab. <Link href="/technology">Explore the technology <ArrowRight size={15}/></Link></p>
     </section>
   </>
 }

@@ -141,11 +141,11 @@ export function VirtualHardwareLab({ bootId, onOpen, onClose, onMissing, onBusyC
         <details open={!compact}><summary>Controller details and controls</summary>
         <dl className="device-data">
           <div><dt>Telemetry source</dt><dd>Local simulation</dd></div>
-          <div><dt>Emergency stop</dt><dd>{snapshot ? snapshot.estop_active ? 'Latched' : 'Clear' : '—'}</dd></div>
-          <div><dt>Watchdog</dt><dd data-testid="virtual-watchdog">{snapshot ? snapshot.watchdog_ok ? 'Ready' : 'Timed out' : '—'}</dd></div>
-          <div><dt>Backend commanded angle</dt><dd>{command ? command.servo_deg + '°' : '—'}</dd></div>
+          <div><dt>Emergency stop</dt><dd>{snapshot ? snapshot.estop_active ? 'Latched' : 'Clear' : 'Unavailable'}</dd></div>
+          <div><dt>Watchdog</dt><dd data-testid="virtual-watchdog">{snapshot ? snapshot.watchdog_ok ? 'Ready' : 'Timed out' : 'Unavailable'}</dd></div>
+          <div><dt>Backend commanded angle</dt><dd>{command ? command.servo_deg + '°' : 'Unavailable'}</dd></div>
           <div><dt>Simulated acknowledgement</dt><dd data-testid="virtual-ack">{label(snapshot?.acknowledgement?.result)}</dd></div>
-          <div><dt>Decision source</dt><dd>{command ? command.decision_source === 'SAMPLE_PRESET' ? 'Diagnostic fixture' : 'Live image upload' : '—'}</dd></div>
+          <div><dt>Decision source</dt><dd>{command ? command.decision_source === 'SAMPLE_PRESET' ? 'Diagnostic fixture' : 'Live image upload' : 'Unavailable'}</dd></div>
           {command && <div><dt>Inspection</dt><dd className="mono">{command.event_id}</dd></div>}
         </dl>
         <form className="device-form" onSubmit={event => { event.preventDefault(); void send('distance', distance) }}>

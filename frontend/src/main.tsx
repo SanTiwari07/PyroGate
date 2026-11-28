@@ -82,7 +82,7 @@ function App() {
   }, [])
   useEffect(() => {
     main.current?.focus({ preventScroll: true })
-    document.title = path === '/' ? 'PyroGate — Recycling intake safety' :
+    document.title = path === '/' ? 'PyroGate | Recycling intake safety' :
       (path.split('/').at(-1)?.replaceAll('-', ' ') || 'Inspection') + ' | PyroGate'
   }, [path])
 
@@ -156,7 +156,6 @@ function App() {
         <Link href="/history" aria-current={path.startsWith('/history') ? 'page' : undefined}>History</Link>
         <Link href="/technology" aria-current={techPaths.includes(path) ? 'page' : undefined}>Technology</Link>
       </nav>
-      <a className="github" href="https://github.com/SanTiwari07/PyroGate">GitHub <ArrowUpRight size={15}/></a>
     </div></header>
     <main id="main" tabIndex={-1} ref={main} className={landing ? undefined : 'wrap journey'}>
       {!landing && health === null && <div role="alert" className="notice offline"><WifiOff size={17}/> Local backend disconnected. Controller readings may be unavailable.</div>}
@@ -187,8 +186,7 @@ function App() {
         <Link className="secondary" href="/technology/hardware">Explore hardware</Link>
       </div>}
     </main>
-    <footer className="footer wrap"><div><strong>PyroGate</strong><p>Educational prototype · Sanskar Tiwari, Kanishka Salgude, and Shambhavi Patil</p></div>
-      <Link href="/documentation">Documentation <ArrowUpRight size={14}/></Link></footer>
+    <footer className="footer wrap"><Link href="/documentation">Documentation <ArrowUpRight size={14}/></Link></footer>
   </Navigation.Provider>
 }
 

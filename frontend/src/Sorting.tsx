@@ -40,8 +40,8 @@ export function Sorting({ detail, mode, onMode, token, onToken, boot, busy, erro
       <label>Hardware mode<select value={mode} onChange={event => onMode(event.target.value as Mode)} disabled={busy}>
         <option value="automatic">Automatic</option><option value="connected">Connected Wokwi</option><option value="virtual">Virtual Hardware Lab</option>
       </select></label>
-      <p role="status">{mode === 'virtual' ? 'Virtual Hardware Lab — Local Simulation' : ready ? 'Connected ESP32 Simulation ready'
-        : mode === 'automatic' ? 'Automatic will use the Virtual Hardware Lab if an authorized connected ESP32 is unavailable.'
+      <p role="status">{mode === 'virtual' ? 'Virtual Hardware Lab (local simulation)' : ready ? 'Connected ESP32 Simulation ready'
+        : mode === 'automatic' ? 'Automatic uses the Virtual Hardware Lab when Connected Wokwi is unavailable.'
           : boot ? 'End the local lab session before using Connected Wokwi.'
             : controllerReady ? 'Enter the local operator token to use the connected ESP32.'
               : telemetry && inspection.cmd === 'R' && (telemetry.distance_cm ?? 400) >= 15
