@@ -148,7 +148,11 @@ def test_corrupt_experimental_metadata_stays_on_hold(tmp_path, monkeypatch):
     (tmp_path / "metadata.json").write_text("broken", encoding="utf-8")
     monkeypatch.setenv("PYROGATE_MODEL_DIR", str(tmp_path))
     with TestClient(create_app(tmp_path / "event.sqlite3")) as client:
-        assert client.get("/healthz").status_code == 503
+        health = client.get("/healthz")
+        live = client.get("/livez")
+        assert (health.status_code, live.status_code) == (503, 200)
+        assert "metadata.json is invalid" in health.json()["model_status_reason"]
+        assert live.json()["model_status_reason"] == health.json()["model_status_reason"]
         assert upload(client, image_bytes()).json()["cmd"] == "H"
 
 

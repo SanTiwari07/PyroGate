@@ -19,7 +19,7 @@ from starlette.exceptions import HTTPException
 from .services.detector import Detector, ModelUnavailable, UnavailableDetector
 from .services.device import DEVICE_ID, DeviceBroker, device_routes
 from .services.image_quality import MAX_BYTES, decode
-from .services.onnx_detector import OnnxBatteryDetector
+from .services.onnx_detector import ModelLoadError, OnnxBatteryDetector
 from .services.ledger import Ledger
 from .services.safety_gate import Decision, Detection, Outcome, Source, evaluate, hold
 from .services.scenarios import SCENARIOS, ScenarioName
@@ -114,9 +114,14 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
         model_dir = os.getenv("PYROGATE_MODEL_DIR")
         if isinstance(detector, UnavailableDetector) and model_dir:
             try:
-                detector = OnnxBatteryDetector(Path(model_dir))
+                detector = OnnxBatteryDetector(
+                    Path(model_dir), require_frozen=os.getenv("PYROGATE_FROZEN_MODEL") == "1"
+                )
+            except ModelLoadError as exc:
+                model_status_reason = str(exc)
+                log.exception("Experimental ONNX model could not be loaded")
             except Exception:
-                model_status_reason = "The local model could not be loaded. Check the graph and metadata."
+                model_status_reason = "The local model failed to initialize. See the API error log."
                 log.exception("Experimental ONNX model could not be loaded")
         yield
 

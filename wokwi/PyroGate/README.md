@@ -57,7 +57,6 @@ Connected mode uses outbound HTTPS from `Wokwi-GUEST` to a device-only relay. Th
    ```powershell
    $env:PYROGATE_DEVICE_TOKEN = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
    $env:PYROGATE_OPERATOR_TOKEN = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
-   Remove-Item Env:PYROGATE_MODEL_DIR -ErrorAction SilentlyContinue
    .\start.ps1
    ```
 
@@ -81,7 +80,7 @@ Connected mode uses outbound HTTPS from `Wokwi-GUEST` to a device-only relay. Th
 6. Wait for **Connected** in the dashboard. Set the virtual ultrasonic distance to 10 cm, then confirm it appears under **Reported distance**. Enter the operator token and send **Clean PET bottle**, **Lithium-ion cell**, then **Blurry frame** one at a time. Observe the simulated servo and the matching acknowledgement and reported output of 180°, 0° and 90°. Each route has a two-second lease from issuance. Recycle also requires currently valid object presence. Allow each result to arrive before sending the next fixture.
 7. Press the virtual E-stop, then try the clean fixture and check for a rejection at 90°. Release the button and send `X` in Serial Monitor to reset. Stop the relay to verify the controller watchdog and disconnected indicator. Restart it and check that any route requires a fresh fixture. Stop the tunnel and launcher when done, and use fresh tokens for the next run.
 
-For live image verification, start the API with the compatible experimental ONNX directory in `PYROGATE_MODEL_DIR`. With Connected Wokwi running, enter the operator token, select a rights-cleared image under **Upload image**, and use **Inspect and send to Wokwi**. Observe the model result in the inspection panel and compare the event ID, commanded angle, ESP32-reported angle and acknowledgement in the connected panel. Live image commands use quarantine or hold. Named diagnostic fixtures demonstrate recycling.
+For live image verification, start with the auto-discovered frozen export or select a compatible authorized export with `-ModelDir`. With Connected Wokwi running, upload a rights-cleared image, review its analysis and decision, then select **Connected Wokwi** on the sorting page and enter the operator token. Run sorting and compare the event ID, commanded angle, ESP32-reported angle and acknowledgement in the report. Live image commands use quarantine or hold. Named diagnostic fixtures demonstrate recycling.
 
 For connected reboot verification, first record the accepted recycle fixture and its boot ID from the local device status. Stop the simulation and reupload the same connected ELF. Check for a new boot reporting 90° with sequence zero and an empty command slot. With the temporary device credential, polling the retired boot should return HTTP 409. The new boot should report no command until a fresh fixture is sent. Send **Blurry frame** and compare its acknowledgement and updated telemetry timestamp in the dashboard. [Observed rehearsal](evidence/connected-verification.md#connected-esp32-reboot--2026-11-28)
 

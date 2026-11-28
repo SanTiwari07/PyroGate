@@ -1,7 +1,9 @@
 param(
     [ValidateRange(1, 65535)][int]$BackendPort = 8000,
     [ValidateRange(1, 65535)][int]$FrontendPort = 5173,
-    [switch]$Offline
+    [switch]$Offline,
+    [ValidateNotNullOrEmpty()][string]$ModelDir,
+    [switch]$FixtureOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -31,6 +33,20 @@ function Wait-ForServer($server, $url, $name) {
         }
     } while ([DateTime]::UtcNow -lt $deadline)
     throw "$name did not become ready at $url. See $logDir."
+}
+
+if ($FixtureOnly -and $PSBoundParameters.ContainsKey('ModelDir')) {
+    throw 'Choose either -FixtureOnly or -ModelDir.'
+}
+$configuredModel = if ($FixtureOnly) { $null } elseif ($PSBoundParameters.ContainsKey('ModelDir')) { $ModelDir } else { $env:PYROGATE_MODEL_DIR }
+$frozenModel = -not $FixtureOnly -and -not $configuredModel
+if ($frozenModel) {
+    $knownExport = Join-Path $root '.tools\seven-class-run2-best-onnx'
+    $configuredModel = if (Test-Path -LiteralPath $knownExport) { $knownExport } else { '.tools\models\pyrogate-seven-e3-7445578a' }
+}
+$modelPath = if ($configuredModel) {
+    if (-not [IO.Path]::IsPathRooted($configuredModel)) { $configuredModel = Join-Path $root $configuredModel }
+    [IO.Path]::GetFullPath($configuredModel)
 }
 
 $node = (Get-Command node.exe -ErrorAction Stop).Source
@@ -86,10 +102,36 @@ $backend = $null
 $dashboard = $null
 try {
     Write-Host 'Starting FastAPI...'
-    $backend = Start-Process -FilePath $python -ArgumentList @(
-        '-m', 'uvicorn', 'app.main:app', '--app-dir', 'backend', '--host', '127.0.0.1', '--port', $BackendPort
-    ) -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'api.log') -RedirectStandardError (Join-Path $logDir 'api-error.log')
+    $priorModel = $env:PYROGATE_MODEL_DIR
+    $priorFrozenModel = $env:PYROGATE_FROZEN_MODEL
+    try {
+        $env:PYROGATE_MODEL_DIR = $modelPath
+        $env:PYROGATE_FROZEN_MODEL = if ($frozenModel) { '1' }
+        $backend = Start-Process -FilePath $python -ArgumentList @(
+            '-m', 'uvicorn', 'app.main:app', '--app-dir', 'backend', '--host', '127.0.0.1', '--port', $BackendPort
+        ) -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'api.log') -RedirectStandardError (Join-Path $logDir 'api-error.log')
+    } finally {
+        $env:PYROGATE_MODEL_DIR = $priorModel
+        $env:PYROGATE_FROZEN_MODEL = $priorFrozenModel
+    }
     Wait-ForServer $backend "$backendUrl/livez" 'FastAPI'
+    Write-Host "Backend    $backendUrl (live, SQLite ready)"
+    if ($modelPath) { Write-Host "Model dir  $modelPath" }
+    try {
+        $model = Invoke-RestMethod -Uri "$backendUrl/healthz" -TimeoutSec 3
+        $modelReady = $model.onnx_ready
+    } catch {
+        if ([int]$_.Exception.Response.StatusCode -ne 503) { throw }
+        # /livez returns the same model payload with HTTP 200 in this profile.
+        $model = Invoke-RestMethod -Uri "$backendUrl/livez" -TimeoutSec 3
+        $modelReady = $false
+    }
+    if ($modelReady) {
+        Write-Host "Detector   $($model.model_version) (loaded, CPU inference ready)"
+    } else {
+        $reason = if ($model.model_status_reason) { $model.model_status_reason } else { 'Check the API error log.' }
+        Write-Warning "Detector unavailable. $reason Fixture-only demonstrations and safe-hold uploads are available."
+    }
 
     Write-Host 'Starting the dashboard...'
     $priorTarget = $env:PYROGATE_API_TARGET
@@ -101,7 +143,19 @@ try {
     }
     Wait-ForServer $dashboard "$frontendUrl/livez" 'Dashboard proxy'
 
-    Write-Host "Dashboard  $frontendUrl"
+    Write-Host "Dashboard  $frontendUrl (API proxy ready)"
+    Write-Host 'Hardware   Virtual Hardware Lab available'
+    try {
+        $device = Invoke-RestMethod -Uri "$backendUrl/api/v1/device/status" -TimeoutSec 3
+        $wokwi = switch ($device.connection) {
+            'connected' { 'connected' }
+            'disconnected' { 'enabled, waiting for authenticated ESP32 telemetry' }
+            default { 'unavailable, configure device and operator tokens for connected mode' }
+        }
+        Write-Host "           Connected Wokwi $wokwi"
+    } catch {
+        Write-Warning 'Connected Wokwi status could not be read. See the API error log.'
+    }
     Write-Host "API docs   $backendUrl/docs"
     Write-Host "Logs       $logDir"
     Write-Host 'Press Ctrl+C to stop both servers.'

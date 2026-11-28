@@ -52,7 +52,9 @@ Open the [PyroGate application](http://127.0.0.1:5173) or [FastAPI docs](http://
 
 ## Experimental ONNX detectors
 
-Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a compatible local export directory containing `model.onnx` and `metadata.json`, then run `.\start.ps1`. The analysis page shows the model version, boxes, labels, confidence and measured inference time. Technology → Models shows the focused classes, active output roster and historical results. Both experimental model profiles can quarantine or hold. Diagnostic fixtures exercise all three routes. Unsupported hazards can produce high-confidence can predictions. [Training and export instructions](ml/README.md)
+`.\start.ps1` and `.\start.ps1 -Offline` automatically load the frozen local seven-class export when installed. The launcher checks `-ModelDir`, then `PYROGATE_MODEL_DIR`, then `.tools\seven-class-run2-best-onnx`, then `.tools\models\pyrogate-seven-e3-7445578a`. Place the authorized frozen `model.onnx` and matching `metadata.json` together in one of the automatic locations. An explicit or existing selection that fails validation stays unavailable so you can correct that selection. Relative paths are resolved from the repository root. Use `-FixtureOnly` for an intentional diagnostic-only session.
+
+The launcher reports model readiness after a CPU inference self-check. The analysis page shows the model version, boxes, labels, confidence and measured inference time. Technology → Models shows the focused classes, active output roster and historical results. Both experimental model profiles can quarantine or hold. Diagnostic fixtures exercise all three routes. Unsupported hazards can produce high-confidence can predictions. [Training and export instructions](ml/README.md)
 
 ## Judge demonstration
 

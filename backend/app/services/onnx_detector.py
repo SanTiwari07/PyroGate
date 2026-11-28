@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
 
 from .safety_gate import Detection
 from .yolox import (
@@ -25,21 +24,36 @@ SUPPORTED_MODES = {
     "experimental_battery": EXPERIMENTAL_CLASSES,
     "seven_class": CANONICAL_CLASSES,
 }
+FROZEN_VERSION = "pyrogate-seven-e3-7445578a"
+FROZEN_SHA256 = "7445578a73c5abd83ebf86b677d5e6ccdc2e3dac5b3b666bd1e50447dba45729"
+
+
+class ModelLoadError(ValueError):
+    pass
 
 
 class OnnxBatteryDetector:
-    def __init__(self, directory: Path):
-        metadata = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
-        version = metadata["model_version"]
+    def __init__(self, directory: Path, *, require_frozen: bool = False):
+        if not directory.is_dir():
+            raise ModelLoadError("The selected model directory is missing or isn't a directory.")
+        try:
+            metadata = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
+        except OSError as exc:
+            raise ModelLoadError("Cannot read metadata.json in the selected model directory.") from exc
+        except (UnicodeError, json.JSONDecodeError) as exc:
+            raise ModelLoadError("metadata.json is invalid. Restore the metadata from the authorized export.") from exc
+        if not isinstance(metadata, dict):
+            raise ModelLoadError("metadata.json must contain a model metadata object.")
+        version = metadata.get("model_version")
         mode = metadata.get("mode")
         supported = SUPPORTED_MODES.get(mode) if isinstance(mode, str) else None
         if (
             supported is None
-            or metadata["schema_version"] != 1
-            or metadata["classes"] != list(supported)
-            or metadata["input_size"] != INPUT_SIZE
-            or metadata["preprocessing"] != PREPROCESSING
-            or metadata["output"] != OUTPUT
+            or metadata.get("schema_version") != 1
+            or metadata.get("classes") != list(supported)
+            or metadata.get("input_size") != INPUT_SIZE
+            or metadata.get("preprocessing") != PREPROCESSING
+            or metadata.get("output") != OUTPUT
             or not isinstance(version, str)
             or not version.strip()
             or mode == "seven_class" and (
@@ -47,17 +61,30 @@ class OnnxBatteryDetector:
                 or metadata.get("recyclable_classes") != list(RECYCLABLE_CLASSES)
             )
         ):
-            raise ValueError("Unsupported ONNX model metadata")
+            raise ModelLoadError("metadata.json does not match a supported ONNX detector profile.")
+        expected_hash = metadata.get("onnx_sha256")
+        if require_frozen and (mode, version, expected_hash) != ("seven_class", FROZEN_VERSION, FROZEN_SHA256):
+            raise ModelLoadError(f"The automatically selected directory must contain {FROZEN_VERSION}.")
         self.mode = mode
         self.supported_classes = supported
-        graph = (directory / "model.onnx").read_bytes()
-        if hashlib.sha256(graph).hexdigest() != metadata["onnx_sha256"]:
-            raise ValueError("Model hash differs from its metadata")
+        try:
+            graph = (directory / "model.onnx").read_bytes()
+        except OSError as exc:
+            raise ModelLoadError("Cannot read model.onnx in the selected model directory.") from exc
+        if hashlib.sha256(graph).hexdigest() != expected_hash:
+            raise ModelLoadError("model.onnx failed SHA-256 verification against metadata.json.")
 
-        options = ort.SessionOptions()
-        options.intra_op_num_threads = 2
-        options.inter_op_num_threads = 1
-        session = ort.InferenceSession(graph, sess_options=options, providers=["CPUExecutionProvider"])
+        try:
+            import onnxruntime as ort
+        except (ImportError, OSError) as exc:
+            raise ModelLoadError("ONNX Runtime could not be imported. Check the local Python dependencies.") from exc
+        try:
+            options = ort.SessionOptions()
+            options.intra_op_num_threads = 2
+            options.inter_op_num_threads = 1
+            session = ort.InferenceSession(graph, sess_options=options, providers=["CPUExecutionProvider"])
+        except Exception as exc:
+            raise ModelLoadError("ONNX Runtime rejected model.onnx on the CPU. Check the graph and API error log.") from exc
         inputs, outputs = session.get_inputs(), session.get_outputs()
         if (
             len(inputs) != 1 or len(outputs) != 1
@@ -66,8 +93,12 @@ class OnnxBatteryDetector:
             or inputs[0].shape != [1, 3, INPUT_SIZE, INPUT_SIZE]
             or outputs[0].shape != [1, CANDIDATES, 5 + len(self.supported_classes)]
         ):
-            raise ValueError("ONNX tensors do not match the detector contract")
+            raise ModelLoadError("ONNX tensors do not match the detector contract.")
         self.session = session
+        try:
+            self.detect(np.full((INPUT_SIZE, INPUT_SIZE, 3), 114, dtype=np.uint8))
+        except Exception as exc:
+            raise ModelLoadError("The ONNX CPU inference self-check failed. See the API error log.") from exc
         self.version = version
 
     def detect(self, rgb: np.ndarray) -> list[Detection]:
