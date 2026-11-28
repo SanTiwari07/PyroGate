@@ -1,0 +1,103 @@
+{
+  "boxes": 89,
+  "classes": {
+    "li_ion_cell": {
+      "boxes": 89,
+      "images": 89,
+      "relative_box_area_p10_p50_p90": [
+        0.20863628472222223,
+        0.21294270833333334,
+        0.21757486979166668
+      ],
+      "specimens": 45
+    },
+    "pouch_battery": {
+      "boxes": 0,
+      "images": 0,
+      "relative_box_area_p10_p50_p90": null,
+      "specimens": 0
+    }
+  },
+  "duplicate_links": {},
+  "environments": {
+    "CERBEA terminal bench": 89,
+    "RealWaste landfill tabletop": 195
+  },
+  "group_components": 2,
+  "image_kind": {
+    "real_battery": 89,
+    "real_packaging": 195
+  },
+  "images": 284,
+  "input_manifests": {
+    "cerbea-v2-reviewed-terminal": "bdde663e16cf3d4d0ffcfedc1d9bd4f9a683862c3e4b7573577729520021a4c6",
+    "realwaste-v2-reviewed-negatives": "5b2922e84b3da66acb39751bb214cdfd331a6e7457ef680fe9382f81bc96e405"
+  },
+  "negative_images": 195,
+  "negative_kind": {
+    "beverage_can": 51,
+    "foil_or_other_metal": 77,
+    "food_can": 30,
+    "paper_cardboard": 26,
+    "plastic_packaging_or_cap": 11
+  },
+  "objects_per_image": {
+    "0": 195,
+    "1": 89
+  },
+  "orientation": {
+    "end-on A": 45,
+    "end-on C": 44,
+    "unspecified": 195
+  },
+  "reservation_exclusions": [],
+  "reserved_manifests": [
+    "5cac1be2667836dd7bb79de85a114c2425aae10ce96c81292ce6ba058615ab39",
+    "1561a989ed5e9f68f507c944ee57b48b8948df3897c8e46deb012af3fd1ca8d0",
+    "76331658d2ec12938c5aeb9df87e48b48407bdc4c5a3340b6a7e7b4ad3367233",
+    "d604363990d954215c380e1e6e2febe130dce387a032a614f3e37df2ba387a77",
+    "fdcb66988e6a8a794b363ad747c86bb911d4e7d59bae6fa6cdfd5c68cf3bbf41",
+    "60a9448d759e90b618ad177eedc5ed68857747f1e63bfe8fd8eddf9b15c93ad2"
+  ],
+  "scene_kind": {
+    "single_object": 89,
+    "single_packaging_item_or_fragment": 195
+  },
+  "sources": {
+    "cerbea-v2-reviewed-terminal": {
+      "boxes": 89,
+      "images": 89,
+      "negative_images": 0,
+      "rights": {
+        "attribution": "Daniel Hern\u00e1ndez de la Iglesia, Carlos Chinchilla Corbacho, Jorge Zakour Dib, Vidal Alonso Secades and Alfonso Jos\u00e9 L\u00f3pez-Rivero",
+        "license": "CC-BY-4.0",
+        "provenance": "CERBEA original 2023\u20132024 photographs, new non-test 18650 IDs; reviewed terminal bounding boxes added",
+        "record_url": "https://zenodo.org/records/14878726",
+        "redistribution_terms": "Attribution 4.0 International; retain attribution, license link and change notice.",
+        "source_id": "cerbea-v2-reviewed-terminal"
+      },
+      "sessions": [
+        "cerbea:new-terminal-review:unresolved-capture-block"
+      ],
+      "specimens": 45
+    },
+    "realwaste-v2-reviewed-negatives": {
+      "boxes": 0,
+      "images": 195,
+      "negative_images": 195,
+      "rights": {
+        "attribution": "Sam Single, Saeid Iranmanesh and Raad Raad",
+        "license": "CC-BY-4.0",
+        "provenance": "Author-published RealWaste originals; visual battery-free review, item and session IDs unresolved",
+        "record_url": "https://doi.org/10.24432/C5SS4G",
+        "redistribution_terms": "Attribution 4.0 International; retain attribution, license link and change notice.",
+        "source_id": "realwaste-v2-reviewed-negatives"
+      },
+      "sessions": [
+        "realwaste:unresolved-capture-block"
+      ],
+      "specimens": 0
+    }
+  },
+  "specimens": 45
+}

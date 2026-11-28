@@ -179,7 +179,7 @@ def finalize_realwaste(args):
         "license": LICENSE, "license_url": LINK, "attribution": "Sam Single, Saeid Iranmanesh and Raad Raad",
         "provenance": "Author-published RealWaste originals; visual battery-free review, item and session IDs unresolved",
         "redistribution_terms": TERMS, "training_permission_verified": True, "purpose": "review_candidate",
-        "image_dir": relpath(args.input, args.output), "annotations": "coco.json", "annotation_sha256": sha256(annotations),
+        "image_dir": Path(relpath(args.input, args.output)).as_posix(), "annotations": "coco.json", "annotation_sha256": sha256(annotations),
         "class_map": {}, "images": records,
     })
     print(f"{len(images)} reviewed battery-free candidate views")
