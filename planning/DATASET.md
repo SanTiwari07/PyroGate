@@ -85,3 +85,24 @@ The RecyBat24 originals were regrouped by specimen with seed 42. The visually re
 | Held out | 329 | 13 | 75 | 269 |
 
 The subset uses COCO format for YOLOX, with category IDs 0 and 1 from ADR-003. The held-out set represents two battery categories under the source capture setup.
+
+### Focused follow-up for the five missing classes
+
+Counts are publisher counts unless described as inspected. Independent specimen counts remain unverified for these candidates.
+
+| Source | Rights, availability, and evidence | Decision |
+| --- | --- | --- |
+| [Bangladesh Recyclable Waste v1](https://zenodo.org/records/22043339) | CC BY 4.0 record for the publisher's public-space photographs. Inspected the ZIP directory and actual YOLO configuration via byte ranges. Each partition contains 2,842 images and the publisher reports 6,076 objects. Labels are Paper, Plastic Bottle, Plastic bag, and Plastic waste. | Lead for paper. Inspect boxes and capture groups. Require material evidence for PET. Attribution and change notices apply if sharing a subset. |
+| [SortWaste](https://sortwaste.di.ubi.pt/) | Original sorting-line video with 5,261 labeled frames. Project publishes COCO/YOLO files and counts of 16,806 PET, 1,437 Metal and 2,156 Cardboard boxes. The data link serves a ZIP. The project and repository did not establish an explicit dataset reuse grant. | Confirm training and redistribution permission first, then filter PET and Metal to bottles and cans and group by video sequence. |
+| [Mendeley Bottles v1](https://data.mendeley.com/datasets/tksn2jrckf/1) | CC BY 4.0 record for 548 real-scene images with YOLO boxes for plastic_bottle and tetra_pak. Box count, original image credit and PET material are unverified. | Leave pending material and original-image verification. |
+| [Mendeley re-annotated TrashNet](https://data.mendeley.com/datasets/f6y37w8hxb/1) | CC BY 4.0 record for YOLO polygons over 2,527 upstream images, including 600 paper, 405 cardboard and 415 metal images. Exact box counts and original image rights remain unverified. | Paper/cardboard lead. Check original rights and label quality, and review metal images for actual cans. |
+| [PackDet](https://huggingface.co/datasets/industoai/PackDet) | Public Hugging Face files, 847 image rows and CC BY-NC 4.0. Retrieved the taxonomy and a normalized polygon label. Includes plastic_bottle, can and carton_beverage. Total polygon count and PET material are unverified. | Excluded from the permissive corpus because of the noncommercial terms. |
+| [Kaggle E Waste Image Dataset](https://www.kaggle.com/datasets/akshat103/e-waste-image-dataset) | The JSON metadata returned Apache 2.0 and class folders sourced from public and proprietary collections. No vape/powerbank box inventory or original image grant was established. | Excluded pending original-image permissions and suitable detection labels. |
+| [Vassey et al. e-cigarette project](https://github.com/e-cigarette-marketing-ml/e-cigarette-object-detection) | Academic repository provides label guidelines and points to trained weights. Images came from Instagram and TikTok. No original-image and box export with a reuse grant was established. | Excluded pending an authorized dataset release. |
+
+To fetch the Roboflow COCO exports after obtaining access, install the Roboflow SDK separately and set ROBOFLOW_API_KEY in that environment. Review the original images, licenses and groups before ingestion.
+
+```powershell
+python -c 'import os; from roboflow import Roboflow; rf=Roboflow(api_key=os.environ["ROBOFLOW_API_KEY"]); rf.workspace("david-workspace").project("battery-and-vape").version(1).download("coco", location=".tools/datasets/vape-v1")'
+python -c 'import os; from roboflow import Roboflow; rf=Roboflow(api_key=os.environ["ROBOFLOW_API_KEY"]); rf.workspace("electronic-waste").project("electronic-waste-dataset").version(5).download("coco", location=".tools/datasets/powerbank-v5")'
+```
