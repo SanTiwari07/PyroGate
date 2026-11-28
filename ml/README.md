@@ -27,3 +27,18 @@ $env:PYTHONPATH = (Resolve-Path .tools/yolox).Path
 ```
 
 Connect an ONNX model after verifying dataset provenance, seven-class metadata, tensor parity, and held-out hazard recall and latency. [Dataset status](../planning/DATASET.md)
+
+## Experimental training
+
+Run from the repository root in the pinned Windows environment above.
+
+```powershell
+$mlPython = '.\.venv-ml\Scripts\python.exe'
+$env:PYTHONPATH = (Resolve-Path .tools/yolox).Path
+& $mlPython ml/prepare_batteries.py .tools/datasets/battery-v1 --archive .tools/datasets/RecyBat24-v3-originals.tar.gz
+& $mlPython ml/prepare_batteries.py .tools/datasets/battery-v1
+& $mlPython -u ml/train_batteries.py .tools/datasets/battery-v1 .tools/battery-smoke --epochs 1 --steps 8
+& $mlPython -u ml/train_batteries.py .tools/datasets/battery-v1 .tools/battery-run --epochs 8 2>&1 | Tee-Object .tools/battery-run.log
+```
+
+The trainer validates file and annotation hashes, trains one local CUDA process from random initialization, evaluates on the validation split each epoch, and atomically replaces latest.pth. It saves best.pth and per-epoch validation metrics. The target epoch, batch size, and validation patience are configurable. To continue this run, repeat the command with the same data, run directory, and batch size, add --resume, and set --epochs above the completed epoch count.

@@ -11,7 +11,7 @@
 - Acquired and audited CC BY 4.0 RecyBat24 v3 originals (2,828 JPEGs and 2,871 boxes). The upstream split leaks 57 pouch specimens. TACO annotations were acquired for review. Vape and powerbank exports require authenticated access, and rights and grouping remain unverified for those exports and the recyclable subset. [Source audit](DATASET.md#7-v02-acquisition-audit--2026-11-28)
 - Regression passed 31 backend tests, five Playwright tests against an isolated SQLite database, and the frontend production build. Existing services answered both `/livez` checks with HTTP 200 and `/healthz` with HTTP 503. The new `start.ps1` invocation stopped at its port guard because port 8000 was already in use.
 
-**Release status.** Development paused at seven-class dataset acquisition. Training, held-out evaluation, ONNX export and parity, model-backed API and Digital Twin verification, and V0.2 publication are pending. Hazard recall, precision, mAP, false negatives, and CPU P95 latency are unmeasured. Resume by obtaining a rights-verified seven-class corpus and creating specimen-grouped splits.
+**Experimental battery detector.** Created and revalidated an original-image split with 62 train, 13 validation and 13 held-out specimens. The GPU smoke test completed 8 optimizer steps and full validation. Mean loss was 90.50, peak allocated CUDA memory 1,971.9 MiB, and validation mAP50 was 0.0 for this eight-step checkpoint. Training and export are separate from the seven-class release, which still requires verified coverage. [ADR-011](DECISION_LOG.md#adr-011--experimental-battery-only-detector)
 
 ## V0.1 release checkpoint
 

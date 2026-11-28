@@ -98,3 +98,11 @@ All major architectural choices and resolutions of contradictions found in `Pyro
 - The existing `wokwi/PyroGate/` export is canonical. It contains the ESP32 sketch, header-only policy, circuit, and build script. The simulator uses serial controls. HTTPS polling, remote telemetry, and public hosting follow later.
 - `POST /api/v1/scenarios` supplies labeled fixtures through the same decision policy and ledger as uploads. `GET /livez` reports local service availability while `GET /healthz` retains the model-readiness contract.
 - The V0.1 ledger stores canonical event JSON and SHA-256 links with indexed decision metadata. Review and device tables, CSV and JSONL exports, stream voting, and metrics that require ground truth or cost assumptions remain deferred. See the [V0.1 API profile](API_SPECIFICATION.md#5-v01-local-prototype-profile).
+
+## ADR-011 · Experimental battery-only detector
+
+- **Date** 2026-11-28. **Status** Accepted for the V0.2 experiment.
+- Keep ADR-003 and its seven canonical classes. The experimental export supports only li_ion_cell and pouch_battery. Its model metadata identifies the exact class order and battery-only scope.
+- Use YOLOX native BGR float32 0–255 input with top-left aspect-preserving resize and padding value 114 for this experiment. Use a static 640 × 640 input and decoded center boxes, objectness and class probabilities. Match these settings during export, evaluation and serving.
+- Apply ADR-002 to reported hazards and uncertainty. An empty result or unsupported object remains on hold. Reject outputs outside the declared classes and enforce hold if a live battery-only decision would otherwise permit recycling. Labeled manual fixtures continue to exercise all three actuator positions independently.
+- Evaluate the experiment on a specimen-separated RecyBat24 subset. The source setup does not measure performance on a mixed recycling stream.
