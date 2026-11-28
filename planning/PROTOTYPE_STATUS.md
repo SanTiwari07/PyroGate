@@ -6,6 +6,7 @@
 
 - Preserved the local sketch move. Both firmware source files are byte-identical to V0.1 and now live in `wokwi/PyroGate/sketch/`. The build compiles the sketch in place and writes the `.bin` and `.elf` expected by `wokwi.toml`.
 - ESP32 core 3.3.12 compiled successfully (337,871 bytes of flash and 24,744 bytes of static RAM). The C++17 policy test passed with warnings treated as errors. Wokwi CLI 0.29.1 lint passed with the existing DevKitC v4 informational note. The public simulator URL returned HTTP 200.
+- Selected YOLOX-nano at upstream revision `6ddff48` after checking its Apache-2.0 license. The first run will use random initialization. [ADR-007](DECISION_LOG.md#adr-007-object-detector-architecture--open-source-license-alignment)
 
 ## V0.1 release checkpoint
 

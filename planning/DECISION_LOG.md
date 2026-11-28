@@ -60,12 +60,14 @@ All major architectural choices and resolutions of contradictions found in `Pyro
 ---
 
 ## `ADR-007`: Object Detector Architecture & Open-Source License Alignment
-- **Date:** 2026-11-28 | **Status:** `PROPOSED` (Final Team Choice Required Before Day 2 `GATE-002`)
+- **Date:** 2026-11-28 | **Status:** `ACCEPTED` for the V0.2 detector
 - **Context / Problem:** `PyroGate.pdf` p.5 proposes `"Publish clean MIT-licensed repo"` while p.14 specifies `YOLOv8n` (`ultralytics`), which is licensed under **AGPL-3.0**. Per `SRC-015`, exporting `YOLOv8n` to `.onnx` does not detach AGPL-3.0 network obligations.
 - **Options:**
   - **Option A (`YOLOv8n` + `AGPL-3.0` Repo License):** Fastest 22-day training turnaround; licensing the public GitHub repo under `AGPL-3.0` satisfies network disclosure requirements cleanly for a public hackathon submission.
   - **Option B (`YOLOX-nano` / `RT-DETR` + `MIT`/`Apache-2.0` Repo License):** Preserves full permissive MIT/Apache-2.0 commercial compatibility with slightly more training setup work.
 - **Consequences:** Prevents accidental license contradiction regardless of which option is chosen on Day 1.
+- **V0.2 selection:** Use YOLOX-nano from Megvii's [Apache-2.0 source at `6ddff48`](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/LICENSE). Start with random initialization so the first run has no third-party checkpoint dependency. Require a separate rights and provenance review before using any pretrained weights or distributing PyroGate weights. Preserve upstream attribution where required. The detector decision does not assign a repository-wide license.
+- **Integration contract:** Benchmark nano at the project’s 640×640 input size. YOLOX needs its own output decoding and score calculation (objectness × class probability). Verify preprocessing and export parity before integrating an ONNX model. ADR-002 and the seven-class mapping in ADR-003 govern routing.
 - **Documents Affected:** `TECH_STACK.md`, `AI_ML.md`, `HACKATHON_COMPLIANCE.md`, `BUSINESS_MODEL.md`.
 
 ---

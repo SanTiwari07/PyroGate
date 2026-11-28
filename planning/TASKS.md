@@ -8,13 +8,13 @@
 ## Pre-Implementation Human Gates
 
 - [ ] `GATE-001` | Inspect logged-in Devpost Rules/Prizes/Judging tabs (`OQ-001..003`, `OQ-006`) | **Role:** Team Lead | **Priority:** `CRITICAL` | **Status:** `NOT STARTED`
-- [ ] `GATE-002` | Confirm `ADR-007` model license choice (`YOLOv8n` AGPL-3.0 public repo vs. `YOLOX-nano` Apache-2.0 MIT repo) | **Role:** ML / Security Lead | **Priority:** `CRITICAL` | **Status:** `NOT STARTED`
+- [x] `GATE-002` | Confirm `ADR-007` model license choice | **Role:** ML / Security Lead | **Priority:** `CRITICAL` | **Status:** `COMPLETE` YOLOX-nano (Apache-2.0) selected for V0.2.
 
 ---
 
 ## Phase 1: Setup & Scaffolding
 
-- [ ] `TASK-001` | Initialize clean-room Git repo, `.gitignore`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, folder structure | **Role:** DevOps | **Priority:** `P0` | **Deps:** `GATE-001`, `GATE-002` | **Est:** `2h` | **AC:** `AC-001` | **Status:** `IN PROGRESS` Base project scaffold verified. License choice pending.
+- [ ] `TASK-001` | Initialize clean-room Git repo, `.gitignore`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, folder structure | **Role:** DevOps | **Priority:** `P0` | **Deps:** `GATE-001`, `GATE-002` | **Est:** `2h` | **AC:** `AC-001` | **Status:** `IN PROGRESS` Base project scaffold verified. Repository-wide license remains open.
 - [ ] `TASK-002` | Set up Python 3.12 venv, Node/Vite toolchain, `arduino-cli` ESP32 core, `wokwi-cli` | **Role:** DevOps / Embedded | **Priority:** `P0` | **Deps:** `TASK-001` | **Est:** `2h` | **AC:** `AC-002` | **Status:** `IN PROGRESS` Python, Node, Arduino compilation, and diagram lint verified. Wokwi CLI simulation requires a token.
 
 ## Phase 2: Dataset & AI/ML Pipeline

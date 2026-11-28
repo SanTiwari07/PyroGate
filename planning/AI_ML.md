@@ -16,7 +16,7 @@
 | **YOLOX-nano / RT-DETR-R18** | ~0.91M (`YOLOX-nano`) | Very fast CPU inference | **Apache-2.0** | **Permissive Alternative** if strict MIT/Apache commercial repo licensing is chosen (`ADR-007`) |
 | **EfficientNetB0 (`MINC_best.keras`)** | ~5.3M params | Whole-image texture classifier only | Rejected (`EcoLoop` legacy) | **REJECTED** — cannot localize small hazards inside cluttered scenes |
 
-*Action Gate (`OQ-007` / `ADR-007`):* Team finalizes `YOLOv8n` (AGPL-3.0 public repo) vs. `YOLOX-nano` (Apache-2.0) on Day 1 before dataset export scripts run. Both export cleanly to `.onnx` opset 17 and share identical ONNX post-processing contracts.
+**V0.2 selection.** ADR-007 selects Apache-2.0 YOLOX-nano with random initialization. Verify the exported graph, preprocessing, YOLOX-specific decoding, and NMS against PyTorch on the same real images. The detector adapter returns the canonical boxes, labels, and scores described below.
 
 ---
 

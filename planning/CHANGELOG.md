@@ -2,6 +2,11 @@
 
 All significant planning, requirement, architectural, and compliance updates are recorded chronologically below.
 
+## V0.2 development · 2026-11-28
+
+- Compiled the relocated standalone ESP32 sketch and verified the controller test and Wokwi lint.
+- Selected Apache-2.0 YOLOX-nano for local training under ADR-007.
+
 ---
 
 ## Prototype V0.1 · 2026-11-28
