@@ -1,14 +1,14 @@
 ![PyroGate: Intelligent Waste Inspection and Battery Hazard Detection](docs/brand/banner.svg)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![React 19](https://img.shields.io/badge/React-19-149ECA) ![ONNX Runtime](https://img.shields.io/badge/Inference-ONNX_Runtime-555555) ![Experimental prototype](https://img.shields.io/badge/Status-experimental-a4371f)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![React 19](https://img.shields.io/badge/React-19-149ECA) ![ONNX Runtime](https://img.shields.io/badge/Inference-ONNX_Runtime-555555) ![ESP32 Wokwi](https://img.shields.io/badge/Controller-ESP32_Wokwi-2B6CB0) ![Experimental prototype](https://img.shields.io/badge/Status-experimental-a4371f)
 
-[The problem](#before-the-compactor) ? [Walkthrough](#walk-through-an-inspection) ? [Architecture](#system-architecture) ? [Results](#what-the-evidence-shows) ? [Run locally](#run-locally-on-windows) ? [Documentation](docs/README.md)
+[The problem](#before-the-compactor) | [Walkthrough](#walk-through-an-inspection) | [Architecture](#system-architecture) | [Results](#what-the-evidence-shows) | [Run locally](#run-locally-on-windows) | [Documentation](docs/README.md)
 
 ## Before the compactor
 
-A discarded battery can look like an ordinary object in a recycling stream. Crushing or damaging a lithium-ion cell can start a fire. An intake inspection creates an opportunity to separate a visible hazard before compaction, but a camera prediction alone cannot establish that an item is safe.
+A discarded lithium-ion cell, pouch battery, vape or powerbank can look like an ordinary object in a dry recycling stream. Basic moisture or weight gates miss dry batteries, while crushing or puncturing a cell inside a collection truck or Material Recovery Facility compactor can trigger thermal runaway and facility fires. Industrial robotic sorters address this at high capital cost; smaller intake chutes need a simpler upstream guard.
 
-PyroGate explores that boundary: inspect a photograph, explain the detection, apply deterministic routing rules and record what the controller actually acknowledged. It is a local educational prototype for inert demonstration objects, not a certified industrial safety system.
+An intake inspection creates an opportunity to separate a visible hazard before compaction, but a camera prediction alone cannot establish that an item is safe or directly drive mechanical actuators. PyroGate explores that boundary: inspect a photograph with local CPU inference, apply deterministic hazard-first routing rules, require explicit controller leases, and record what the controller actually acknowledged. It is a local educational prototype for inert demonstration objects, not a certified industrial safety system.
 
 ## What PyroGate does
 
@@ -35,9 +35,13 @@ These are fresh captures of the running application on 28 November 2026. The ima
 | ![Inspection method selection](docs/screenshots/current/selection.png) | ![Labeled diagnostic scenario selection](docs/screenshots/current/scenario.png) |
 | Upload a photograph for genuine inference. | Fixtures test policy paths without pretending to be model predictions. |
 
+![Image upload with local detector readiness and selected preview](docs/screenshots/current/upload.png)
+
+*The upload screen confirms local detector readiness (`pyrogate-seven-e3-7445578a`) and previews the selected photograph before inspection.*
+
 ![Real ONNX analysis with battery bounding box and measured inference](docs/screenshots/current/analysis.png)
 
-*The model found a cylindrical cell at 95.6% confidence in this known diagnostic photograph. The displayed 22.72 ms is this request's inference time, not an end-to-end latency guarantee.*
+*The model found a cylindrical cell at 95.6% confidence in this known diagnostic photograph. The displayed 27.59 ms is this request's inference time, not an end-to-end latency guarantee.*
 
 | Safety decision | Local sorting controller |
 | --- | --- |
@@ -49,10 +53,10 @@ These are fresh captures of the running application on 28 November 2026. The ima
 | ![Saved inspection report](docs/screenshots/current/report.png) | ![Inspection ledger history](docs/screenshots/current/history.png) |
 | Review detection, decision and controller evidence together. | Reopening a record does not issue another command. |
 
-| Technology | Model performance |
-| --- | --- |
-| ![Technology overview](docs/screenshots/current/technology.png) | ![Experimental model performance page](docs/screenshots/current/models.png) |
-| Explore architecture and controller behavior. | Read historical results alongside known weaknesses. |
+| Technology | Model performance | Hardware lab |
+| --- | --- | --- |
+| ![Technology overview](docs/screenshots/current/technology.png) | ![Experimental model performance page](docs/screenshots/current/models.png) | ![Hardware lab overview](docs/screenshots/current/hardware.png) |
+| Explore architecture and controller behavior. | Read historical results alongside known weaknesses. | Inspect Virtual Hardware Lab and Connected Wokwi status. |
 
 | Mobile landing | Mobile analysis | Mobile report |
 | --- | --- | --- |
