@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-devkit-c-v4",
+      "top": 0,
+      "left": 0
+    },
+    {
+      "id": "sonar",
+      "type": "wokwi-hc-sr04",
+      "top": -135,
+      "left": 150,
+      "attrs": {
+        "distance": "35"
+      }
+    },
+    {
+      "id": "servo",
+      "type": "wokwi-servo",
+      "top": -10,
+      "left": 350,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "id": "oled",
+      "type": "board-ssd1306",
+      "top": -145,
+      "left": -180
+    },
+    {
+      "id": "red",
+      "type": "wokwi-led",
+      "top": 150,
+      "left": 165,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "green",
+      "type": "wokwi-led",
+      "top": 150,
+      "left": 220,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "yellow",
+      "type": "wokwi-led",
+      "top": 150,
+      "left": 275,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "r_red",
+      "type": "wokwi-resistor",
+      "top": 205,
+      "left": 165,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "id": "r_green",
+      "type": "wokwi-resistor",
+      "top": 205,
+      "left": 220,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "id": "r_yellow",
+      "type": "wokwi-resistor",
+      "top": 205,
+      "left": 275,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "id": "buzzer",
+      "type": "wokwi-buzzer",
+      "top": 160,
+      "left": 360
+    },
+    {
+      "id": "btn_estop",
+      "type": "wokwi-pushbutton",
+      "top": 125,
+      "left": -155,
+      "attrs": {
+        "color": "red",
+        "key": "e",
+        "label": "E-STOP"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      ""
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      ""
+    ],
+    [
+      "esp:4",
+      "sonar:TRIG",
+      "purple"
+    ],
+    [
+      "sonar:ECHO",
+      "esp:5",
+      "blue"
+    ],
+    [
+      "esp:5V",
+      "sonar:VCC",
+      "red"
+    ],
+    [
+      "esp:GND.1",
+      "sonar:GND",
+      "black"
+    ],
+    [
+      "esp:18",
+      "servo:PWM",
+      "orange"
+    ],
+    [
+      "esp:5V",
+      "servo:V+",
+      "red"
+    ],
+    [
+      "esp:GND.1",
+      "servo:GND",
+      "black"
+    ],
+    [
+      "esp:21",
+      "oled:SDA",
+      "green"
+    ],
+    [
+      "esp:22",
+      "oled:SCL",
+      "blue"
+    ],
+    [
+      "esp:3V3",
+      "oled:VCC",
+      "red"
+    ],
+    [
+      "esp:GND.2",
+      "oled:GND",
+      "black"
+    ],
+    [
+      "esp:25",
+      "red:A",
+      "red"
+    ],
+    [
+      "red:C",
+      "r_red:1",
+      "black"
+    ],
+    [
+      "r_red:2",
+      "esp:GND.2",
+      "black"
+    ],
+    [
+      "esp:26",
+      "green:A",
+      "green"
+    ],
+    [
+      "green:C",
+      "r_green:1",
+      "black"
+    ],
+    [
+      "r_green:2",
+      "esp:GND.2",
+      "black"
+    ],
+    [
+      "esp:27",
+      "yellow:A",
+      "yellow"
+    ],
+    [
+      "yellow:C",
+      "r_yellow:1",
+      "black"
+    ],
+    [
+      "r_yellow:2",
+      "esp:GND.2",
+      "black"
+    ],
+    [
+      "esp:14",
+      "buzzer:2",
+      "purple"
+    ],
+    [
+      "buzzer:1",
+      "esp:GND.2",
+      "black"
+    ],
+    [
+      "esp:33",
+      "btn_estop:1.l",
+      "orange"
+    ],
+    [
+      "btn_estop:2.l",
+      "esp:GND.2",
+      "black"
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}

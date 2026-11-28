@@ -1,0 +1,62 @@
+name: PyroGate standalone safety walkthrough
+version: 1
+steps:
+  - wait-serial: '"event":"BOOT","mode":"STANDALONE","state":"IDLE","servo_deg":90'
+  - delay: 250ms
+  - write-serial: "R\n"
+  - wait-serial: '"event":"NO_OBJECT_REJECTED"'
+  - set-control:
+      part-id: sonar
+      name: distance
+      value: 10
+  - wait-serial: '"event":"DROP_DETECTED"'
+  - write-serial: "R\n"
+  - wait-serial: '"event":"STATE_CHANGE","mode":"STANDALONE","state":"ALLOW_RECYCLE","servo_deg":180'
+  - expect-pin:
+      part-id: esp
+      name: 26
+      value: 1
+  - wait-serial: '"event":"WATCHDOG_TIMEOUT","mode":"STANDALONE","state":"COMM_FAULT_SAFE","servo_deg":90'
+  - expect-pin:
+      part-id: esp
+      name: 27
+      value: 1
+  - write-serial: "Q\n"
+  - wait-serial: '"event":"STATE_CHANGE","mode":"STANDALONE","state":"DIVERT_QUARANTINE","servo_deg":0'
+  - expect-pin:
+      part-id: esp
+      name: 25
+      value: 1
+  - write-serial: "H\n"
+  - wait-serial: '"event":"STATE_CHANGE","mode":"STANDALONE","state":"RESCAN_HOLD","servo_deg":90'
+  - set-control:
+      part-id: btn_estop
+      name: pressed
+      value: 1
+  - wait-serial: '"event":"ESTOP_TRIGGERED","mode":"STANDALONE","state":"EMERGENCY_STOP","servo_deg":90'
+  - write-serial: "X\n"
+  - wait-serial: '"event":"RESET_REJECTED"'
+  - set-control:
+      part-id: btn_estop
+      name: pressed
+      value: 0
+  - delay: 100ms
+  - write-serial: "R\n"
+  - wait-serial: '"event":"ESTOP_ACTIVE_REJECTED"'
+  - write-serial: "X\n"
+  - wait-serial: '"event":"STATE_CHANGE","mode":"STANDALONE","state":"IDLE","servo_deg":90'
+  - write-serial: "Z\n"
+  - wait-serial: '"event":"INVALID_CMD"'
+  - write-serial: "{bad\n"
+  - wait-serial: '"event":"INVALID_CMD"'
+  - write-serial: '{"cmd":"R","seq":4,"age_ms":2500,"ttl_ms":2000}'
+  - write-serial: [10]
+  - wait-serial: '"event":"EXPIRED_CMD"'
+  - write-serial: '{"cmd":"H","seq":5,"age_ms":0,"ttl_ms":2000}'
+  - write-serial: [10]
+  - wait-serial: '"event":"STATE_CHANGE","mode":"STANDALONE","state":"RESCAN_HOLD","servo_deg":90'
+  - write-serial: '{"cmd":"R","seq":5,"age_ms":0,"ttl_ms":2000}'
+  - write-serial: [10]
+  - wait-serial: '"event":"STALE_SEQ"'
+  - write-serial: "R\n"
+  - wait-serial: '"event":"STATE_CHANGE","mode":"STANDALONE","state":"ALLOW_RECYCLE","servo_deg":180'
