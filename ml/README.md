@@ -54,3 +54,22 @@ $env:PYROGATE_MODEL_DIR = (Resolve-Path .tools/battery-onnx).Path
 ```
 
 Export verifies the native/ONNX outputs on 12 validation images before creating model metadata. The held-out evaluator reports two-class COCO AP, class precision/recall and confusion at IoU 0.5 and confidence 0.55, aggregate battery localization recall, and warmed CPU P95 for preprocessing, model and NMS on two threads. Select checkpoints and thresholds on validation. The test images contain only documented battery specimens.
+
+## Model recovery
+
+The historical baseline and ONNX bundle remain in .tools/battery-run and .tools/battery-onnx. Review the audit and experiment results before generating a new export. The validation plots use Matplotlib 3.11.2 in the ML environment. The recovery tools read train and validation only.
+
+```powershell
+$mlPython = '.\.venv-ml\Scripts\python.exe'
+$env:PYTHONPATH = (Resolve-Path .tools/yolox).Path
+& $mlPython ml/audit_recovery_data.py .tools/datasets/battery-v1 .tools/battery-audit
+& $mlPython ml/test_battery_evaluation.py
+& $mlPython -u ml/overfit_batteries.py .tools/datasets/battery-v1 .tools/battery-e1-pair
+& $mlPython -u ml/overfit_batteries.py .tools/datasets/battery-v1 .tools/battery-e1-pair --steps 480 --resume-unclipped
+.\ml\train_experiment.ps1 -Name battery-e2 -Epochs 8 -GradientLimit 0
+& $mlPython ml/diagnose_validation.py .tools/datasets/battery-v1 .tools/battery-e2/best.pth .tools/battery-e2-diagnostics
+```
+
+Choose unused run directories for fresh experiments. The launcher pins the existing YOLOX checkout and appends log output to training.log in the named run. Use -Resume with the same batch, gradient limit and data when extending a run. Use a different run directory to change fixed training settings.
+
+[Model diagnostics](MODEL_DIAGNOSTICS.md) · [Experiment results](EXPERIMENT_RESULTS.md)
