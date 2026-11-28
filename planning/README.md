@@ -1,9 +1,11 @@
-# PyroGate Engineering & Hackathon Planning Knowledge Base
+# PyroGate engineering planning and historical record
 
 **Target Event:** Arbiter Hacks V1 — Rethinking Waste Track ([https://arbiter-hacks-v1.devpost.com/](https://arbiter-hacks-v1.devpost.com/))  
 **Project Status:** Planning Phase Complete — Ready for Human Review & Implementation Kickoff  
 **Submission Deadline:** December 20, 2026 at 9:00 PM PST (December 21, 2026 at 05:00 UTC / 10:30 AM IST)  
 **MVP Feature Freeze:** December 14, 2026  
+
+> Start with the [current documentation index](../docs/README.md) and [verified checkpoint](PROTOTYPE_STATUS.md). Planning targets and proposed deployments are not proof of implemented behavior. Compliance records are retained for provenance.
 
 ---
 
@@ -19,7 +21,7 @@ To ensure remote hackathon judges can evaluate both the real computer-vision pip
 
 ---
 
-## 2. Current Project Status
+## 2. Historical planning baseline
 
 | Dimension | Status | Notes |
 | :--- | :--- | :--- |
@@ -154,7 +156,7 @@ Audit of `PyroGate.pdf` and primary sources identified several critical contradi
 
 ---
 
-## 7. Critical Blockers Requiring Immediate Human Action
+## 7. Historical planning questions
 
 1. **OQ-001 / OQ-002 (CRITICAL):** Log into [https://arbiter-hacks-v1.devpost.com/](https://arbiter-hacks-v1.devpost.com/) (blocked from automated scraping by Cloudflare) to verify the exact **Rules**, **Prizes**, and **Judging** tabs—specifically why Theme Track rubric weights appeared as 35%+25%+25%+20% = 105% in indexed summaries.
 2. **OQ-004 (HIGH):** The [team roster](OPEN_QUESTIONS.md) is confirmed. Verify participant eligibility, availability, and physical hardware access.

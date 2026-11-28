@@ -1,5 +1,12 @@
 # PyroGate prototype checkpoint
 
+## Documentation navigation audit ? 2026-11-28
+
+- Added a topic-based documentation index and explicitly labeled the planning index?s pre-implementation status table as historical. Preserved technical contracts, research failures and compliance records.
+- Studied FieldDX?s problem-led README, walkthrough captions and evidence-linked architecture presentation. The broader visual and documentation overhaul remains in progress.
+- Verified all local file targets in the new index and passed `git diff --check`. Anchor rendering, fresh screenshots, runtime regressions and the complete Markdown audit have not been executed for this documentation milestone.
+
+
 ## Automatic detector startup · 2026-11-28
 
 - The running API and dashboard proxy both returned model readiness HTTP 503 with a healthy SQLite ledger. The launcher supplied no `PYROGATE_MODEL_DIR`, so FastAPI skipped model loading. The on-disk graph passed the full ONNX check and direct ONNX Runtime 1.32.0 CPU inference before the repair.
