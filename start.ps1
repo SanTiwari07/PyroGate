@@ -1,3 +1,8 @@
+param(
+    [ValidateRange(1, 65535)][int]$BackendPort = 8000,
+    [ValidateRange(1, 65535)][int]$FrontendPort = 5173
+)
+
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
@@ -5,9 +10,9 @@ $root = $PSScriptRoot
 $frontend = Join-Path $root 'frontend'
 $venv = Join-Path $root '.venv'
 $python = Join-Path $venv 'Scripts\python.exe'
-$backendUrl = 'http://127.0.0.1:8000'
-$frontendUrl = 'http://127.0.0.1:5173'
-$logDir = Join-Path $root '.tools\startup'
+$backendUrl = "http://127.0.0.1:$BackendPort"
+$frontendUrl = "http://127.0.0.1:$FrontendPort"
+$logDir = Join-Path $root ".tools\startup\$BackendPort-$FrontendPort"
 
 function Assert-NativeSuccess($step) {
     if ($LASTEXITCODE -ne 0) { throw "$step failed (exit code $LASTEXITCODE)." }
@@ -29,9 +34,19 @@ function Wait-ForServer($server, $url, $name) {
 
 $node = (Get-Command node.exe -ErrorAction Stop).Source
 $npm = (Get-Command npm.cmd -ErrorAction Stop).Source
-foreach ($port in 8000, 5173) {
-    if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
-        throw "Port $port is in use. Stop the existing server or application before running start.ps1."
+if ($BackendPort -eq $FrontendPort) { throw 'The backend and dashboard must use different ports.' }
+foreach ($port in $BackendPort, $FrontendPort) {
+    $listener = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($listener) {
+        $owner = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
+        $service = 'a listening application'
+        try {
+            $spec = Invoke-RestMethod -Uri "http://127.0.0.1:$port/openapi.json" -TimeoutSec 2
+            if ($spec.info.title -eq 'PyroGate') { $service = 'a PyroGate endpoint' }
+        } catch {
+            # A non-HTTP listener, or an application without an OpenAPI route.
+        }
+        throw "Port $port serves $service. Owner: $($owner.ProcessName) (PID $($listener.OwningProcess)). Stop your existing launcher with Ctrl+C, or choose free ports with .\start.ps1 -BackendPort 8180 -FrontendPort 5183."
     }
 }
 
@@ -65,7 +80,7 @@ $dashboard = $null
 try {
     Write-Host 'Starting FastAPI...'
     $backend = Start-Process -FilePath $python -ArgumentList @(
-        '-m', 'uvicorn', 'app.main:app', '--app-dir', 'backend', '--host', '127.0.0.1', '--port', '8000'
+        '-m', 'uvicorn', 'app.main:app', '--app-dir', 'backend', '--host', '127.0.0.1', '--port', $BackendPort
     ) -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'api.log') -RedirectStandardError (Join-Path $logDir 'api-error.log')
     Wait-ForServer $backend "$backendUrl/livez" 'FastAPI'
 
@@ -73,7 +88,7 @@ try {
     $priorTarget = $env:PYROGATE_API_TARGET
     try {
         $env:PYROGATE_API_TARGET = $backendUrl
-        $dashboard = Start-Process -FilePath $node -ArgumentList 'node_modules/vite/bin/vite.js' -WorkingDirectory $frontend -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'dashboard.log') -RedirectStandardError (Join-Path $logDir 'dashboard-error.log')
+        $dashboard = Start-Process -FilePath $node -ArgumentList @('node_modules/vite/bin/vite.js', '--port', $FrontendPort) -WorkingDirectory $frontend -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'dashboard.log') -RedirectStandardError (Join-Path $logDir 'dashboard-error.log')
     } finally {
         $env:PYROGATE_API_TARGET = $priorTarget
     }
