@@ -11,3 +11,4 @@ __pycache__/
 /frontend/dist/
 /frontend/test-results/
 /wokwi/PyroGate/build/
+/wokwi/PyroGate/sketch/build/

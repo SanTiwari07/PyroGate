@@ -16,12 +16,12 @@ arduino-cli lib install 'ESP32Servo@3.0.9' 'ArduinoJson@7.4.2' 'Adafruit SSD1306
 pwsh -NoProfile -File .\wokwi\PyroGate\build.ps1
 ```
 
-The script stages the sketch under the folder name Arduino CLI expects and exports `build/sketch.ino.bin` and `build/sketch.ino.elf`. `wokwi.toml` points at those artifacts.
+The script compiles `sketch/sketch.ino` with its sibling `sketch/pyrogate_policy.h` and exports `build/sketch.ino.bin` and `build/sketch.ino.elf`. `wokwi.toml` points at those artifacts.
 
 ## Run in a browser
 
 1. Open a [new ESP32 project](https://wokwi.com/projects/new/esp32). Replace `diagram.json` with the contents of the local circuit file.
-2. Focus the sketch editor and press **F1**. Choose **Upload Firmware and Start Simulation…**, then select the locally compiled `build/sketch.ino.elf`. This runs the uploaded firmware in the browser. Alternatively, replace `sketch.ino`, add `pyrogate_policy.h` and `libraries.txt` with the local contents, and select **Start the simulation** to use Wokwi's compiler.
+2. Focus the sketch editor and press **F1**. Choose **Upload Firmware and Start Simulation…**, then select the locally compiled `build/sketch.ino.elf`. To use Wokwi's compiler, copy `sketch/sketch.ino` and `sketch/pyrogate_policy.h` to the project's top-level `sketch.ino` and `pyrogate_policy.h`, copy `libraries.txt`, and select **Start the simulation**.
 3. At the initial distance of 35 cm, the display shows idle and the flap is closed. Click the ultrasonic sensor and set it to 10 cm. Wait for `DROP_DETECTED`.
 4. Use Serial Monitor at 115200 baud. Enter one command per line. Expand the simulation pane to inspect the servo and LEDs.
 

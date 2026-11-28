@@ -2,7 +2,7 @@
 
 ## 1. Shared Firmware Core Strategy
 
-The V0.1 project lives in `wokwi/PyroGate/`. Its header-only `pyrogate_policy.h` contains the platform-independent controller, command validation, state-to-output mapping, E-stop latch, and watchdog. `sketch.ino` adapts it to ESP32 GPIO, ultrasonic interrupts, servo PWM, buzzer, OLED, and Serial Monitor. The same controller can support a future physical HAL. Wi-Fi transport remains a later milestone.
+The standalone project lives in `wokwi/PyroGate/`. Its header-only `sketch/pyrogate_policy.h` contains the platform-independent controller, command validation, state-to-output mapping, E-stop latch, and watchdog. `sketch/sketch.ino` adapts it to ESP32 GPIO, ultrasonic interrupts, servo PWM, buzzer, OLED, and Serial Monitor. The same controller can support a future physical HAL. Wi-Fi transport remains a later milestone.
 
 ---
 

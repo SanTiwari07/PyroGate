@@ -1,6 +1,6 @@
 #include <cassert>
 #include <cstring>
-#include "../pyrogate_policy.h"
+#include "../sketch/pyrogate_policy.h"
 
 using pyrogate::Command;
 using pyrogate::Controller;

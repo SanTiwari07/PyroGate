@@ -61,7 +61,7 @@ All parts verified against official Wokwi component library (`SRC-017`):
 
 ## 4. Canonical V0.1 Project Directory
 
-The existing `wokwi/PyroGate/` project contains the browser circuit, `sketch.ino`, header-only controller, libraries, PowerShell compile script, and simulator configuration. See its [README](../wokwi/PyroGate/README.md) for build and browser launch steps, and [browser evidence](../wokwi/PyroGate/evidence/browser-verification.md) for exercised scenarios.
+The existing `wokwi/PyroGate/` project contains the browser circuit, `sketch/sketch.ino`, its sibling policy header, libraries, PowerShell compile script, and simulator configuration. See its [README](../wokwi/PyroGate/README.md) for build and browser launch steps, and [browser evidence](../wokwi/PyroGate/evidence/browser-verification.md) for exercised scenarios.
 
 ---
 

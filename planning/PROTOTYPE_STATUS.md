@@ -1,10 +1,19 @@
-# PyroGate V0.1 checkpoint
+# PyroGate prototype checkpoint
+
+## V0.2 development
+
+**Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.2` · **Base** `264169f` (`v0.1.0`).
+
+- Preserved the local sketch move. Both firmware source files are byte-identical to V0.1 and now live in `wokwi/PyroGate/sketch/`. The build compiles the sketch in place and writes the `.bin` and `.elf` expected by `wokwi.toml`.
+- ESP32 core 3.3.12 compiled successfully (337,871 bytes of flash and 24,744 bytes of static RAM). The C++17 policy test passed with warnings treated as errors. Wokwi CLI 0.29.1 lint passed with the existing DevKitC v4 informational note. The public simulator URL returned HTTP 200.
+
+## V0.1 release checkpoint
 
 **Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.1` · **Milestone** V0.1 release baseline verified.
 
 [Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) · The shared project opens without signing in. Wokwi builds and runs the ESP32 firmware independently of the dashboard.
 
-## Implemented and verified
+### Implemented and verified
 
 - FastAPI with multipart validation, OpenCV blur check, detector interface, labeled fixtures, deterministic decisions, and fail-closed model behavior.
 - SQLite WAL event ledger with SHA-256 links, source-aware history, and recorded counts. A clean, hazard, and blur run persisted through termination and restart of the Uvicorn process. All three event IDs and counts matched after restart.
@@ -12,7 +21,7 @@
 - ESP32 circuit and policy in `wokwi/PyroGate/`. Arduino CLI 1.6.0 with ESP32 cores 3.3.0 and 3.3.12 compiled successfully. The 3.3.12 ELF also passed a browser rerun of boot, detection, recycle, watchdog, and quarantine. The simulator exercised eight standalone scenarios. Wokwi CLI 0.29.1 lint passed with an informational note for the DevKitC v4 part. [Wokwi evidence](../wokwi/PyroGate/evidence/browser-verification.md)
 - The release regression passed 31 backend tests and five Playwright tests, including the dashboard link to the official Wokwi project. TypeScript and Vite production build, ESP32 core 3.3.12 compilation, and Wokwi lint passed. The prior native C++ policy test verified the exact watchdog boundary and millisecond counter rollover.
 
-## Run and resume
+### Run and resume
 
 Run from the repository root with Python, Node.js, and npm installed. See the [README](../README.md).
 
@@ -33,7 +42,7 @@ Open the Wokwi ESP32 template, paste `diagram.json`, then use **F1 → Upload Fi
 
 Architecture and paths are recorded in [ADR-010](DECISION_LOG.md#adr-010-local-v01-contracts-and-standalone-esp32). Use `git log -5 --oneline` for the verified milestone commits. Latest implementation commit `888ddbf` covers firmware and Wokwi. The API, integrated console, and mobile history commits are `4c6c3d2`, `2b84784`, and `ba9b80a`.
 
-## Open and deferred
+### Open and deferred
 
 - No blocking browser or API defect identified in the executed suite. The Python test runner emitted a Starlette/AnyIO alias deprecation warning. ESP32 core/library compilation emitted third-party warnings.
 - Automated Wokwi scenario execution requires `WOKWI_CLI_TOKEN`. Audible buzzer output was not independently measured. ESP32/dashboard synchronization remains deferred.
