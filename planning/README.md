@@ -157,7 +157,7 @@ Audit of `PyroGate.pdf` and primary sources identified several critical contradi
 ## 7. Critical Blockers Requiring Immediate Human Action
 
 1. **OQ-001 / OQ-002 (CRITICAL):** Log into [https://arbiter-hacks-v1.devpost.com/](https://arbiter-hacks-v1.devpost.com/) (blocked from automated scraping by Cloudflare) to verify the exact **Rules**, **Prizes**, and **Judging** tabs—specifically why Theme Track rubric weights appeared as 35%+25%+25%+20% = 105% in indexed summaries.
-2. **OQ-004 (HIGH):** Confirm team roster (1–4 students, eligible countries/ages 13+), weekly engineering hours (~60h estimate), and physical hardware availability.
+2. **OQ-004 (HIGH):** The [team roster](OPEN_QUESTIONS.md) is confirmed. Verify participant eligibility, availability, and physical hardware access.
 3. **OQ-006 (HIGH):** Verify `Deployxa` and `AdaptionLabs` credit activation requirements in the Devpost portal before Day 5 so deployment and active-learning integrations align with any sponsor instructions.
 4. **OQ-007 (CRITICAL):** Confirm model license choice (`ADR-007`: AGPL-3.0 public repo with YOLOv8n vs. MIT repo with Apache-2.0 YOLOX-nano/RT-DETR) before Day 2 model training begins.
 

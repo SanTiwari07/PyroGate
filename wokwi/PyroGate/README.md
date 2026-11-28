@@ -1,5 +1,7 @@
 # PyroGate ESP32 simulation
 
+**Team** — Sanskar Tiwari, Kanishka Salgude, and Shambhavi Patil.
+
 This standalone Wokwi circuit runs the ESP32 firmware with an HC-SR04 sensor, a servo, three LEDs, a buzzer, an E-stop button, and an SSD1306 OLED. Serial input exercises the firmware directly. Browser-console decisions drive the independent Digital Twin.
 
 ## Compile on Windows

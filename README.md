@@ -1,5 +1,7 @@
 # PyroGate V0.1
 
+**Team** — Sanskar Tiwari, Kanishka Salgude, and Shambhavi Patil.
+
 PyroGate is an educational recycling-intake prototype for the Arbiter Hacks V1 Rethinking Waste track. Lithium-ion cells and battery-containing products can be damaged during recycling and ignite. PyroGate tests a workflow that holds or diverts an incoming object before it reaches ordinary recycling.
 
 The operator console supports labeled test scenarios and image uploads. FastAPI validates the input, applies the deterministic safety gate, and commits the decision to a local SQLite audit ledger. The SVG chute animates the backend command. A second, standalone Wokwi ESP32 simulation demonstrates the embedded sensor and actuator controls.

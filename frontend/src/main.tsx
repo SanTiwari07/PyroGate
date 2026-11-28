@@ -76,7 +76,11 @@ function App() {
         </div>
       </section>
     </main>
-    <footer className="wrap footer"><span>PyroGate v0.1 · Educational prototype</span><a href="/docs" target="_blank" rel="noreferrer">API documentation <ArrowRight size={14}/></a></footer>
+    <footer className="wrap footer">
+      <div><span>PyroGate v0.1 · Educational prototype</span>
+        <p>Team · Sanskar Tiwari, Kanishka Salgude, and Shambhavi Patil</p></div>
+      <a href="/docs" target="_blank" rel="noreferrer">API documentation <ArrowRight size={14}/></a>
+    </footer>
   </>
 }
 
