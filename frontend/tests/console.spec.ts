@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test'
 
+test('links directly to the public Wokwi simulator', async ({ page }) => {
+  await page.goto('/')
+  const launch = page.getByRole('link', { name: 'Launch Interactive Wokwi Simulation' })
+  await expect(launch).toHaveAttribute('href', 'https://wokwi.com/projects/481904698586963969')
+  await expect(launch).toHaveAttribute('target', '_blank')
+})
+
 test('routes fixtures through FastAPI and updates the ledger', async ({ page }) => {
   const runtimeErrors: string[] = []
   page.on('pageerror', error => runtimeErrors.push(error.message))

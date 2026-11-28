@@ -11,7 +11,7 @@ function App() {
   const { connection, model, event, events, metrics, historyError } = state
   const online = connection === 'online'
   const offline = connection === 'offline'
-  const wokwi = import.meta.env.VITE_WOKWI_URL
+  const wokwi = import.meta.env.VITE_WOKWI_URL || 'https://wokwi.com/projects/481904698586963969'
   const tiles = [
     ['Inspections', metrics?.total_scanned, Activity, 'neutral'],
     ['Recycle', metrics?.recycled_count, PackageCheck, 'recycle'],
@@ -67,11 +67,11 @@ function App() {
       <section className="hardware" id="hardware">
         <div><span className="eyebrow"><Cpu size={16}/> ESP32 hardware</span><h2>Wokwi simulation</h2>
           <p>Run the ESP32 circuit independently with serial commands and a virtual distance sensor.</p>
-          <a className="primary" href={wokwi || 'https://wokwi.com/projects/new/esp32'} target="_blank" rel="noreferrer">
-            {wokwi ? 'Open Wokwi project' : 'Open Wokwi editor'} <ArrowRight size={17}/></a>
+          <a className="primary" href={wokwi} target="_blank" rel="noreferrer">
+            Launch Interactive Wokwi Simulation <ArrowRight size={17}/></a>
         </div>
         <div className="hardware-steps"><span className="pill">Standalone · Serial</span>
-          <p>Firmware and circuit: <code>wokwi/PyroGate/</code>. {wokwi ? 'Open the configured project.' : 'Load the local files into the editor.'}</p>
+          <p>Firmware and circuit files are in <code>wokwi/PyroGate/</code>.</p>
           <p>Start the simulation, set the sensor to 10 cm, and send <code>R</code>, <code>Q</code>, or <code>H</code> in Serial Monitor. Release E-stop before sending <code>X</code>.</p>
         </div>
       </section>

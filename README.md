@@ -6,6 +6,8 @@ PyroGate is an educational recycling-intake prototype for the Arbiter Hacks V1 R
 
 The operator console supports labeled test scenarios and image uploads. FastAPI validates the input, applies the deterministic safety gate, and commits the decision to a local SQLite audit ledger. The SVG chute animates the backend command. A second, standalone Wokwi ESP32 simulation demonstrates the embedded sensor and actuator controls.
 
+[Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) · Open the shared project and press **Start the simulation**. The ESP32 circuit runs independently of the dashboard.
+
 | Path | Contents |
 | --- | --- |
 | `backend/` | FastAPI, OpenCV quality check, detector interface, deterministic policy, SQLite ledger, and pytest |
@@ -50,10 +52,10 @@ npm.cmd --prefix frontend run test:e2e -- --workers=1
 
 The browser suite uses installed Microsoft Edge and both local servers. It writes test inspection events. Set `$env:PYROGATE_DB_PATH` to a separate SQLite path before launching the API for tests if your local ledger contains other work.
 
-Install the documented Arduino CLI core and libraries, then run `pwsh -NoProfile -File .\wokwi\PyroGate\build.ps1`. Open the Wokwi ESP32 editor, paste the circuit, and run the compiled ELF using the editor's upload command. The [Wokwi guide](wokwi/PyroGate/README.md) covers the full procedure, eight manual scenarios, and optional CLI testing.
+The [Wokwi guide](wokwi/PyroGate/README.md) covers eight manual scenarios, local firmware compilation, and optional CLI testing. The [prototype checkpoint](planning/PROTOTYPE_STATUS.md) records the application and simulator test results.
 
 ## Prototype limits
 
-V0.1 uses fixtures to verify policy behavior and supports an unavailable detector on the upload path. Real model inference, streaming votes, review and export APIs, and Wokwi synchronization remain later work. The local audit ledger chains events with SHA-256 and has no external anchor. This prototype supports inert demonstrations and requires separate verification before any physical or production safety use.
+V0.1 demonstrates sorting decisions through labeled fixtures. Image uploads are checked for valid format and sharpness, and the chute remains on hold without a detection. The local audit ledger chains events with SHA-256 and has no external anchor. Review and export tools and dashboard-to-Wokwi synchronization remain future work. This prototype supports inert demonstrations and requires separate verification before any physical or production safety use.
 
 See the [prototype checkpoint](planning/PROTOTYPE_STATUS.md), [API contract](planning/API_SPECIFICATION.md), [safety policy](planning/SAFETY_AND_SECURITY.md), and [architecture decisions](planning/DECISION_LOG.md).

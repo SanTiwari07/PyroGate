@@ -4,6 +4,8 @@
 
 This standalone Wokwi circuit runs the ESP32 firmware with an HC-SR04 sensor, a servo, three LEDs, a buzzer, an E-stop button, and an SSD1306 OLED. Serial input exercises the firmware directly. Browser-console decisions drive the independent Digital Twin.
 
+[Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) and press **Start the simulation**. You can use the shared project without a local Arduino toolchain.
+
 ## Compile on Windows
 
 Install [Arduino CLI](https://arduino.github.io/arduino-cli/latest/installation/) on PATH. From the repository root, run:
@@ -55,6 +57,6 @@ wokwi-cli lint
 wokwi-cli . --scenario scenarios/standalone.yaml --timeout 20000
 ```
 
-Simulator CLI execution uses `WOKWI_CLI_TOKEN`. See the [browser verification record](evidence/browser-verification.md) for the executed scenario sequence and limits. The original export link in `wokwi-project.txt` identifies the starter project.
+Simulator CLI execution uses `WOKWI_CLI_TOKEN`. See the [browser verification record](evidence/browser-verification.md) for the executed scenario sequence and limits. The original export URL in `wokwi-project.txt` now opens the shared V0.1 simulation.
 
 Use inert demonstration objects. Before any physical build, validate the HC-SR04 ECHO voltage divider, servo supply and current, common grounding, and a mechanical default to hold or quarantine. The 5 V ECHO connection in this diagram is for simulation.

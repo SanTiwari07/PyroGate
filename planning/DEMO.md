@@ -1,5 +1,15 @@
 # Judge Demonstration Plan & Video Script — PyroGate
 
+## V0.1 demonstration
+
+Start the local dashboard with `.\start.ps1`. Use the labeled PET bottle, lithium-ion cell, ambiguous power bank, and blurry frame fixtures to show all three chute positions and the recorded events.
+
+[Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) from the hardware panel. Set the ultrasonic sensor to 10 cm and use `R`, `Q`, and `H` in Serial Monitor. Press E-stop, release it, and send `X` to reset. The Wokwi circuit runs independently of the browser Digital Twin.
+
+## Earlier submission planning
+
+The outline below describes proposed features beyond the verified V0.1 demonstration.
+
 **Official Video Requirement (`HC-007`):** **2 to 3 minutes maximum** on YouTube or Vimeo (`<= 180 seconds` strictly).  
 **Honesty Rule:** Every demonstration clearly labels `LIVE AI INFERENCE`, `WOKWI SIMULATION`, `DIGITAL TWIN`, `PHYSICAL HARDWARE`, or `MANUAL TEST INPUT`. All performance numbers spoken/shown must match actual measured results from `TASK-016`.
 
