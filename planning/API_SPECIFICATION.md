@@ -187,6 +187,7 @@
 
 - Set PYROGATE_MODEL_DIR to a directory containing the verified ONNX graph and versioned metadata. The local API loads it once at startup after checking its hash, class order and tensor contract. The service stays up on model-load failure and model readiness returns 503.
 - Health and liveness report model_mode and supported_classes. Still-image inspection events add model_mode and inference_ms. Inference time includes preprocessing, model execution and postprocessing, and is null when the detector did not return a valid result. Upload boxes use normalized [x1, y1, x2, y2] in the EXIF-oriented image coordinate system.
+- Both probes also report `mvp_classes` and `deferred_classes` under ADR-019, including when the model is unavailable. `supported_classes` remains the active graph's full output roster. A deferred hazard detection remains visible and participates in the same safety decision. `live_recycle_authorized` remains false.
 
 ## 7. Connected Wokwi development profile
 

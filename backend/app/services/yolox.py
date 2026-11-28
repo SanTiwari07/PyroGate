@@ -18,6 +18,8 @@ CANONICAL_CLASSES = (
 )
 HAZARD_CLASSES = CANONICAL_CLASSES[:4]
 RECYCLABLE_CLASSES = CANONICAL_CLASSES[4:]
+MVP_CLASSES = (*EXPERIMENTAL_CLASSES, "metal_can")
+DEFERRED_CLASSES = tuple(label for label in CANONICAL_CLASSES if label not in MVP_CLASSES)
 PREPROCESSING = "bgr-float32-0-255-top-left-114"
 OUTPUT = "decoded-cxcywh-objectness-class-probabilities"
 

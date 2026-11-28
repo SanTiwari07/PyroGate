@@ -25,6 +25,8 @@ export function Intake({ connection, model, event, busy, error, inspect, wokwiTo
   }, [file])
   const boxes = file && file === submittedFile && event?.source_mode === 'LIVE_AI_UPLOAD' ? event.detections ?? [] : []
   const [decisionText, tone] = event ? decisions[event.decision] : ['Safe hold', 'hold']
+  const modelClasses = model?.supported_classes ?? []
+  const activeExperimentalClasses = (model?.deferred_classes ?? []).filter(name => modelClasses.includes(name))
 
   return <section className="panel intake" aria-labelledby="intake-title">
     <div className="panel-head"><div><span className="eyebrow"><ScanLine size={15} /> Intake</span>
@@ -55,15 +57,17 @@ export function Intake({ connection, model, event, busy, error, inspect, wokwiTo
       <small>JPEG, PNG, or WebP · 5 MiB max. {model?.onnx_ready ? 'Local inference available.' :
         connection === 'online' ? 'Image checks are available. Use Test scenarios to demonstrate routing without a model.' :
         'Detector status will appear when the backend connects.'}</small>
-      {model?.model_mode === 'experimental_battery' && <p className="model-scope">
-        <strong>Experimental battery detector</strong><br />
-        <span className="mono">{model.model_version}</span><br />
-        {(model.supported_classes ?? []).map(label).join(', ')}. Recycling is disabled for uploads.
-      </p>}
-      {model?.model_mode === 'seven_class' && <div className="model-scope">
-        <strong>Experimental seven-class detector</strong>
-        <p className="mono">{model.model_version}</p>
-        <p>{(model.supported_classes ?? []).map(label).join(', ')}. Images can trigger quarantine or hold. Use a test fixture to demonstrate recycling.</p>
+      {model && <div className="model-scope">
+        <strong>{model.onnx_ready
+          ? model.model_mode === 'seven_class' ? 'Experimental seven-class detector' : 'Experimental battery detector'
+          : 'No local detector loaded'}</strong>
+        {model.model_version && <p className="mono">{model.model_version}</p>}
+        {model.mvp_classes?.length ? <p>Focused MVP classes · {model.mvp_classes.map(label).join(', ')}</p> : null}
+        {modelClasses.length > 0 && <p>Active model outputs · {modelClasses.map(label).join(', ')}</p>}
+        {activeExperimentalClasses.length > 0
+          ? <p>Experimental outputs · {activeExperimentalClasses.map(label).join(', ')}</p>
+          : model.deferred_classes?.length ? <p>Deferred classes · {model.deferred_classes.map(label).join(', ')}</p> : null}
+        <p>Recycling is disabled for uploads. Use a diagnostic fixture to demonstrate recycling. Unsupported hazards can be missed or mistaken for cans.</p>
         {model.model_version === 'pyrogate-seven-e3-7445578a' && <details>
           <summary>Evaluation and limitations</summary>
           <p>On the 796-image historical internal holdout, hazard recall was 87.78% and CPU P95 was 22.80 ms.

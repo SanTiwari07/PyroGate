@@ -24,6 +24,7 @@ from .services.ledger import Ledger
 from .services.safety_gate import Decision, Detection, Source, evaluate, hold
 from .services.scenarios import SCENARIOS, ScenarioName
 from .services.virtual_lab import VirtualInput, VirtualLab
+from .services.yolox import DEFERRED_CLASSES, MVP_CLASSES
 
 POLICY_VERSION = "fsm-v1.0"
 DETECTIONS = TypeAdapter(list[Detection])
@@ -147,6 +148,8 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
             "model_mode": getattr(detector, "mode", None),
             "live_recycle_authorized": False,
             "supported_classes": getattr(detector, "supported_classes", ()),
+            "mvp_classes": MVP_CLASSES,
+            "deferred_classes": DEFERRED_CLASSES,
             "policy_version": POLICY_VERSION, "timestamp_utc": timestamp(),
         }, 200 if ready else 503)
 

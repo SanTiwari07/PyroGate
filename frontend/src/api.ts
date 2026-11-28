@@ -6,6 +6,8 @@ export interface ModelStatus {
   model_version?: string | null
   model_mode?: string | null
   supported_classes?: string[]
+  mvp_classes?: string[]
+  deferred_classes?: string[]
 }
 
 export interface Inspection {

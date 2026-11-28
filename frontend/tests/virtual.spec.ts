@@ -89,6 +89,8 @@ test('dispatches a seven-class ONNX upload through the local controller', async 
     await expect(lab.getByText(/10 CM · OBJECT PRESENT/)).toBeVisible()
     await page.getByRole('button', { name: 'Upload image', exact: true }).click()
     await expect(page.getByText('Experimental seven-class detector')).toBeVisible()
+    await expect(page.getByText(/Focused MVP classes.*Metal can/i)).toBeVisible()
+    await expect(page.getByText(/Experimental outputs.*Vape device.*Powerbank/i)).toBeVisible()
     await page.getByText('Evaluation and limitations', { exact: true }).click()
     await expect(page.getByText(/Vape recall was 15.79%/)).toBeVisible()
     await page.getByLabel('Image file').setInputFiles(image!)
