@@ -31,7 +31,7 @@ def launch(tmp_path, profile, *args, model_dir=None):
     log = tmp_path / f"{profile}.log"
     with log.open("w") as output, httpx.Client(base_url=f"http://127.0.0.1:{frontend}", trust_env=False) as client:
         process = subprocess.Popen(
-            ["pwsh", "-NoProfile", "-File", str(ROOT / "start.ps1"),
+            [shutil.which("pwsh") or "powershell", "-NoProfile", "-File", str(ROOT / "start.ps1"),
              "-BackendPort", str(backend), "-FrontendPort", str(frontend), *args],
             cwd=tmp_path, env=env, stdout=output, stderr=subprocess.STDOUT,
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,

@@ -3,11 +3,13 @@
 [Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
 
 
-## Documentation navigation audit - 2026-11-28
+## Complete documentation overhaul · 2026-11-28
 
-- Added a topic-based documentation index and explicitly labeled the planning index's pre-implementation status table as historical. Preserved technical contracts, research failures and compliance records.
-- Studied FieldDX's problem-led README, walkthrough captions and evidence-linked architecture presentation. The broader visual and documentation overhaul remains in progress.
-- Verified all local file targets in the new index and passed `git diff --check`. Anchor rendering, fresh screenshots, runtime regressions and the complete Markdown audit have not been executed for this documentation milestone.
+- Refined the editable schematic banner in [banner.svg](../docs/brand/banner.svg), updated [docs/README.md](../docs/README.md), added navigation headers across project-owned Markdown files, replaced remaining ASCII directory/component trees in [BACKEND.md](BACKEND.md) and [FRONTEND.md](FRONTEND.md) with Mermaid diagrams and structured lists, and removed unnecessary event references from [MODEL_DIAGNOSTICS.md](../ml/MODEL_DIAGNOSTICS.md) while preserving compliance and provenance records.
+- Launched the offline application with the authorized `pyrogate-seven-e3-7445578a` ONNX export and captured fresh desktop (`1440 px`) and mobile (`390 px`) screenshots under [docs/screenshots/current/](../docs/screenshots/README.md), including detector readiness, real ONNX detection (`95.6%`, `27.59 ms` for `765d1087-36b1-477d-bf3f-6b6624b435ce`), Virtual Hardware Lab `0°` and `180°` routing, saved report, populated history table, model performance and hardware lab views.
+- Verified all 70 tracked Markdown documents for broken local file/image links (0), broken heading anchors (0), and ASCII/text diagram blocks (0), and rendered `README.md` in Microsoft Edge (`5` Mermaid diagrams rendered cleanly, `0` broken images, `0` console errors).
+- **Passed** 60 backend tests (`backend/tests/`), 2 launcher integration tests (`backend/tests/launcher_integration.py`, testing normal and `-Offline` startup, genuine inference, SQLite persistence across restarts, and `-ModelDir` overrides; updated `launcher_integration.py` to fall back to `powershell` when `pwsh` is absent), 14 ML unit tests (`.venv-ml` with `PYTHONPATH=.tools/yolox`), frontend production build (`tsc --noEmit` and Vite), 8 fixture/loopback Playwright E2E cases, 3 seven-class ONNX + Virtual Hardware Lab Playwright E2E cases, C++17 native policy compilation/execution, and Wokwi CLI `0.29.1` circuit lint (existing DevKitC v4 info notice).
+- **Skipped / Unexecuted** The 2 `battery.spec.ts` E2E cases were skipped because this run exercised the active seven-class ONNX export rather than the separate two-class battery-only export; connected Wokwi live telemetry and physical hardware remain unchanged from their prior recorded checkpoints.
 
 
 ## Automatic detector startup · 2026-11-28
