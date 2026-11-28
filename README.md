@@ -8,7 +8,15 @@ The operator console supports labeled test scenarios and image uploads. FastAPI 
 
 [Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) · Open the shared project and press **Start the simulation**. The ESP32 circuit runs independently of the dashboard.
 
-The V0.3 hardware development branch adds an opt-in [Connected Wokwi workflow](wokwi/PyroGate/README.md#connected-wokwi-development) for deterministic fixtures and simulator telemetry. The [connected run evidence](wokwi/PyroGate/evidence/connected-verification.md) records the public gateway failure that blocked live command delivery.
+## Current project status
+
+The repository history is consolidated on `main`, while each milestone remains tracked against its acceptance criteria:
+
+- **V0.1 — Published functional prototype (`v0.1.0`):** Complete and verified with labeled fixtures, FastAPI safety gate, SQLite ledger, browser Digital Twin, one-command startup (`.\start.ps1`), and standalone Wokwi ESP32 simulation.
+- **V0.2 — Experimental AI pipeline (incomplete):** Includes YOLOX-nano training/export scripts, ONNX inference integration, the frozen experimental two-class E2 model (`pyrogate-battery-alpha-e8-bf988d7f`), and the seven-class COCO importer. Dataset acquisition, seven-class training, and independent model validation remain incomplete. E2 measured 89.24% localization recall on the historical RecyBat24 test (50.67% cylindrical class recall), 0% localization across 42 independent CERBEA terminal-view cylinders, and 20/20 false quarantines on RealWaste negative packaging controls; it failed the prerelease gate.
+- **V0.3 — Connected hardware implementation (unverified live link):** Includes the authenticated fixture command broker, device-only HTTPS ingress, opt-in connected ESP32 transport, and **Connected Wokwi** dashboard panel. Live Wokwi gateway communication remains unverified because both PyroGate and Wokwi's reference sketch failed to open `wss://netwi.wokwi.com/`, leaving FastAPI with zero live ESP32 telemetry. See [the connected run evidence](wokwi/PyroGate/evidence/connected-verification.md) and [the Wokwi guide](wokwi/PyroGate/README.md#connected-wokwi-development).
+
+Releases `v0.2.0` and `v0.3.0` will not be tagged until their respective acceptance criteria genuinely pass.
 
 | Path | Contents |
 | --- | --- |
@@ -64,6 +72,6 @@ The [Wokwi guide](wokwi/PyroGate/README.md) covers eight manual scenarios, local
 
 ## Prototype limits
 
-V0.1 demonstrates sorting decisions through labeled fixtures. Image uploads are checked for valid format and sharpness, and the chute remains on hold without a detection. The local audit ledger chains events with SHA-256 and has no external anchor. Review and export tools and dashboard-to-Wokwi synchronization remain future work. This prototype supports inert demonstrations and requires separate verification before any physical or production safety use.
+V0.1 demonstrates sorting decisions through labeled fixtures (`v0.1.0`). When no verified ONNX model is loaded, sharp image uploads hold at 90° and record `MODEL_NOT_READY`. When the experimental two-class E2 model is loaded, it may quarantine or hold only and cannot authorize recycling; it remains gated due to 0% CERBEA external terminal localization and 20/20 RealWaste packaging false-positive quarantine. Connected Wokwi mode has passed local API, browser, C++ unit, and firmware compilation checks, but live ESP32-to-backend communication over `wss://netwi.wokwi.com/` remains unverified. The local audit ledger chains events with SHA-256 and has no external anchor. This prototype supports inert demonstrations and requires separate verification before any physical or production safety use.
 
 See the [prototype checkpoint](planning/PROTOTYPE_STATUS.md), [API contract](planning/API_SPECIFICATION.md), [safety policy](planning/SAFETY_AND_SECURITY.md), and [architecture decisions](planning/DECISION_LOG.md).

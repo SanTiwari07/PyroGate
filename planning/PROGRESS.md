@@ -1,8 +1,8 @@
 # Project Progress Dashboard — PyroGate
 
 **Last Updated:** 2026-11-28  
-**Current Phase:** Connected hardware development
-**Current Milestone:** `V0.3 hardware branch` · Live Wokwi verification blocked at the public gateway. [Evidence](../wokwi/PyroGate/evidence/connected-verification.md)
+**Current Phase:** Consolidated repository baseline (`main`)  
+**Current Milestone:** V0.1 (`v0.1.0`) published; V0.2 AI dataset/validation incomplete; V0.3 connected Wokwi live gateway unverified. [Evidence](../wokwi/PyroGate/evidence/connected-verification.md)
 
 ---
 

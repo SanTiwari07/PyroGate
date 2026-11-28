@@ -1,8 +1,16 @@
 # PyroGate prototype checkpoint
 
+## Consolidated repository baseline (`main`)
+
+**Date** 2026-11-28 · **Branch** `main` (consolidated from `codex/pyrogate-v0.1`, `codex/pyrogate-v0.2`, `codex/pyrogate-v0.3-hardware`)
+
+- **V0.1 (`v0.1.0`)**: Published functional prototype. Verified backend, frontend, SQLite WAL ledger, browser Digital Twin, `.\start.ps1`, and standalone Wokwi simulation.
+- **V0.2**: AI implementation available (YOLOX-nano training/ONNX export, frozen two-class E2 baseline, seven-class dataset importer), but seven-class dataset acquisition, training, and independent model validation remain incomplete. E2 remains unpublished and gated after failing external CERBEA terminal localization (0/42) and RealWaste packaging negative controls (20/20 quarantined).
+- **V0.3**: Connected hardware implementation available (authenticated broker, HTTPS ingress, connected ESP32 transport, dashboard telemetry panel), but actual Wokwi communication remains unverified (`wss://netwi.wokwi.com/` failure).
+
 ## V0.3 hardware development
 
-**Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.3-hardware` · **Base** `bda9850` (V0.2)
+**Date** 2026-11-28 · **Historical branch** `codex/pyrogate-v0.3-hardware` (merged into `main`) · **Base** `bda9850` (V0.2)
 
 - Implemented the authenticated fixture command broker, device-only HTTPS ingress, opt-in ESP32 Wi-Fi transport, and separate Connected Wokwi telemetry panel. [Runbook](../wokwi/PyroGate/README.md#connected-wokwi-development)
 - Passed 43 backend tests, eight browser tests across fixture and frozen E2 configurations, the frontend build, both ESP32 builds, native C++ controller tests, and Wokwi circuit lint. Reverified standalone serial routes and connected-mode watchdog, E-stop and explicit reset in Wokwi.
@@ -10,7 +18,7 @@
 
 ## V0.2 development
 
-**Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.2` · **Base** `264169f` (`v0.1.0`).
+**Date** 2026-11-28 · **Historical branch** `codex/pyrogate-v0.2` (merged into `main`) · **Base** `264169f` (`v0.1.0`).
 
 - Preserved the local sketch move. Both firmware source files are byte-identical to V0.1 and now live in `wokwi/PyroGate/sketch/`. The build compiles the sketch in place and writes the `.bin` and `.elf` expected by `wokwi.toml`.
 - ESP32 core 3.3.12 compiled successfully (337,871 bytes of flash and 24,744 bytes of static RAM). The C++17 policy test passed with warnings treated as errors. Wokwi CLI 0.29.1 lint passed with the existing DevKitC v4 informational note. The public simulator URL returned HTTP 200.
