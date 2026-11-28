@@ -1,112 +1,109 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, BatteryCharging, FlaskConical, Focus, ImageUp, PackageCheck, ScanLine, Shield } from 'lucide-react'
-import { decisions, label, percent, reason, source, type useInspection } from './inspection'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { ArrowRight, BatteryCharging, FlaskConical, Focus, ImageUp, PackageCheck, ScanLine } from 'lucide-react'
+import type { Inspection, ModelStatus } from './api'
+import { Link } from './navigation'
 
-const scenarios = [
-  { id: 'clean', name: 'Clean PET bottle', detail: 'Known recyclable', Icon: PackageCheck },
-  { id: 'hazard', name: 'Lithium-ion cell', detail: 'Known battery hazard', Icon: BatteryCharging },
-  { id: 'uncertain', name: 'Ambiguous power bank', detail: 'Uncertain detection', Icon: ScanLine },
-  { id: 'blur', name: 'Blurry frame', detail: 'Image quality failure', Icon: Focus },
+export const scenarios = [
+  { id: 'hazard', name: 'Lithium-ion cell', detail: 'See how a known battery hazard is diverted.', Icon: BatteryCharging },
+  { id: 'clean', name: 'Clean PET bottle', detail: 'See the recycling route with a clean diagnostic fixture.', Icon: PackageCheck },
+  { id: 'uncertain', name: 'Ambiguous power bank', detail: 'See how the policy treats uncertain detections.', Icon: ScanLine },
+  { id: 'blur', name: 'Blurry frame', detail: 'See how poor image quality keeps the chute on hold.', Icon: Focus },
 ]
 
-export function Intake({ connection, model, event, busy, error, inspect, wokwiToken, virtualBoot }: (
-  ReturnType<typeof useInspection> & { wokwiToken?: string; virtualBoot?: string }
-)) {
-  const [selection, setSelection] = useState('clean')
-  const [tab, setTab] = useState<'fixture' | 'upload'>('fixture')
-  const [file, setFile] = useState<File | null>(null)
-  const [submittedFile, setSubmittedFile] = useState<File | null>(null)
-  const [preview, setPreview] = useState('')
+export function useImageURL(file: File | null) {
+  const [url, setUrl] = useState('')
   useEffect(() => {
-    if (!file) { setPreview(''); return }
-    const url = URL.createObjectURL(file)
-    setPreview(url)
-    return () => URL.revokeObjectURL(url)
+    if (!file) { setUrl(''); return }
+    const next = URL.createObjectURL(file)
+    setUrl(next)
+    return () => URL.revokeObjectURL(next)
   }, [file])
-  const boxes = file && file === submittedFile && event?.source_mode === 'LIVE_AI_UPLOAD' ? event.detections ?? [] : []
-  const [decisionText, tone] = event ? decisions[event.decision] : ['Safe hold', 'hold']
-  const modelClasses = model?.supported_classes ?? []
-  const activeExperimentalClasses = (model?.deferred_classes ?? []).filter(name => modelClasses.includes(name))
+  return url
+}
 
-  return <section className="panel intake" aria-labelledby="intake-title">
-    <div className="panel-head"><div><span className="eyebrow"><ScanLine size={15} /> Intake</span>
-      <h2 id="intake-title">Object inspection</h2></div></div>
-    <div className="switch" role="group" aria-label="Inspection input">
-      <button type="button" aria-pressed={tab === 'fixture'} disabled={busy} onClick={() => setTab('fixture')}><FlaskConical size={15} /> Test scenarios</button>
-      <button type="button" aria-pressed={tab === 'upload'} disabled={busy} onClick={() => setTab('upload')}><ImageUp size={15} /> Upload image</button>
-    </div>
-    {tab === 'fixture' ? <fieldset disabled={busy} className="scenarios">
-      <legend className="sr-only">Select a test scenario</legend>
-      {scenarios.map(({ id, name, detail, Icon }) => <label key={id} className="scenario">
-        <input type="radio" name="scenario" value={id} checked={selection === id} onChange={() => setSelection(id)} />
-        <Icon size={19}/><span><strong>{name}</strong><small>{detail}</small></span>
-      </label>)}
-    </fieldset> : <div className="upload">
-      {preview && <div className="preview-frame">
-        <img className="preview" src={preview} alt="Selected inspection image" />
-        {boxes.length > 0 && <svg className="detection-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {boxes.map(({ bbox }, index) => bbox && <rect key={index} x={bbox[0] * 100} y={bbox[1] * 100}
-            width={(bbox[2] - bbox[0]) * 100} height={(bbox[3] - bbox[1]) * 100} vectorEffect="non-scaling-stroke" />)}
-        </svg>}
-      </div>}
-      {boxes.length > 0 && <ol className="detection-labels" aria-label="Model detections">
-        {boxes.map((box, index) => <li key={index}>{label(box.label)} · {percent(box.conf)}</li>)}
-      </ol>}
-      <label className="file-label">Image file<input type="file" accept=".jpg,.jpeg,.png,.webp" disabled={busy}
-        onChange={e => setFile(e.target.files?.[0] ?? null)} /></label>
-      <small>JPEG, PNG, or WebP · 5 MiB max. {model?.onnx_ready ? 'Local inference available.' :
-        connection === 'online' ? 'Image checks are available. Use Test scenarios to demonstrate routing without a model.' :
-        'Detector status will appear when the backend connects.'}</small>
-      {model && <div className="model-scope">
-        <strong>{model.onnx_ready
-          ? model.model_mode === 'seven_class' ? 'Experimental seven-class detector' : 'Experimental battery detector'
-          : 'No local detector loaded'}</strong>
-        {model.model_version && <p className="mono">{model.model_version}</p>}
-        {model.mvp_classes?.length ? <p>Focused MVP classes · {model.mvp_classes.map(label).join(', ')}</p> : null}
-        {modelClasses.length > 0 && <p>Active model outputs · {modelClasses.map(label).join(', ')}</p>}
-        {activeExperimentalClasses.length > 0
-          ? <p>Experimental outputs · {activeExperimentalClasses.map(label).join(', ')}</p>
-          : model.deferred_classes?.length ? <p>Deferred classes · {model.deferred_classes.map(label).join(', ')}</p> : null}
-        <p>Recycling is disabled for uploads. Use a diagnostic fixture to demonstrate recycling. Unsupported hazards can be missed or mistaken for cans.</p>
-        {model.model_version === 'pyrogate-seven-e3-7445578a' && <details>
-          <summary>Evaluation and limitations</summary>
-          <p>On the 796-image historical internal holdout, hazard recall was 87.78% and CPU P95 was 22.80 ms.
-            Vape recall was 15.79% and powerbank recall was 20.00%.</p>
-          <p>Some specimens and capture sessions could only be inferred. PET material identity and performance on real mixed hazard and recycling scenes remain unverified.</p>
-        </details>}
-      </div>}
-    </div>}
-    <button className="primary submit" onClick={() => {
-      const input = tab === 'fixture' ? selection : file
-      if (input) {
-        setSubmittedFile(typeof input === 'string' ? null : input)
-        void inspect(input)
-      }
-    }} disabled={connection !== 'online' || busy || (tab === 'upload' && !file)}>
-      {busy ? 'Inspecting…' : tab === 'fixture' ? 'Run test scenario' : 'Inspect image'} <ArrowRight size={17}/>
-    </button>
-    {(tab === 'upload' && wokwiToken || virtualBoot) && <button className="primary submit"
-      disabled={connection !== 'online' || busy || (tab === 'upload' && !file)}
-      onClick={() => {
-        const input = tab === 'fixture' ? selection : file
-        if (!input) return
-        setSubmittedFile(typeof input === 'string' ? null : input)
-        void inspect(input, { wokwiToken, virtualBoot })
-      }}>
-      {virtualBoot ? (tab === 'fixture' ? 'Run fixture in Virtual Lab' : 'Inspect and send to Virtual Lab') :
-        'Inspect and send to Wokwi'} <ArrowRight size={17}/>
-    </button>}
-    {error && <p className="error" role="alert">{error}</p>}
-    <div className={'decision ' + tone} aria-live="polite" data-testid="decision">
-      <div className="decision-top"><span className="eyebrow"><Shield size={14}/> Safety decision</span>
-        <span className="mono">{event?.cmd ?? 'H'} · {event?.servo_deg ?? 90}°</span></div>
-      <strong>{decisionText}</strong>
-      <p>{event ? reason(event.reason) : busy ? 'Waiting for the backend decision.' : 'Awaiting an inspection.'}</p>
-      {event && <div className="decision-data">
-        <span><small>Object</small>{label(event.top_class)}</span><span><small>Confidence</small>{percent(event.top_conf)}</span>
-        <span><small>Source</small>{source(event)}</span>
-        {event.inference_ms != null && <span><small>Inference</small>{event.inference_ms} ms</span>}
-      </div>}
+export function InspectionImage({ file, event }: { file: File | null; event?: Inspection }) {
+  const url = useImageURL(file)
+  if (!url) return null
+  return <div className="preview-frame">
+    <img className="preview" src={url} alt={event ? 'Inspected image with detected regions' : 'Selected inspection image'}/>
+    {event?.detections?.some(item => item.bbox) && <svg className="detection-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {event.detections.map(({ bbox }, index) => bbox && <rect key={index} x={bbox[0] * 100} y={bbox[1] * 100}
+        width={(bbox[2] - bbox[0]) * 100} height={(bbox[3] - bbox[1]) * 100} vectorEffect="non-scaling-stroke"/>)}
+    </svg>}
+  </div>
+}
+
+export function GetStarted({ model }: { model: ModelStatus | null }) {
+  return <section className="page-body">
+    <div className="page-heading"><p className="eyebrow">Guided inspection</p><h1>Choose how to inspect</h1>
+      <p>Follow one item from image analysis to a sorting decision and a final report.</p></div>
+    <div className="choice-grid">
+      <Link href="/inspect/upload" className="choice"><ImageUp size={26}/><h2>Upload an image</h2>
+        <p>Look for visible hazards in your own waste image using the local experimental detector.</p>
+        <span>{model?.onnx_ready ? 'Local detector ready' : model ? model.model_status_reason ?? 'Local detector unavailable' : 'Checking local detector'}</span><ArrowRight size={19}/></Link>
+      <Link href="/inspect/scenario" className="choice"><FlaskConical size={26}/><h2>Run a test scenario</h2>
+        <p>Use a preset example to see how PyroGate routes a potential hazard, a recyclable, or an unclear input.</p>
+        <span>Diagnostic fixtures</span><ArrowRight size={19}/></Link>
     </div>
   </section>
+}
+
+export function Intake({ upload, model, online, file, setFile, selection, setSelection, busy, error, inspect }: {
+  upload: boolean; model: ModelStatus | null; online: boolean; file: File | null; setFile: (file: File | null) => void
+  selection: string; setSelection: (value: string) => void; busy: boolean; error: string; inspect: (input: File | string) => void
+}) {
+  const picker = useRef<HTMLInputElement>(null)
+  const [validation, setValidation] = useState('')
+  const [dragging, setDragging] = useState(false)
+  function choose(next?: File) {
+    if (!next || busy) return
+    const problem = !/\.(jpe?g|png|webp)$/i.test(next.name) ? 'Choose a JPEG, PNG, or WebP image.'
+      : next.size > 5 * 1024 * 1024 ? 'The image exceeds 5 MiB.' : !next.size ? 'Select a non-empty image.' : ''
+    setValidation(problem)
+    if (problem) { setFile(null); if (picker.current) picker.current.value = ''; return }
+    setFile(next)
+  }
+  function submit(event: FormEvent) {
+    event.preventDefault()
+    const input = upload ? file : selection
+    if (input && !busy && online) inspect(input)
+  }
+  return <>
+    <div className="page-heading"><p className="eyebrow">{upload ? 'Live image inspection' : 'Diagnostic simulation'}</p>
+      <h1>{upload ? 'Upload an image' : 'Run a test scenario'}</h1>
+      <p>{upload ? 'Choose a clear photo of the object you want to inspect.' : 'Choose a preset input to see how the safety policy responds.'}</p>
+    </div>
+    <form className="panel input-panel" onSubmit={submit}>
+      {upload ? <>
+        {model && !model.onnx_ready && <p className="notice" role="status">{model.model_status_reason ?? 'The local detector is unavailable.'} Valid images can demonstrate safe hold. <Link href="/inspect/scenario">Run a diagnostic scenario</Link></p>}
+        <div className={'dropzone' + (dragging ? ' dragging' : '')} onDragOver={event => { event.preventDefault(); setDragging(true) }}
+          onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); choose(event.dataTransfer.files[0]) }}>
+          {file ? <InspectionImage file={file}/> : <ImageUp size={32}/>}
+          <strong>{file?.name ?? 'Drop an image here'}</strong>
+          <label className="secondary file-picker">{file ? 'Replace image' : 'Choose image'}
+            <input ref={picker} className="sr-only" type="file" aria-label="Image file" accept=".jpg,.jpeg,.png,.webp" disabled={busy}
+              onChange={event => choose(event.target.files?.[0])}/>
+          </label>
+          <small>JPEG, PNG, or WebP · up to 5 MiB and 4096 px per edge</small>
+        </div>
+        {file && <button type="button" className="text-link clear" disabled={busy} onClick={() => {
+          setFile(null); setValidation(''); if (picker.current) picker.current.value = ''
+        }}>Clear image</button>}
+        {validation && <p className="error" role="alert">{validation}</p>}
+      </> : <fieldset disabled={busy} className="scenarios">
+        <legend className="sr-only">Select a test scenario</legend>
+        {scenarios.map(({ id, name, detail, Icon }) => <label key={id} className="scenario">
+          <input type="radio" name="scenario" value={id} checked={selection === id} onChange={() => setSelection(id)}/>
+          <Icon size={23}/><span><strong>{name}</strong><small>{detail}</small></span>
+        </label>)}
+      </fieldset>}
+      {error && <p className="error" role="alert">{error}</p>}
+      <div className="actions input-actions"><Link href="/get-started" className="secondary">Change method</Link>
+        <button className="primary" disabled={!online || busy || (upload && !file)}>
+          {busy ? (upload ? 'Analyzing image…' : 'Running scenario…') : upload ? 'Inspect image' : 'Run test scenario'} <ArrowRight size={17}/>
+        </button>
+      </div>
+      {busy && <p role="status" className="muted">Waiting for the local inspection service.</p>}
+    </form>
+  </>
 }

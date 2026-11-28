@@ -1,5 +1,15 @@
 # Architecture Decision Records (DECISION_LOG) — PyroGate
 
+## ADR-020 · Guided inspection and durable controller receipts
+
+- **Accepted** · 2026-11-28. Present detection, safety decision, sorting and report as separate steps. Save the inspection before enabling an explicit sorting action.
+- Add read-only inspection detail and a sorting endpoint that retrieves the immutable event and sends its permitted command through the existing controller. Upload recycling and simulated thermal dispatch remain outside the guided profile.
+- Prefer fresh authenticated Wokwi telemetry when the operator credential is configured and the controller is ready. The Virtual Hardware Lab owns the local simulation. A locally active lab must be ended before connected dispatch.
+- Persist one execution per inspection and controller mode. Permit an explicitly requested separate virtual run after a connected lease and maximum dwell end if the original command remains unconfirmed. Match receipts by command identifier, controller boot and sequence. Refresh and history reads issue no commands.
+- Store controller receipts separately from the existing hash-linked inspection payload. Preserve legacy inspection, transport, export and firmware behavior. [API contract](API_SPECIFICATION.md#9-guided-inspection)
+
+
+
 All major architectural choices and resolutions of contradictions found in `PyroGate.pdf` are formally recorded here.
 
 ## ADR-019 · Focused three-class demonstration and qualification

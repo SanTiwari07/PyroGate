@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Cpu, Radio, Volume2 } from 'lucide-react'
-import { request } from './api'
+import { APIError, request } from './api'
 import { ChuteSchematic, chuteRoute } from './DigitalTwin'
 import { label } from './inspection'
 
@@ -31,8 +31,9 @@ function control(bootId: string, action: string, distance?: number | null) {
   })
 }
 
-export function VirtualHardwareLab({ bootId, onOpen, onClose, onBusyChange }: {
-  bootId: string | null; onOpen: (id: string) => void; onClose: () => Promise<void>; onBusyChange: (busy: boolean) => void
+export function VirtualHardwareLab({ bootId, onOpen, onClose, onMissing, onBusyChange, compact = false, inspectionId }: {
+  bootId: string | null; onOpen: (id: string) => void; onClose: () => Promise<void>; onMissing: (id: string) => void;
+  onBusyChange: (busy: boolean) => void; compact?: boolean; inspectionId?: string
 }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [distance, setDistance] = useState(30)
@@ -45,22 +46,29 @@ export function VirtualHardwareLab({ bootId, onOpen, onClose, onBusyChange }: {
     if (!bootId) return
     const currentBoot = bootId
     let active = true
+    let snapshotReady = false
     let timer: ReturnType<typeof setTimeout>
     async function tick() {
       if (!sending.current) {
         const id = ++version.current
         try {
           const next = await control(currentBoot, 'heartbeat')
-          if (active && id === version.current) setSnapshot(next)
-        } catch {
-          if (active && id === version.current) setSnapshot(null)
+          if (active && id === version.current) {
+            setSnapshot(next)
+            if (!snapshotReady && next.distance_cm != null) { setDistance(next.distance_cm); snapshotReady = true }
+          }
+        } catch (failure) {
+          if (active && id === version.current) {
+            setSnapshot(null)
+            if (failure instanceof APIError && failure.status === 409) onMissing(currentBoot)
+          }
         }
       }
       if (active) timer = setTimeout(tick, 350)
     }
     void tick()
     return () => { active = false; clearTimeout(timer) }
-  }, [bootId])
+  }, [bootId, onMissing])
 
   async function send(action: string, value?: number | null) {
     if (sending.current) return
@@ -105,7 +113,9 @@ export function VirtualHardwareLab({ bootId, onOpen, onClose, onBusyChange }: {
       <button className="primary" disabled={busy} onClick={() => void send('start')}>Start Virtual Lab</button>
     </div> : <div className="virtual-workspace">
       <div>
-        <ChuteSchematic angle={angle} virtual objectId={snapshot?.object_present ? command?.command_id ?? bootId : undefined}/>
+        {inspectionId && command && command.event_id !== inspectionId && <p className="muted">Live lab state from a different inspection.</p>}
+        <ChuteSchematic angle={angle} virtual objectId={snapshot?.object_present && (!inspectionId || command?.event_id === inspectionId)
+          ? command?.command_id ?? bootId : undefined}/>
         <div className="twin-readout">
           <span className={'pill ' + tone}><i/>{route} compartment</span>
           <div><span className="eyebrow">Virtual servo</span><strong className="mono" data-testid="virtual-servo">{angle}°</strong></div>
@@ -123,6 +133,12 @@ export function VirtualHardwareLab({ bootId, onOpen, onClose, onBusyChange }: {
         </div>
       </div>
       <div className="virtual-controls">
+        {compact && <div className="virtual-buttons">
+          <button className="stop-button" disabled={busy} onClick={() => void send(snapshot?.estop_pressed ? 'release' : 'press')}>
+            {snapshot?.estop_pressed ? 'Release E-stop' : 'Press E-stop'}</button>
+          <button disabled={busy || !snapshot?.estop_active || snapshot.estop_pressed} onClick={() => void send('reset')}>Reset latch</button>
+        </div>}
+        <details open={!compact}><summary>Controller details and controls</summary>
         <dl className="device-data">
           <div><dt>Telemetry source</dt><dd>Local simulation</dd></div>
           <div><dt>Emergency stop</dt><dd>{snapshot ? snapshot.estop_active ? 'Latched' : 'Clear' : '—'}</dd></div>
@@ -144,20 +160,21 @@ export function VirtualHardwareLab({ bootId, onOpen, onClose, onBusyChange }: {
           <small>Object presence requires a valid echo below 15 cm.</small>
         </form>
         <div className="virtual-buttons">
-          <button className="stop-button" disabled={busy} onClick={() => void send(snapshot?.estop_pressed ? 'release' : 'press')}>
+          {!compact && <button className="stop-button" disabled={busy} onClick={() => void send(snapshot?.estop_pressed ? 'release' : 'press')}>
             {snapshot?.estop_pressed ? 'Release E-stop' : 'Press E-stop'}
-          </button>
-          <button disabled={busy || !snapshot?.estop_active || snapshot.estop_pressed} onClick={() => void send('reset')}>Reset latch</button>
+          </button>}
+          {!compact && <button disabled={busy || !snapshot?.estop_active || snapshot.estop_pressed} onClick={() => void send('reset')}>Reset latch</button>}
           <button disabled={busy} onClick={() => void send(snapshot?.connected ? 'disconnect' : 'connect')}>
             {snapshot?.connected ? 'Disconnect virtual link' : 'Reconnect virtual link'}
           </button>
           <button disabled={busy} onClick={() => void send('close')}>End lab session</button>
         </div>
-        <div className="virtual-log" aria-label="Virtual serial log">
-          <h3>Virtual serial log</h3>
+        </details>
+        <details className="virtual-log" aria-label="Virtual serial log" open={!compact}>
+          <summary>Virtual serial log</summary>
           <ol>{snapshot?.log.map(({ ms, event }, index) =>
             <li key={ms + '-' + index}><time>{(ms / 1000).toFixed(2)} s</time> {event}</li>)}</ol>
-        </div>
+        </details>
       </div>
     </div>}
     {error && <p className="error" role="alert">{error}</p>}

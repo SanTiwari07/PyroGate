@@ -2,18 +2,18 @@ import logging
 import os
 import sqlite3
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
-from typing import Annotated
-from uuid import uuid4
+from typing import Annotated, Literal
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, File, Form, Header, Query, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from PIL import Image
-from pydantic import BaseModel, ConfigDict, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 from starlette.exceptions import HTTPException
 
 from .services.detector import Detector, ModelUnavailable, UnavailableDetector
@@ -21,7 +21,7 @@ from .services.device import DEVICE_ID, DeviceBroker, device_routes
 from .services.image_quality import MAX_BYTES, decode
 from .services.onnx_detector import OnnxBatteryDetector
 from .services.ledger import Ledger
-from .services.safety_gate import Decision, Detection, Source, evaluate, hold
+from .services.safety_gate import Decision, Detection, Outcome, Source, evaluate, hold
 from .services.scenarios import SCENARIOS, ScenarioName
 from .services.virtual_lab import VirtualInput, VirtualLab
 from .services.yolox import DEFERRED_CLASSES, MVP_CLASSES
@@ -43,6 +43,13 @@ class ScenarioRequest(BaseModel):
 
 class DeviceScenarioRequest(ScenarioRequest):
     device_id: str
+
+
+class SortingRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["automatic", "connected", "virtual"] = "automatic"
+    virtual_boot: Annotated[str, Field(pattern=r"^[0-9a-f]{32}$")] | None = None
+    separate_simulation: bool = False
 
 
 def timestamp() -> str:
@@ -95,19 +102,21 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
     default_path = Path(__file__).resolve().parents[1] / "data" / "pyrogate.sqlite3"
     ledger = Ledger(Path(db_path or os.getenv("PYROGATE_DB_PATH") or default_path).resolve())
     detector = detector if detector is not None else UnavailableDetector()
-    broker = DeviceBroker()
+    broker = DeviceBroker(ledger.acknowledge_execution)
     virtual = VirtualLab(ledger.append_virtual_event)
     dispatch_lock = Lock()
+    model_status_reason = "No local model directory is configured."
 
     @asynccontextmanager
     async def lifespan(_app):
-        nonlocal detector
+        nonlocal detector, model_status_reason
         ledger.initialize()
         model_dir = os.getenv("PYROGATE_MODEL_DIR")
         if isinstance(detector, UnavailableDetector) and model_dir:
             try:
                 detector = OnnxBatteryDetector(Path(model_dir))
             except Exception:
+                model_status_reason = "The local model could not be loaded. Check the graph and metadata."
                 log.exception("Experimental ONNX model could not be loaded")
         yield
 
@@ -145,6 +154,7 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
         return JSONResponse({
             "status": "ok" if db_ready and onnx_ready else "degraded",
             "onnx_ready": onnx_ready, "db_ready": db_ready, "model_version": detector.version,
+            "model_status_reason": None if onnx_ready else model_status_reason,
             "model_mode": getattr(detector, "mode", None),
             "live_recycle_authorized": False,
             "supported_classes": getattr(detector, "supported_classes", ()),
@@ -338,8 +348,86 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
     @app.get("/api/v1/events")
     def events(limit: Annotated[int, Query(ge=1, le=100)] = 20,
                offset: Annotated[int, Query(ge=0, le=2**63 - 1)] = 0,
-               decision: Decision | None = None):
-        return ledger.recent(limit, offset, decision)
+               decision: Decision | None = None, include_executions: bool = False):
+        return ledger.recent(limit, offset, decision, include_executions=include_executions)
+
+    def saved_inspection(event_id):
+        event = ledger.inspection(event_id)
+        if event is None:
+            raise HTTPException(404, "Inspection not found.")
+        return event
+
+    @app.get("/api/v1/events/{event_id}")
+    def inspection_detail(event_id: UUID):
+        key = str(event_id)
+        event = saved_inspection(key)
+        return {"inspection": event, "executions": ledger.executions(key)}
+
+    @app.post("/api/v1/events/{event_id}/sorting")
+    def execute_sorting(
+        event_id: UUID, selection: SortingRequest,
+        token: Annotated[str | None, Header(alias="X-Operator-Token", max_length=128)] = None,
+    ):
+        key = str(event_id)
+        with dispatch_lock:
+            event = saved_inspection(key)
+            executions = ledger.executions(key)
+            if event.get("command_id"):
+                raise HTTPException(409, "This inspection already has a controller command.")
+            if selection.separate_simulation:
+                if selection.mode != "virtual" or not executions or executions[0]["hardware_mode"] != "WOKWI_SIMULATION":
+                    raise HTTPException(409, "A separate simulation requires a previous connected execution.")
+                connected = executions[0]
+                if len(executions) > 1:
+                    return executions
+                eligible_at = datetime.fromisoformat(connected["expires_at_utc"]) + timedelta(seconds=2.5)
+                if connected["receipt"] or datetime.now(timezone.utc) < eligible_at:
+                    raise HTTPException(409, "Wait for the unconfirmed command to expire and the controller dwell to end.")
+            elif executions:
+                return executions
+
+            source = event["source_mode"]
+            if source != "SAMPLE_PRESET" and (
+                source != "LIVE_AI_UPLOAD" or event["cmd"] == "R" or event.get("thermal_delta_c")
+                or event.get("is_simulated_thermal") or event["cmd"] == "Q" and (
+                    event.get("inference_ms") is None or event.get("model_mode") not in {"seven_class", "experimental_battery"}
+                )
+            ):
+                raise HTTPException(409, "This inspection is outside the supported controller profile.")
+            outcome = Outcome(event["decision"], event["cmd"], event["servo_deg"], event["reason"])
+
+            def record_execution(seq, hardware):
+                receipt = hardware.pop("receipt", None)
+                execution = {**hardware, "event_id": key, "command_seq": seq, "target_servo_deg": outcome.servo_deg,
+                             "created_at_utc": timestamp()}
+                ledger.append_execution(execution, receipt)
+                return execution
+
+            status = broker.status()
+            telemetry = status["telemetry"]
+            command = status["command"]
+            ready = (status["connection"] == "connected" and telemetry and not telemetry.estop_active
+                     and telemetry.watchdog_ok and telemetry.distance_cm is not None
+                     and (outcome.cmd != "R" or telemetry.distance_cm < 15)
+                     and (not command or command["delivery"] == "expired"))
+            connected = selection.mode == "connected" or (
+                selection.mode == "automatic" and token and ready and not virtual.active()
+            )
+            if connected:
+                broker.authorize(token, operator=True)
+                require_wokwi_mode()
+                session = broker.begin_upload()
+                broker.enqueue(outcome, record_execution, source=source, upload=session, guided=True)
+            else:
+                boot = selection.virtual_boot
+                if not boot:
+                    broker.park()
+                    if selection.separate_simulation and ledger.executions(key)[0]["receipt"]:
+                        raise HTTPException(409, "The connected controller has acknowledged this inspection.")
+                    boot = virtual.start()["boot_id"]
+                    virtual.control(boot, VirtualInput(action="distance", distance_cm=10.0))
+                virtual.dispatch(boot, outcome, record_execution, source=source, guided=True)
+            return ledger.executions(key)
 
     @app.get("/api/v1/metrics")
     def metrics():

@@ -1,84 +1,85 @@
 import { expect, test } from '@playwright/test'
+import { scenario, start } from './journey'
 
-test('links directly to the public Wokwi simulator', async ({ page }) => {
+test('presents the landing page and links to the standalone Wokwi circuit', async ({ page }) => {
   await page.goto('/')
-  const launch = page.getByRole('link', { name: 'Launch ESP32 Hardware Simulation' })
+  await expect(page.getByRole('heading', { name: 'Catch battery hazards before the crush.' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Hold 90/ })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: /Recycle 180/ }).click()
+  await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '180')
+  await page.getByRole('link', { name: 'How It Works' }).click()
+  await expect(page.getByRole('heading', { name: 'A battery can look like ordinary waste.' })).toBeInViewport()
+  await page.getByRole('link', { name: 'Technology', exact: true }).click()
+  await page.getByRole('link', { name: /Hardware lab Explore/ }).click()
+  const launch = page.getByRole('link', { name: 'Open standalone Wokwi' })
   await expect(launch).toHaveAttribute('href', 'https://wokwi.com/projects/481904698586963969')
   await expect(launch).toHaveAttribute('target', '_blank')
 })
 
-test('routes fixtures through FastAPI and updates the ledger', async ({ page }) => {
+test('routes named fixtures through FastAPI and retrieves every saved decision', async ({ page, request }) => {
   const runtimeErrors: string[] = []
   page.on('pageerror', error => runtimeErrors.push(error.message))
-  await page.goto('/')
-  await expect(page.getByText('Backend online')).toBeVisible()
-  await expect(page.getByText('Model unavailable')).toBeVisible()
-  const run = page.getByRole('button', { name: 'Run test scenario' })
-  const chute = page.getByTestId('chute')
-  for (const [name, angle, decision] of [
-    ['Clean PET bottle', '180', 'Recycle permitted'],
-    ['Lithium-ion cell', '0', 'Quarantine'],
-    ['Ambiguous power bank', '0', 'Quarantine'],
-    ['Blurry frame', '90', 'Safe hold'],
+  for (const [name, angle, decision, reason] of [
+    ['Clean PET bottle', '180', 'Recycle permitted', 'VERIFIED_CLEAN'],
+    ['Lithium-ion cell', '0', 'Quarantine', 'HAZARD:li_ion_cell'],
+    ['Ambiguous power bank', '0', 'Quarantine', 'UNCERTAIN_FAIL_SAFE'],
+    ['Blurry frame', '90', 'Safe hold', 'BLUR_QUALITY_FAIL'],
   ]) {
-    await page.getByRole('radio', { name: new RegExp(name) }).check()
-    await run.click()
-    await expect(chute).toHaveAttribute('data-angle', angle)
-    await expect(page.getByTestId('decision').getByText(decision, { exact: true })).toBeVisible()
+    await scenario(page, new RegExp(name))
+    await expect(page.getByText('Diagnostic fixture', { exact: true })).toBeVisible()
+    await page.getByRole('link', { name: 'See safety decision' }).click()
+    await expect(page.getByTestId('decision')).toContainText(decision)
+    await expect(page.getByTestId('decision')).toContainText(angle + '°')
+    const eventId = page.url().split('/').at(-2)
+    const saved = await (await request.get('/api/v1/events/' + eventId)).json()
+    expect(saved.inspection.reason).toBe(reason)
+    expect(saved.executions).toEqual([])
   }
-  await expect(page.getByRole('row').nth(1)).toContainText('Frame sharpness')
-  await expect(page.getByRole('row').nth(2)).toContainText('An uncertain detection')
-  await expect(page.getByRole('row').nth(3)).toContainText('Battery hazard')
   expect(runtimeErrors).toEqual([])
 })
 
-test('handles upload, invalid payload, and narrow viewport', async ({ page, request }) => {
+test('handles a missing model, invalid payload, and narrow layouts', async ({ page, request }) => {
+  const health = await (await request.get('/livez')).json()
+  test.skip(health.onnx_ready, 'Use the fixture-only backend for the missing-model case.')
   await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Operator console' })).toBeVisible()
-  await page.getByRole('button', { name: 'Upload image' }).click()
+  await start(page, 'image')
   const png = await page.evaluate(() => {
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = 64
-    const context = canvas.getContext('2d')!
-    context.fillStyle = 'white'
-    context.fillRect(0, 0, 64, 64)
-    context.fillStyle = 'black'
-    context.fillRect(20, 20, 24, 24)
+    const ctx = canvas.getContext('2d')!
+    ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 64, 64)
+    ctx.fillStyle = 'black'; ctx.fillRect(20, 20, 24, 24)
     return canvas.toDataURL().split(',')[1]
   })
   const input = page.getByLabel('Image file')
   await input.setInputFiles({ name: 'sharp.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') })
   await expect(page.getByAltText('Selected inspection image')).toBeVisible()
   await page.getByRole('button', { name: 'Inspect image' }).click()
+  await page.getByRole('link', { name: 'See safety decision' }).click()
   await expect(page.getByTestId('decision')).toContainText('The detector is unavailable')
-  await expect(page.getByRole('row').nth(1)).toContainText('Image upload')
+  await page.getByRole('link', { name: 'Input' }).click()
   await input.setInputFiles({ name: 'invalid.png', mimeType: 'image/png', buffer: Buffer.from('invalid') })
   await page.getByRole('button', { name: 'Inspect image' }).click()
   await expect(page.getByRole('alert')).toContainText('Use a valid single')
-  await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '90')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   expect((await request.post('/api/v1/scenarios', { data: { scenario: 'unknown' } })).status()).toBe(422)
 })
 
-test('a lost connection clears recycle and recovery holds until a new decision', async ({ page }) => {
-  await page.goto('/')
+test('blocks new actions during connection loss and restores input after recovery', async ({ page }) => {
+  await start(page, 'scenario')
   const run = page.getByRole('button', { name: 'Run test scenario' })
-  await run.click()
-  await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '180')
+  await expect(run).toBeEnabled()
   await page.route('**/livez', route => route.abort('connectionrefused'))
-  await expect(page.getByText('Backend disconnected.', { exact: false })).toBeVisible()
-  await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '90')
+  await expect(page.getByText('Local backend disconnected.', { exact: false })).toBeVisible()
   await expect(run).toBeDisabled()
   await page.unroute('**/livez')
   await expect(run).toBeEnabled()
-  await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '90')
   await run.click()
-  await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '180')
+  await expect(page.getByRole('heading', { name: 'Inspection analysis' })).toBeVisible()
 })
 
-test('shows pending state and fails closed on inconsistent command', async ({ page }) => {
-  await page.goto('/')
+test('shows pending state and rejects an inconsistent actuator response', async ({ page }) => {
+  await start(page, 'scenario')
   let release!: () => void
   const gate = new Promise<void>(resolve => { release = resolve })
   await page.route('**/api/v1/scenarios', async route => {
@@ -87,11 +88,9 @@ test('shows pending state and fails closed on inconsistent command', async ({ pa
   })
   try {
     await page.getByRole('button', { name: 'Run test scenario' }).click()
-    await expect(page.getByRole('button', { name: 'Inspecting…' })).toBeDisabled()
-    await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '90')
-  } finally {
-    release()
-  }
+    await expect(page.getByRole('button', { name: 'Running scenario…' })).toBeDisabled()
+    await expect(page.getByTestId('virtual-chute')).toHaveCount(0)
+  } finally { release() }
   await expect(page.getByRole('alert')).toContainText('invalid actuator response')
-  await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '90')
+  await expect(page).toHaveURL(/\/inspect\/scenario$/)
 })

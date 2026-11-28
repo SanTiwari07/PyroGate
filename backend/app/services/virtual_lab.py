@@ -200,7 +200,7 @@ class VirtualLab:
                 raise HTTPException(409, "Reconnect the virtual controller before sending a command.")
             return now, self.generation
 
-    def dispatch(self, boot_id, outcome: Outcome, record, *, source, started=None):
+    def dispatch(self, boot_id, outcome: Outcome, record, *, source, started=None, guided=False):
         with self.lock:
             self.require_boot(boot_id)
             now = self.clock()
@@ -217,9 +217,17 @@ class VirtualLab:
             command_id = uuid4().hex
             policy = copy(self.policy)
             result = policy.apply(outcome, seq, now, 0, TTL_MS, self.distance is not None, self.object_present)
+            receipt = {
+                "command_id": command_id, "seq": seq, "result": result,
+                "servo_deg": {"ALLOW_RECYCLE": 180, "DIVERT_QUARANTINE": 0}.get(policy.state, 90),
+                "safety_state": policy.state, "distance_cm": self.distance,
+                "estop_active": policy.state == "EMERGENCY_STOP", "watchdog_ok": policy.state != "COMM_FAULT_SAFE",
+                "received_at_utc": utc(datetime.now(timezone.utc)),
+            } if guided else None
             event = record(seq, {
                 "hardware_mode": SOURCE_MODE, "controller_boot_id": boot_id,
                 "command_id": command_id, "controller_result": result,
+                **({"receipt": receipt} if guided else {}),
             })
             self.policy = policy
             self.next_sequence = seq

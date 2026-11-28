@@ -20,7 +20,7 @@ test('renders device snapshots independently of fixture decisions and the digita
       servo_deg: 0, cmd: 'Q', reason: 'HAZARD:li_ion_cell',
     } })
   })
-  await page.goto('/')
+  await page.goto('/technology/hardware')
   const panel = page.getByRole('region', { name: 'Connected Wokwi' })
   const send = panel.getByRole('button', { name: 'Send fixture to Wokwi' })
   await expect(panel.getByText('Disconnected', { exact: true })).toBeVisible()
@@ -38,7 +38,7 @@ test('renders device snapshots independently of fixture decisions and the digita
   acknowledgement = { seq: 17, result: 'ACCEPTED', received_at_utc: time }
   await expect(panel.getByTestId('reported-servo')).toHaveText('0°')
   await expect(panel.getByTestId('device-ack')).toContainText('accepted')
-  await expect(page.getByTestId('chute')).toHaveAttribute('data-angle', '90')
+  await expect(page.getByTestId('virtual-chute')).toHaveCount(0)
   connection = 'disconnected'
   await expect(panel.getByText('Last received values. The simulator is disconnected.')).toBeVisible()
   await expect(send).toBeDisabled()

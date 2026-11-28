@@ -1,5 +1,15 @@
 # System Architecture — PyroGate
 
+## V0.5 guided inspection
+
+FastAPI validates the input, runs the local detector when applicable, applies the deterministic policy, and saves the inspection in SQLite. React uses the inspection ID to load the analysis, decision, sorting stage and report independently. Only the explicit sorting action writes a controller execution. The original decision and the execution share an inspection ID.
+
+Automatic mode prefers the authenticated Wokwi broker when telemetry, sensor state, operator credential and the command slot are ready. A running virtual session reserves the local controller mode until explicitly closed. The virtual controller owns its own boot, state, sensor and receipt. The same inspection cannot silently switch controllers after dispatch. A separate local run requires the connected command to remain unconfirmed after its lease and dwell.
+
+The execution row records mode, boot, command ID, sequence and target. Its receipt contains the reported angle when the matched acknowledgement arrived. Web navigation reads those records. The existing firmware transport, simulation policy and hash-chained inspection payload remain independent of browser state. [API contract](API_SPECIFICATION.md#9-guided-inspection)
+
+
+
 ## 1. High-Level System Design
 
 PyroGate enforces strict architectural isolation between **probabilistic computer-vision perception** and **deterministic safety actuation**. No neural network prediction ever directly triggers a GPIO pin or servo angle; instead, all detections pass through a deterministic Python safety state machine, an append-style SHA-256 event ledger, and a time-bounded hardware command contract consumed by either the Browser Digital Twin, the public Wokwi ESP32 simulation, or an optional physical ESP32/Arduino Uno rig.

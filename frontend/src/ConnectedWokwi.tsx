@@ -3,7 +3,7 @@ import { Cpu } from 'lucide-react'
 import { request, validateActuation, type Decision, type Inspection } from './api'
 import { decisions, label } from './inspection'
 
-interface DeviceStatus {
+export interface DeviceStatus {
   device_id: string
   connection: 'connected' | 'disconnected' | 'unavailable'
   last_heartbeat_at_utc: string | null
@@ -14,6 +14,7 @@ interface DeviceStatus {
   } | null
   acknowledgement: { seq: number; result: string; received_at_utc: string } | null
   telemetry: {
+    boot_id: string
     safety_state: string
     servo_deg: number
     distance_cm: number | null
@@ -26,16 +27,8 @@ function DeviceTime({ value }: { value?: string | null }) {
   return value ? <time dateTime={value} title={value}>{new Date(value).toLocaleTimeString()}</time> : '—'
 }
 
-export function ConnectedWokwi({ onRecorded, token, setToken }: {
-  onRecorded: () => Promise<void>; token: string; setToken: (value: string) => void
-}) {
+export function useDeviceStatus() {
   const [status, setStatus] = useState<DeviceStatus | null>(null)
-  const [scenario, setScenario] = useState('clean')
-  const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
-  const connected = status?.connection === 'connected'
-
   useEffect(() => {
     let mounted = true
     let timer: ReturnType<typeof setTimeout>
@@ -48,6 +41,18 @@ export function ConnectedWokwi({ onRecorded, token, setToken }: {
     void poll()
     return () => { mounted = false; clearTimeout(timer) }
   }, [])
+  return status
+}
+
+export function ConnectedWokwi({ token, setToken }: {
+  token: string; setToken: (value: string) => void
+}) {
+  const status = useDeviceStatus()
+  const [scenario, setScenario] = useState('clean')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const connected = status?.connection === 'connected'
 
   async function sendFixture(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -63,7 +68,6 @@ export function ConnectedWokwi({ onRecorded, token, setToken }: {
       })
       const decision = validateActuation(result)
       setMessage('Queued fixture · ' + decisions[decision.decision][0])
-      void onRecorded()
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Fixture could not be queued.')
     } finally {

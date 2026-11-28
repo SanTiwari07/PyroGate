@@ -71,7 +71,8 @@ def utc(now: datetime) -> str:
 class DeviceBroker:
     """One simulated device and one in-process, short-lived command slot."""
 
-    def __init__(self):
+    def __init__(self, acknowledge=None):
+        self.persist_acknowledgement = acknowledge
         self.token = os.getenv("PYROGATE_DEVICE_TOKEN", "").encode()
         self.operator_token = os.getenv("PYROGATE_OPERATOR_TOKEN", "").encode()
         self.lock = Lock()
@@ -88,6 +89,7 @@ class DeviceBroker:
         self.seq = 0
         self.retired_boots = set()
         self.mode_generation = 0
+        self.guided = False
 
     @property
     def enabled(self):
@@ -117,16 +119,24 @@ class DeviceBroker:
 
     def park(self):
         with self.lock:
-            if (self.command and self.served and monotonic() - self.issued < TTL_MS / 1000):
+            limit = TTL_MS / 1000 + (2.5 if self.guided else 0)
+            if self.command and (self.served or self.guided) and monotonic() - self.issued < limit:
                 raise HTTPException(409, "Wait for the current Wokwi command lease to end before switching modes.")
             self.command = self.acknowledgement = None
             self.mode_generation += 1
 
-    def enqueue(self, outcome: Outcome, record, *, source: DecisionSource = "SAMPLE_PRESET", upload=None):
+    def enqueue(self, outcome: Outcome, record, *, source: DecisionSource = "SAMPLE_PRESET", upload=None, guided=False):
         with self.lock:
             now = monotonic()
             if not self.connected(now):
                 raise HTTPException(409, "Wait for authenticated Wokwi telemetry before sending a command.")
+            if self.guided and self.command and now - self.issued < TTL_MS / 1000:
+                raise HTTPException(409, "Wait for the current guided Wokwi command lease to end.")
+            if guided and (upload[0] != self.boot_id or self.telemetry.estop_active or not self.telemetry.watchdog_ok or
+                           self.telemetry.distance_cm is None or
+                           (outcome.cmd == "R" and self.telemetry.distance_cm >= 15) or
+                           (self.command and now - self.issued < TTL_MS / 1000)):
+                raise HTTPException(409, "Wait for the Wokwi controller to be ready and its previous lease to end.")
             if source == "LIVE_AI_UPLOAD":
                 if (upload is None or upload[0] != self.boot_id or upload[2] != self.mode_generation
                         or now - upload[1] >= TTL_MS / 1000 or self.issued > upload[1]):
@@ -139,20 +149,23 @@ class DeviceBroker:
             if self.seq > MAX_SEQ:
                 raise HTTPException(409, "Simulator sequence exhausted. Restart the demo.")
             command_id = uuid4().hex
+            stamp = datetime.now(timezone.utc)
+            expires = utc(stamp + timedelta(milliseconds=TTL_MS))
             event = record(self.seq, {
                 "hardware_mode": SOURCE_MODE, "controller_boot_id": self.boot_id, "command_id": command_id,
+                **({"expires_at_utc": expires} if guided else {}),
             })
-            stamp = datetime.now(timezone.utc)
             self.command = dict(
                 device_id=DEVICE_ID, boot_id=self.boot_id, command_id=command_id,
                 seq=self.seq, cmd=outcome.cmd, safety_state=outcome.decision,
                 servo_deg=outcome.servo_deg, reason=outcome.reason, ttl_ms=TTL_MS,
-                issued_at_utc=utc(stamp), expires_at_utc=utc(stamp + timedelta(milliseconds=TTL_MS)),
+                issued_at_utc=utc(stamp), expires_at_utc=expires,
                 decision_source=source, event_id=event["event_id"],
             )
-            self.issued = monotonic()
+            self.issued = now if guided else monotonic()
             self.served = False
             self.acknowledgement = None
+            self.guided = guided
             return event
 
     def poll(self, boot_id: str, last_seq: int):
@@ -180,19 +193,27 @@ class DeviceBroker:
             if self.telemetry and (sample.sample_seq <= self.telemetry.sample_seq
                                    or sample.last_cmd_seq < self.telemetry.last_cmd_seq):
                 raise HTTPException(409, "Stale telemetry sample.")
-            self.telemetry = sample
-            self.telemetry_at = utc(datetime.now(timezone.utc))
-            self.telemetry_received = monotonic()
-            self.note_heartbeat(self.telemetry_received)
-            if (sample.estop_active and self.command and not self.served
-                    and self.command["decision_source"] == "LIVE_AI_UPLOAD"):
-                self.command = None
+            received_at = utc(datetime.now(timezone.utc))
             ack = sample.acknowledgement
             if (ack and self.command and self.served and ack.seq == self.seq
                     and ack.command_id == self.command["command_id"]
                     and (ack.result != "ACCEPTED" or sample.last_cmd_seq == ack.seq)
                     and self.acknowledgement is None):
-                self.acknowledgement = {**ack.model_dump(), "received_at_utc": self.telemetry_at}
+                acknowledgement = {**ack.model_dump(), "received_at_utc": received_at}
+                if self.guided and self.persist_acknowledgement:
+                    self.persist_acknowledgement(ack.command_id, {
+                        **acknowledgement, "servo_deg": sample.servo_deg, "safety_state": sample.safety_state,
+                        "distance_cm": sample.distance_cm, "estop_active": sample.estop_active,
+                        "watchdog_ok": sample.watchdog_ok,
+                    })
+                self.acknowledgement = acknowledgement
+            self.telemetry = sample
+            self.telemetry_at = received_at
+            self.telemetry_received = monotonic()
+            self.note_heartbeat(self.telemetry_received)
+            if (sample.estop_active and self.command and not self.served
+                    and self.command["decision_source"] == "LIVE_AI_UPLOAD"):
+                self.command = None
             return {"status": "recorded", "received_at_utc": self.telemetry_at}
 
     def status(self):

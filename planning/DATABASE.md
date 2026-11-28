@@ -163,3 +163,7 @@ Each row in `inspection_events` stores `sha256_hash = SHA256(prev_hash + "|" + c
 ## 7. Implemented Virtual Lab records
 
 Inspection payloads add the optional `hardware_mode`, `controller_boot_id` and `command_id`. Local Virtual Lab events also retain `controller_result` for the simulated acknowledgement. These keys are included in the hash chain only on the applicable records. The connected ESP32 acknowledges through its volatile authenticated status channel. The local `virtual_controller_events` table stores boot ID, UTC timestamp, fixed source `LOCAL_VIRTUAL_LAB`, elapsed milliseconds and the serial event text. It preserves controller transitions separately from the inspection chain. Starting a new lab boot clears live controller state and retains historical SQLite rows.
+
+## V0.5 guided controller executions
+
+`inspection_executions` keys records by inspection ID and hardware mode and also uniquely indexes the command identifier. The execution payload identifies the original inspection, controller session, command sequence, issuance time and target angle. A nullable receipt stores the matched acknowledgement with its telemetry snapshot and received time. An outstanding lease can survive a process restart as an unconfirmed record. The inspection payload and SHA-256 chain stay immutable. The source-specific execution receipts live alongside that chain.
