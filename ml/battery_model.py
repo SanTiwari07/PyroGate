@@ -38,28 +38,37 @@ def iou(a, b):
     return overlap / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - overlap)
 
 
-def match_predictions(truth, predictions, class_aware=False):
-    """Match each box once, highest-confidence prediction first, at IoU ≥ 0.5."""
-    counts = Counter()
+def match_boxes(truth, predictions, class_aware=False):
+    """Return each score-ordered prediction and its matched truth index, if any."""
+    pairs = []
     remaining = dict(enumerate(truth))
-    for category, _, box in sorted(predictions, key=lambda detection: -detection[1]):
+    for prediction in sorted(predictions, key=lambda detection: -detection[1]):
+        category, _, box = prediction
         overlap, index = max(
             ((iou(box, target), index) for index, (label, target) in remaining.items()
              if not class_aware or label == category), default=(0.0, -1),
         )
-        label = remaining.pop(index)[0] if overlap >= 0.5 else "background"
-        counts[label, category] += 1
-    for label, _ in remaining.values():
-        counts[label, "background"] += 1
+        if overlap >= 0.5:
+            remaining.pop(index)
+            pairs.append((prediction, index))
+        else:
+            pairs.append((prediction, None))
+    return pairs, remaining
+
+
+def match_predictions(truth, predictions, class_aware=False):
+    pairs, remaining = match_boxes(truth, predictions, class_aware)
+    counts = Counter((truth[index][0] if index is not None else "background", pred[0]) for pred, index in pairs)
+    counts.update((label, "background") for label, _ in remaining.values())
     return counts
 
 
-def evaluate(data, split, predict, threshold=0.55, observe=None):
+def evaluate(data, split, predict, threshold=0.55, observe=None, load_bgr=cv2.imread):
     coco = COCO(str(data / "annotations" / f"instances_{split}2017.json"))
     results, times = [], []
     confusion, class_matches = Counter(), Counter()
     for image_id, record in coco.imgs.items():
-        bgr = cv2.imread(str(data / f"{split}2017" / record["file_name"]))
+        bgr = load_bgr(str(data / f"{split}2017" / record["file_name"]))
         if bgr is None:
             raise ValueError(f"Missing image: {record['file_name']}")
         height, width = bgr.shape[:2]
@@ -83,7 +92,9 @@ def evaluate(data, split, predict, threshold=0.55, observe=None):
         class_matches.update(match_predictions(expected, selected, class_aware=True))
 
     ap50, ap = 0.0, 0.0
-    if results:
+    if not coco.anns:
+        ap50, ap = None, None
+    elif results:
         evaluator = COCOeval(coco, coco.loadRes(results), "bbox")
         evaluator.evaluate()
         evaluator.accumulate()
@@ -101,9 +112,12 @@ def evaluate(data, split, predict, threshold=0.55, observe=None):
     positives = sum(len(items) for items in coco.imgToAnns.values())
     labels = (*EXPERIMENTAL_CLASSES, "background")
     ids = (*range(n), "background")
+    false_positives = sum(confusion["background", label] for label in range(n))
     return {
         "split": split, "images": len(coco.imgs), "confidence": threshold, "iou": 0.5,
-        "map50": ap50, "map50_95": ap, "hazard_localization_recall": localized / positives,
-        "per_class": per_class, "latency_p95_ms": float(np.percentile(times, 95)),
+        "map50": ap50, "map50_95": ap, "hazard_localization_recall": localized / positives if positives else None,
+        "hazard_localization_precision": localized / (localized + false_positives) if localized + false_positives else None,
+        "boxes": positives, "false_negatives": positives - localized, "false_positives": false_positives,
+        "per_class": per_class, "latency_p50_ms": float(np.percentile(times, 50)), "latency_p95_ms": float(np.percentile(times, 95)),
         "confusion_labels": labels, "confusion_matrix": [[confusion[t, p] for p in ids] for t in ids],
     }
