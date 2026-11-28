@@ -1,5 +1,8 @@
 # Architecture Decision Records (DECISION_LOG) — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 ## ADR-020 · Guided inspection and durable controller receipts
 
 - **Accepted** · 2026-11-28. Present detection, safety decision, sorting and report as separate steps. Save the inspection before enabling an explicit sorting action.

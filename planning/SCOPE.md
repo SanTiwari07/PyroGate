@@ -1,8 +1,16 @@
 # Scope & Prioritization Matrix — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **MVP Feature Freeze:** December 14, 2026  
 **Final Submission:** December 20, 2026 (9:00 PM PST)  
 **Sprint Capacity Assumption:** ~60 engineering hours across 22 calendar days (Nov 28 – Dec 20, 2026)
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## Current MVP scope
 

@@ -1,5 +1,8 @@
 # PyroGate engineering planning and historical record
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Target Event:** Arbiter Hacks V1 — Rethinking Waste Track ([https://arbiter-hacks-v1.devpost.com/](https://arbiter-hacks-v1.devpost.com/))  
 **Project Status:** Planning Phase Complete — Ready for Human Review & Implementation Kickoff  
 **Submission Deadline:** December 20, 2026 at 9:00 PM PST (December 21, 2026 at 05:00 UTC / 10:30 AM IST)  

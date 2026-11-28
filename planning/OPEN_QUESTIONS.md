@@ -1,5 +1,8 @@
 # Open Questions & Blockers Register — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 Every unresolved ambiguity, unverified rule, or human decision gate is tracked here with priority and blocking status.
 
 | ID | Category | Question / Ambiguity | Impacted Docs | Priority | Blocks Implementation? | Owner | Required Action / Organizer Question |
@@ -16,6 +19,11 @@ Every unresolved ambiguity, unverified rule, or human decision gate is tracked h
 | `OQ-010` | Wokwi Embed | Does `wokwi.com/projects/<ID>/embed` render cleanly inside an `<iframe>` without CSP/X-Frame blocks on Vercel? | `DESIGN.md`, `FRONTEND.md` | **LOW** | No (Primary CTA is external link) | Frontend Lead | Test during `TASK-015`; omit iframe if blocked. |
 | `OQ-011` | `wokwi-cli` Token | Confirm team has `WOKWI_CLI_TOKEN` (`wok_...`) and remains within 50 free CI min / 30 days. | `SIMULATION_TESTING.md` | **MEDIUM** | No (Manual browser sim fallback) | Embedded / QA | Generate free Wokwi CLI token on Day 2. |
 | `OQ-012` | Research Sources | Verify exact primary PDF URLs for U.S. EPA (~25% curbside contamination, 50% 2030 goal), UNEP (<20% global MSW), and EREF/MSW (~\$62–\$65/t landfill tipping) cited in `PyroGate.pdf`. | `RESEARCH.md`, `REFERENCES.md` | **LOW** | No | Research Agent | Look up exact citations before Devpost write-up & video slides. |
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## V0.1 public rules check
 

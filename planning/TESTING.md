@@ -1,8 +1,16 @@
 # Comprehensive Testing Strategy & Test Cases — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Policy:** No test may be marked `PASSED` without actual post-edit execution output and archived evidence. All test cases below start in `UNTESTED` status during the planning phase.
 
 ---
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## 1. Test Coverage Matrix
 

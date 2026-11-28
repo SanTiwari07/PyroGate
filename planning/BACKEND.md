@@ -1,5 +1,17 @@
 # Backend Engineering Specification — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
+## Current implementation
+
+The current route implementation is `backend/app/main.py`. Services include `detector.py` (protocol), `onnx_detector.py` (runtime adapter), `yolox.py` (tensor contract), `safety_gate.py`, `ledger.py`, `device.py` and `virtual_lab.py`. The module split and environment names below are historical design proposals; use `.env.example` and the API contract for supported configuration.
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
+
 ## 1. Backend Architecture
 
 PyroGate uses a **modular FastAPI monolith** (`backend/`) running in Python 3.12 with Uvicorn. Keeping API routing, OpenCV preprocessing, ONNX Runtime CPU inference, deterministic safety evaluation, SQLite ledger persistence, and device command orchestration in a single container eliminates inter-service HTTP/IPC latency and simplifies free-tier deployment (`Deployxa`, `Hugging Face Spaces`, `Render`).
@@ -51,35 +63,32 @@ Implements [ADR-002](./DECISION_LOG.md) verbatim:
 
 ---
 
-## 5. Suggested Backend Directory Structure
+## 5. Backend Directory Structure
 
-```text
-backend/
-├── app/
-│   ├── __init__.py
-│   ├── main.py
-│   ├── config.py
-│   ├── schemas.py
-│   ├── api/
-│   │   ├── routes_health.py
-│   │   ├── routes_inspect.py
-│   │   ├── routes_ledger.py
-│   │   └── routes_device.py
-│   └── services/
-│       ├── image_quality.py
-│       ├── detector.py
-│       ├── safety_gate.py
-│       ├── ledger.py
-│       └── device_broker.py
-├── models/
-│   └── pyro_detector.onnx    # Exported 7-class ONNX weights + metadata.json
-├── tests/
-│   ├── test_safety_gate.py
-│   ├── test_api_inspect.py
-│   ├── test_ledger_hash.py
-│   ├── test_device_broker.py
-│   └── test_performance.py
-├── Dockerfile
-├── requirements.txt
-└── pytest.ini
+### Current implemented structure (`backend/`)
+
+- `backend/app/main.py` — FastAPI application factory, lifespan detector initialization, inspection/event/device/virtual-lab routes.
+- `backend/app/device_ingress.py` — Isolated device-only HTTPS ingress relay for connected Wokwi telemetry and command polling.
+- `backend/app/services/detector.py` — `Detector` protocol and normalized detection structures.
+- `backend/app/services/onnx_detector.py` — Local ONNX Runtime CPU detector adapter with metadata, digest and self-check validation.
+- `backend/app/services/yolox.py` — YOLOX preprocessing, tensor contract and NMS decoding.
+- `backend/app/services/image_quality.py` — Image size, MIME/decode and Laplacian blur gate.
+- `backend/app/services/safety_gate.py` — Deterministic ADR-002 hazard-first safety policy.
+- `backend/app/services/scenarios.py` — Named diagnostic test fixtures (`SAMPLE_PRESET`).
+- `backend/app/services/ledger.py` — SQLite WAL persistence, SHA-256 chain hashing and CSV export.
+- `backend/app/services/device.py` — Authenticated device command broker and execution receipt tracking.
+- `backend/app/services/virtual_lab.py` — Backend-owned local Virtual Hardware Lab behavioral controller.
+- `backend/tests/` — API, safety, device broker, guided sorting, virtual lab and `launcher_integration.py` test suites.
+
+### Historical proposed module layout (superseded)
+
+```mermaid
+flowchart TD
+    Root[backend/] --> App[app/]
+    Root --> Models[models/ — ONNX weights and metadata]
+    Root --> Tests[tests/ — unit and contract tests]
+    Root --> Env[Dockerfile, requirements.txt, pytest.ini]
+    App --> Entry[main.py, config.py, schemas.py]
+    App --> Api[api/ — routes_health, routes_inspect, routes_ledger, routes_device]
+    App --> Services[services/ — image_quality, detector, safety_gate, ledger, device_broker]
 ```

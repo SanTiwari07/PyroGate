@@ -1,10 +1,18 @@
 # Hackathon Conditions Intelligence — Arbiter Hacks V1
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Official Event URL:** [https://arbiter-hacks-v1.devpost.com/](https://arbiter-hacks-v1.devpost.com/)  
 **Verification Date:** November 28, 2026  
 **Access Constraint Note:** Direct automated HTTP scraping of `arbiter-hacks-v1.devpost.com` returned `HTTP 403 Forbidden` (Cloudflare anti-bot verification). Public facts below were gathered from indexed Devpost summaries via search (`SRC-001`..`SRC-005`) and `PyroGate.pdf` (`SRC-016`). Any detail not directly readable without logged-in browser access is marked `UNVERIFIED` or `CONFLICTING` with exact questions to verify with organizers.
 
 ---
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## 1. Event Overview & Schedule
 

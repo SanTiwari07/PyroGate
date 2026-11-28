@@ -1,9 +1,17 @@
 # Wokwi Hardware Simulation Specification — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Platform:** [https://wokwi.com/](https://wokwi.com/) | **Docs:** [https://docs.wokwi.com/](https://docs.wokwi.com/)  
 **Priority:** **P0 Mandatory Core Deliverable**
 
 ---
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## 1. Simulation Objectives
 

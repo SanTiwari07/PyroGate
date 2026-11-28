@@ -1,5 +1,8 @@
 # Planning & Engineering Changelog — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 ## V0.5 — 2026-11-28
 
 - Added product storytelling, guided inspection, dedicated history and technical exploration.

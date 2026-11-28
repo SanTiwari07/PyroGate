@@ -1,8 +1,16 @@
 # Implementation Execution Plan — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 This is the central engineering execution guide for developers and AI coding agents. Every task maps directly to requirements (`FR-*`, `NFR-*`), test cases (`TC-*`, `STC-*`), and acceptance criteria (`AC-*`).
 
 ---
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## Phase 1: Workspace, Clean-Room Repo & Environment Setup
 

@@ -6,6 +6,7 @@ PyroGate is a local educational inspection and routing prototype. Start with the
 
 | Topic | Guide and evidence |
 | --- | --- |
+| Branding and screenshots | [Editable banner](brand/README.md), [capture provenance](screenshots/README.md) |
 | Installation and operation | [Quick start and inspection workflow](../README.md#run-locally-on-windows), [configuration](../.env.example) |
 | Architecture and API | [Architecture](../planning/ARCHITECTURE.md), [API contract](../planning/API_SPECIFICATION.md), [database](../planning/DATABASE.md) |
 | Safety decisions | [Safety contract](../planning/SAFETY_AND_SECURITY.md), [architecture decisions](../planning/DECISION_LOG.md) |

@@ -1,5 +1,13 @@
 # UI/UX Design Specification — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
+
 ## V0.5 design system and navigation
 
 The landing page uses a graphite surface, warm typography and an orange accent with the existing chute schematic. Its clearly labeled preview lets a visitor try all three angles. Operational pages use warm-white surfaces, compact progress and consistent controls. Red identifies quarantine and E-stop, amber identifies hold, and green identifies permitted recycling or controller readiness. Every state includes a text label.

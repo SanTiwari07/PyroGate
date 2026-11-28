@@ -1,9 +1,17 @@
 # Arbiter Hacks V1 Submission Checklist — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Hard Official Deadline:** December 20, 2026 at 9:00 PM PST (`Dec 21 05:00 UTC` / `Dec 21 10:30 AM IST`, verify countdown in Devpost portal!)  
 **Team Internal Submission Target:** December 19, 2026 at 23:59 IST
 
 ---
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## 1. Eligibility & Administrative Verification
 

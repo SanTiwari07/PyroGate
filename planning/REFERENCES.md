@@ -1,5 +1,8 @@
 # Centralized Source & Reference Register — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 All external claims, hackathon rules, datasets, competitor specs, and local repository audits trace to the sources below. Accessed/verified **November 28, 2026**.
 
 | Source ID | Title / Organization | URL / Location | Access / Verification Status | Claims Supported & Notes | Planning Docs Affected |

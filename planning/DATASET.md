@@ -1,5 +1,13 @@
 # Dataset Engineering & Provenance Specification — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
+
 ## 1. Required Classes & Target Composition
 
 PyroGate requires balanced multi-object bounding-box annotations across all 7 canonical classes (`li_ion_cell`, `pouch_battery`, `vape_device`, `powerbank`, `pet_bottle`, `metal_can`, `paper_cardboard`).

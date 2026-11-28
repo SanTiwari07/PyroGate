@@ -1,5 +1,8 @@
 # Connected Wokwi verification · 2026-11-28
 
+[Documentation index](../../../docs/README.md) | [Current implementation checkpoint](../../../planning/PROTOTYPE_STATUS.md)
+
+
 **Base** `6a3e9f5` · **Firmware fixes** `sketch/connected_transport.h`, `sketch/sketch.ino`
 
 ## Live verification results

@@ -1,8 +1,20 @@
 # Technology Stack Specification — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 Every selected technology is justified against free-tier deployment limits, CPU-only inference, team skill fit, and open-source licensing.
 
 ---
+
+## Current implementation
+
+The installed frontend uses React 19, TypeScript, Vite, Tailwind and Lucide. The backend uses FastAPI, OpenCV, ONNX Runtime and SQLite. Firmware uses Arduino ESP32 C++. The comparisons below retain proposed dependencies and hosting alternatives; adoption recommendations are not an inventory of installed packages.
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## 1. Frontend Stack
 

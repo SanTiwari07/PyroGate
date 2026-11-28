@@ -1,9 +1,12 @@
 # PyroGate prototype checkpoint
 
-## Documentation navigation audit ? 2026-11-28
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
 
-- Added a topic-based documentation index and explicitly labeled the planning index?s pre-implementation status table as historical. Preserved technical contracts, research failures and compliance records.
-- Studied FieldDX?s problem-led README, walkthrough captions and evidence-linked architecture presentation. The broader visual and documentation overhaul remains in progress.
+
+## Documentation navigation audit - 2026-11-28
+
+- Added a topic-based documentation index and explicitly labeled the planning index's pre-implementation status table as historical. Preserved technical contracts, research failures and compliance records.
+- Studied FieldDX's problem-led README, walkthrough captions and evidence-linked architecture presentation. The broader visual and documentation overhaul remains in progress.
 - Verified all local file targets in the new index and passed `git diff --check`. Anchor rendering, fresh screenshots, runtime regressions and the complete Markdown audit have not been executed for this documentation milestone.
 
 
@@ -44,7 +47,7 @@
 ## V0.4 demonstration preview · 2026-11-28
 
 - Added `start.ps1 -Offline` for use after dependency setup. The default launcher started with package indexes disabled. An offline restart on the same database retained the latest inspection and its hash-linked record. [Judge walkthrough](DEMO.md#current-judge-walkthrough)
-- The console explains the historical seven-class detector results and limits. The Virtual Hardware Lab mode stays selected while the controller opens or handles a control request. Operators can download up to 1,000 recent inspections as a source-aware CSV. [Operator workflow](../README.md#judge-demonstration)
+- The console explains the historical seven-class detector results and limits. The Virtual Hardware Lab mode stays selected while the controller opens or handles a control request. Operators can download up to 1,000 recent inspections as a source-aware CSV. [Operator workflow](../README.md#walk-through-an-inspection)
 - Passed 55 backend tests, 14 ML tests, the frontend production build, eight fixture/loopback Playwright cases, two real battery-only upload cases and one seven-class ONNX upload through the Virtual Hardware Lab. The fixture invocation skipped three model profiles, which passed in their appropriate model-enabled invocations. The native C++ controller test and Wokwi circuit lint passed with the existing DevKitC notice. No final suite failures.
 - Firmware, actuator policy and connected transport were outside the runtime changes. This milestone used the prior connected ESP32, watchdog, E-stop and reboot evidence alongside the new backend, browser and native contract regressions. A live Wokwi rerun, fresh firmware builds, CLI simulation, the physical bench and external model qualification were unexecuted. [Connected verification](../wokwi/PyroGate/evidence/connected-verification.md)
 - Two CC0 photographs were retrieved but the training and evaluation pool remained frozen. The Bangladesh prep script now produces review records with correct publisher attribution and unresolved material and grouping flags. Run 3 remains deferred. [Autonomous dataset review](../ml/DATA_ACQUISITION.md#bounded-autonomous-review--2026-11-28)

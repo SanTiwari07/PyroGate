@@ -1,5 +1,8 @@
 # Battery detector diagnostics
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](../planning/PROTOTYPE_STATUS.md)
+
+
 ## Confirmed findings
 
 - Train and validation contain 1,509 and 329 decodable 640 × 640 originals from 62 and 13 disjoint specimens. The integrity check verified image and annotation hashes and checked specimen and exact-image separation. COCO categories are 0 for cylindrical and 1 for pouch. The pinned loader maps sorted category IDs to those same indices and converts pixel xywh to xyxy, then the training transform produces class plus pixel cxcywh. No empty or invalid boxes were found in the prepared splits. Twelve randomly chosen labeled examples were visually checked and their numeric targets matched.
@@ -14,6 +17,6 @@ The 3.54:1 pouch-to-cylinder box ratio and narrow source capture conditions may 
 
 ## Transfer weights
 
-Megvii lists a compatible 80-class Nano model trained on COCO, but the official release leaves weight-specific reuse and redistribution terms unresolved. The public upstream inquiry has no maintainer clarification. The Devpost rules supply no rights grant for third-party checkpoints. E3 is blocked and no third-party weight file was downloaded. If permission is established, verify a publisher digest, deserialize with weights-only loading, check shapes and key coverage for the backbone and neck, and initialize the two-class head afresh. [Official model zoo](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/README.md) · [Official checkpoint release](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0) · [Upstream licensing inquiry](https://github.com/Megvii-BaseDetection/YOLOX/issues/1915) · [Devpost rules](https://arbiter-hacks-v1.devpost.com/rules)
+Megvii lists a compatible 80-class Nano model trained on COCO, but the official release leaves weight-specific reuse and redistribution terms unresolved. The public upstream inquiry has no maintainer clarification, and external event terms supply no rights grant for third-party checkpoints. E3 is blocked and no third-party weight file was downloaded. If permission is established, verify a publisher digest, deserialize with weights-only loading, check shapes and key coverage for the backbone and neck, and initialize the two-class head afresh. [Official model zoo](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/README.md) · [Official checkpoint release](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0) · [Upstream licensing inquiry](https://github.com/Megvii-BaseDetection/YOLOX/issues/1915)
 
 The original held-out images were never loaded by the recovery audit, E1, E2 training, calibration or export. The published E0 figures remain in battery-v1-evaluation.json.

@@ -1,8 +1,16 @@
 # Business Model & Commercialization Path — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Epistemic Labeling Rule:** All market sizing estimates, pricing tiers, and potential facility savings below are **hypothetical projections and unvalidated commercial assumptions** anchored strictly to verified MRF cost benchmarks ([SRC-007](./REFERENCES.md)), not guaranteed financial outcomes.
 
 ---
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## 1. Target Market & Customer Segments
 

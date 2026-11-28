@@ -1,5 +1,8 @@
 # V0.5 guided demonstration verification
 
+[Documentation index](../../../docs/README.md) | [Current implementation checkpoint](../../../planning/PROTOTYPE_STATUS.md)
+
+
 **Date** 2026-11-28
 
 ## Connected Wokwi
@@ -28,7 +31,7 @@ Four bounded attempts ran from approximately 20:02 to 20:12 IST, about 11 minute
 | WK-09 reboot | Unexecuted | No current connected reboot exercise. |
 | WK-10 report correlation | Passed | The guided report and SQLite matched inspection, ESP32 command, boot, sequence, receipt and reported 0°. |
 
-The WK-03 and WK-10 inspection is `b134638e-dfd1-4967-9dd4-18cec16b899e`. Command `1061b2ba5bc34ccdb354d3725f78e794` used sequence `1795876721371`. The receipt arrived at `2026-11-28T14:38:42.056Z` and reported `DIVERT_QUARANTINE` at 0°. The original SQLite decision recomputed to SHA-256 `ec3a31c1cf650dd06f8f9361e3358736ad00b2708ec55f8b99ce377c2e9cd76e`. The screenshot shows the persisted 0° receipt and subsequent return to hold. [Guided connected screenshot](../../../docs/screenshots/v05-connected.png) · [Prior live and reboot evidence](connected-verification.md)
+The WK-03 and WK-10 inspection is `b134638e-dfd1-4967-9dd4-18cec16b899e`. Command `1061b2ba5bc34ccdb354d3725f78e794` used sequence `1795876721371`. The receipt arrived at `2026-11-28T14:38:42.056Z` and reported `DIVERT_QUARANTINE` at 0°. The original SQLite decision recomputed to SHA-256 `ec3a31c1cf650dd06f8f9361e3358736ad00b2708ec55f8b99ce377c2e9cd76e`. The screenshot shows the persisted 0° receipt and subsequent return to hold. [Guided connected screenshot](../../../docs/screenshots/archive/v05-connected.png) · [Prior live and reboot evidence](connected-verification.md)
 
 ## Backend-owned Virtual Hardware Lab
 

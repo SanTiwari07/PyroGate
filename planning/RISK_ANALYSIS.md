@@ -1,5 +1,8 @@
 # Risk Analysis & FMEA Register — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Scoring Scale:** Probability (`1–5`), Severity (`1–5`), Detectability (`1–5`, where `5` = hardest to detect early). `RPN = P × S × D` (max 125).
 
 | Risk ID | Category | Failure Mode / Risk | P | S | D | RPN | Mitigation Strategy | Fallback Plan | Early Warning Indicator | Owner | Residual Risk |

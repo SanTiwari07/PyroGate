@@ -1,5 +1,8 @@
 # Wokwi browser verification
 
+[Documentation index](../../../docs/README.md) | [Current implementation checkpoint](../../../planning/PROTOTYPE_STATUS.md)
+
+
 Executed on 2026-11-28 using the ESP32 browser template, the repository circuit, and the ESP32 ELF built with Arduino CLI 1.6.0 and ESP32 core 3.3.0. The same sketch compiled with ESP32 core 3.3.12 and passed a browser rerun of boot, object detection, recycle, watchdog hold, and quarantine.
 
 | Scenario | Observed |

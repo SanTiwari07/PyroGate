@@ -1,5 +1,8 @@
 # Pretrained detector benchmark
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](../planning/PROTOTYPE_STATUS.md)
+
+
 This was an offline comparison on the existing seven-class validation split. The historical internal holdout and fresh external cohorts were outside the comparison.
 
 ## Candidate artifacts

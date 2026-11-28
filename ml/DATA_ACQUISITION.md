@@ -1,5 +1,8 @@
 # Seven-class acquisition handoff
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](../planning/PROTOTYPE_STATUS.md)
+
+
 Release-qualified additions are still needed for the seven-class pool. Preserve the historical evaluation reservations. The authorized COCO export commands and required source records are in [Required inputs for the next intake](#required-inputs-for-the-next-intake).
 
 | Class | Verified source evidence | Required intake |

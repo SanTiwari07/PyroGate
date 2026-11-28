@@ -1,8 +1,20 @@
 # Deployment & Operations Specification — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Core Requirement:** Remote Arbiter Hacks V1 judges must test the live web app, real ONNX backend, and public Wokwi ESP32 simulation in an incognito browser **without** `localhost`, private credentials, or physical USB hardware.
 
 ---
+
+## Current implementation
+
+The verified deployment is local Windows startup through `start.ps1`, including `-Offline` after setup. Cloud hosting, Docker examples and provider pricing below are historical proposals and have not been qualified by the current documentation run. Use the root README and `.env.example` for actual startup and configuration.
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## 1. Hosting Strategy & Free-Tier Analysis
 

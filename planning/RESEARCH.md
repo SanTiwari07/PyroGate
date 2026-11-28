@@ -1,8 +1,16 @@
 # Research Synthesis — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 This document consolidates all verified external research, industry evidence, dataset analyses, and technical feasibility findings supporting PyroGate. Every factual claim maps to [REFERENCES.md](./REFERENCES.md) with explicit verification status.
 
 ---
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## 1. Real-World Problem & Industry Evidence
 

@@ -1,5 +1,8 @@
 # Three-class dataset profile
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](../planning/PROTOTYPE_STATUS.md)
+
+
 **Status on 2026-11-28** · Candidate inventory verified. The dataset is blocked before assembly and training. The class order for a future dedicated head is `li_ion_cell`, `pouch_battery`, `metal_can`.
 
 | Local source | Verified inventory | Focused disposition |

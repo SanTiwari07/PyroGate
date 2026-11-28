@@ -1,5 +1,8 @@
 # Acceptance Criteria (Definition of Done) — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 No feature or task may be marked `COMPLETED` solely because code compiles. Every subsystem must satisfy the measurable conditions below.
 
 | AC ID | Subsystem | Mapped PRD/SRS | Mapped Tests | Measurable Acceptance Condition |

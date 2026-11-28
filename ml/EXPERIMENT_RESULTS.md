@@ -1,5 +1,8 @@
 # PyroGate battery detector recovery
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](../planning/PROTOTYPE_STATUS.md)
+
+
 ## Focused MVP comparison · 2026-11-28
 
 | Approach | Actual training and disposition |

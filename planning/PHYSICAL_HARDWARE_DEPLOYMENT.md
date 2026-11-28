@@ -1,6 +1,14 @@
 # PyroGate physical bench plan
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 **Status** Proposed educational bench demonstration. No hardware has been purchased, assembled, calibrated or tested under this plan. Use inert props, a guarded chute and a separately current-limited actuator supply. Keep real cells, waste handling machinery, and unattended operation outside this demonstration.
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
 
 ## Parts and planning budget
 

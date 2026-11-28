@@ -1,5 +1,13 @@
 # System Architecture — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
+
 ## V0.5 guided inspection
 
 FastAPI validates the input, runs the local detector when applicable, applies the deterministic policy, and saves the inspection in SQLite. React uses the inspection ID to load the analysis, decision, sorting stage and report independently. Only the explicit sorting action writes a controller execution. The original decision and the execution share an inspection ID.

@@ -1,5 +1,8 @@
 # Team-Owned Safe Demonstration Prop Collection Workflow
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](../planning/PROTOTYPE_STATUS.md)
+
+
 This workflow supports photographing team-owned inert demonstration objects and ordinary recyclables without handling damaged, swollen, leaking, or energized batteries.
 
 ## Safety rules

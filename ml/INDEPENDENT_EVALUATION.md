@@ -1,5 +1,8 @@
 # Frozen E2 independent evaluation
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](../planning/PROTOTYPE_STATUS.md)
+
+
 ## Focused MVP qualification follow-up · 2026-11-28
 
 The baseline is the complete seven-class Run 2 epoch 3 graph under the quarantine-or-hold upload restriction. Historical internal test measurements at confidence 0.55 and IoU 0.50 are reproduced here from the stored report. The fresh diagnostic run used validation and previously registered challenge photos. No historical holdout images were rerun or used for tuning.

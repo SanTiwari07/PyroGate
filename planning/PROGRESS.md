@@ -1,5 +1,8 @@
 # Project Progress Dashboard — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 ## V0.5 guided product demonstration · 2026-11-28
 
 The guided client runs from landing through inspection report. History, source-aware CSV, model research and hardware controls remain accessible from separate routes. Server-side execution records preserve the inspection decision, command correlation and controller receipt through refresh and restart. The default automatic mode uses the local controller when an authenticated connected Wokwi session is unavailable.

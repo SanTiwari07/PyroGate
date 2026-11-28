@@ -1,5 +1,8 @@
 # PyroGate Completion Status Matrix
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
 ## V0.5 guided demonstration
 
 | Requirement | Status | Evidence |

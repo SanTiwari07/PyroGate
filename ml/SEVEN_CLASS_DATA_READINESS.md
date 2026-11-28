@@ -1,5 +1,8 @@
 # Seven-Class Dataset Acquisition & Readiness Report (V0.2)
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](../planning/PROTOTYPE_STATUS.md)
+
+
 ## 1. Sources Acquired
 
 All data remains stored locally under `.tools/datasets/` and `.tools/datasets/reviewed-sources/`. Neither third-party datasets nor `CC BY-SA` web photographs are redistributed in Git.

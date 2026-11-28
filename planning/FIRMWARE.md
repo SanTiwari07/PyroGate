@@ -1,5 +1,13 @@
 # Embedded Firmware Architecture — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
+
 ## 1. Shared Firmware Core Strategy
 
 The project lives in `wokwi/PyroGate/`. Its header-only `sketch/pyrogate_policy.h` contains the platform-independent controller, command validation, state-to-output mapping, E-stop latch, and watchdog. `sketch/sketch.ino` adapts it to ESP32 GPIO, ultrasonic interrupts, servo PWM, buzzer, OLED, and Serial Monitor. The opt-in connected build adds `sketch/connected_transport.h` as a separate FreeRTOS task. The same controller can support a future physical HAL.

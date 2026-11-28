@@ -1,5 +1,17 @@
 # Frontend Engineering Specification — PyroGate
 
+[Documentation index](../docs/README.md) | [Current implementation checkpoint](PROTOTYPE_STATUS.md)
+
+
+## Current implementation
+
+The current application uses `frontend/src/main.tsx` with landing, get-started, upload/scenario, analysis, decision, sorting, report, history and technology routes. Styling in `journey.css` uses warm paper `#f7f5ef`, graphite `#1b211e` and rust `#a4371f`. The component tree and sage/lime design below describe an earlier proposal, not the current interface.
+
+## Reading this document
+
+This document retains engineering requirements and historical planning context. Proposed features, target metrics, hosting options and budgets are not evidence of implementation or current service availability. The current local prototype uses experimental ONNX inference with quarantine-or-hold uploads, labeled diagnostic fixtures and separately identified controller simulation. Consult the checkpoint above for executed verification; later accepted ADRs resolve conflicts with earlier plans.
+
+
 ## 1. Framework & Build Configuration
 
 - **Framework:** React 19 + TypeScript + Vite (`frontend/`), styled with Tailwind CSS using the **Scandinavian Industrial Editorial** design tokens (`#e8ebe6` sage canvas, `#ffffff` 24px cards, `#9fe870` lime primary CTAs, `#0e0f0c` warm olive-black ink, `#2ead4b` / `#ffd11a` / `#d03238` semantic safety palette) and open-source Google/self-hosted fonts (`Inter` 400/600/900 + `Manrope` 800 + `JetBrains Mono` 500/600).
@@ -19,25 +31,27 @@ Single-page operational console with clean URL-hash or client-side tab routing (
 
 ---
 
-## 3. Component Hierarchy
+## 3. Component Hierarchy (Historical Proposal)
 
-```text
-App
-├── TopStatusBar (HealthzBadge, ModeDisclosurePills, NavTabs)
-├── InspectionWorkspace
-│   ├── InputSourceSelector (Presets | Upload | Webcam | SimThermalToggle[P3])
-│   ├── DetectionCanvasOverlay (Image/Video + BBox Canvas + BlurMeter)
-│   ├── SafetyGateBanner (Decision, ServoDeg, PolicyReason, TemporalVoteStatus)
-│   └── ChuteDigitalTwinSVG (Interactive 0/90/180 Baffle, Bin Zones, Virtual LEDs)
-├── MetricsRow (ScannedCount, HazardsInterdicted, PurityPct, P95Latency, AvoidedRiskRange)
-├── HardwareSimulationPanel
-│   ├── SourceDisclosureHeader (LIVE AI / WOKWI / DIGITAL TWIN / PHYSICAL / MANUAL)
-│   ├── WokwiLaunchCard ("Open Interactive Hardware Simulation" + Test Guide)
-│   ├── DeviceTelemetryGrid (Distance, Servo, State, LEDs, LastCmd, Watchdog, EStop)
-│   ├── ManualTestCommandBar (Queue Q / R / H / E-Stop / Reset — labeled MANUAL TEST INPUT)
-│   └── WebSerialBridgeCard (Optional P1 Chromium USB Connect/Disconnect)
-├── AuditLedgerSection (RiskTimelineChart [Recharts], PaginatedEventTable, CSVExportButton)
-└── QuarantineReviewQueue (P2: FilteredFrames, ConfirmHazard/MarkSafeButtons, JSONLExportButton)
+```mermaid
+flowchart TD
+    App[App] --> TopStatusBar[TopStatusBar: HealthzBadge, ModeDisclosurePills, NavTabs]
+    App --> Workspace[InspectionWorkspace]
+    App --> MetricsRow[MetricsRow: ScannedCount, HazardsInterdicted, PurityPct, P95Latency]
+    App --> HardwarePanel[HardwareSimulationPanel]
+    App --> Ledger[AuditLedgerSection: RiskTimelineChart, PaginatedEventTable, CSVExport]
+    App --> Review[QuarantineReviewQueue: P2 Labeling and JSONL Export]
+
+    Workspace --> InputSel[InputSourceSelector: Presets, Upload, Webcam]
+    Workspace --> BBox[DetectionCanvasOverlay: Image, BBox Canvas, BlurMeter]
+    Workspace --> Banner[SafetyGateBanner: Decision, ServoDeg, PolicyReason]
+    Workspace --> Twin[ChuteDigitalTwinSVG: 0 / 90 / 180 deg Baffle]
+
+    HardwarePanel --> Disclosure[SourceDisclosureHeader]
+    HardwarePanel --> WokwiCard[WokwiLaunchCard]
+    HardwarePanel --> Telemetry[DeviceTelemetryGrid]
+    HardwarePanel --> ManualBar[ManualTestCommandBar]
+    HardwarePanel --> SerialCard[WebSerialBridgeCard]
 ```
 
 ---
@@ -87,32 +101,28 @@ App
 - **Browser Support:** Chrome/Edge 110+ (all features); Firefox/Safari (all features except Web Serial, which displays `"Web Serial requires Chromium; Digital Twin & Wokwi Simulation active"`).
 - **Performance:** Lazy-load `Recharts` panel or keep telemetry series capped at last 50 inspections; revoke `URL.createObjectURL` blobs after render to prevent memory leaks.
 
-```text
-frontend/
-├── public/samples/           # Inert test images for 1-click judge evaluation
-├── src/
-│   ├── api/client.ts         # Typed fetch wrappers for API-001..API-010
-│   ├── components/
-│   │   ├── TopStatusBar.tsx
-│   │   ├── InspectionStage.tsx
-│   │   ├── DetectionCanvas.tsx
-│   │   ├── ChuteDigitalTwin.tsx
-│   │   ├── HardwareSimulationPanel.tsx
-│   │   ├── MetricsCards.tsx
-│   │   ├── RiskChart.tsx
-│   │   ├── AuditLedgerTable.tsx
-│   │   └── QuarantineQueue.tsx
-│   ├── hooks/
-│   │   ├── useWebcamCapture.ts
-│   │   ├── useWebSerial.ts
-│   │   └── useDeviceTelemetry.ts
-│   ├── types/contracts.ts    # Strict TypeScript mirrors of API schemas
-│   ├── App.tsx
-│   └── main.tsx
-├── index.html
-├── package.json
-└── vite.config.ts
-```
+### Current implemented directory structure (`frontend/`)
+
+- `frontend/src/main.tsx` — Application shell, routing and guided inspection coordinator.
+- `frontend/src/Landing.tsx` — Landing hero, problem framing and interactive sorting gate preview.
+- `frontend/src/Intake.tsx` — Inspection method selector, image upload with client validation and diagnostic scenario selection.
+- `frontend/src/InspectionPages.tsx` — Analysis, safety decision and saved report views.
+- `frontend/src/Sorting.tsx` — Sorting execution stage connecting inspections to Virtual Hardware Lab or Connected Wokwi.
+- `frontend/src/VirtualHardwareLab.tsx` — Local behavioral controller UI, ultrasonic slider, E-stop, latch reset and virtual serial log.
+- `frontend/src/ConnectedWokwi.tsx` — Connected ESP32 telemetry panel and operator token controls.
+- `frontend/src/DigitalTwin.tsx` — Interactive SVG chute twin (`0°`, `90°`, `180°`).
+- `frontend/src/History.tsx` — Paginated inspection ledger table and CSV export.
+- `frontend/src/Technology.tsx` — Model performance, hardware lab, system architecture and local startup views.
+- `frontend/src/api.ts`, `frontend/src/inspection.ts`, `frontend/src/navigation.tsx`, `frontend/src/previewStore.ts` — API client, label helpers, navigation and browser preview storage.
+- `frontend/tests/` — Playwright E2E specs (`battery.spec.ts`, `console.spec.ts`, `device.spec.ts`, `virtual.spec.ts`).
+
+### Historical proposed layout (superseded)
+
+- `frontend/public/samples/` — Proposed static sample assets.
+- `frontend/src/api/client.ts` — Proposed API wrapper module.
+- `frontend/src/components/` — Proposed single-page `TopStatusBar`, `InspectionStage`, `DetectionCanvas`, `ChuteDigitalTwin`, `HardwareSimulationPanel`, `MetricsCards`, `RiskChart`, `AuditLedgerTable`, `QuarantineQueue`.
+- `frontend/src/hooks/` — Proposed `useWebcamCapture`, `useWebSerial`, `useDeviceTelemetry`.
+- `frontend/src/types/contracts.ts` — Proposed TypeScript API contract mirrors.
 
 ---
 
