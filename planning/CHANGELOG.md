@@ -1,5 +1,12 @@
 # Planning & Engineering Changelog — PyroGate
 
+## V0.5 — 2026-11-28
+
+- Added product storytelling, guided inspection, dedicated history and technical exploration.
+- Added persisted guided controller executions and matched receipts for both virtual and connected modes.
+- Verified offline use, real ONNX inference and partial live Wokwi coverage. [Checkpoint](PROTOTYPE_STATUS.md#v05-guided-demonstration--2026-11-28)
+
+
 All significant planning, requirement, architectural, and compliance updates are recorded chronologically below.
 
 ## Focused three-class demonstration · 2026-11-28

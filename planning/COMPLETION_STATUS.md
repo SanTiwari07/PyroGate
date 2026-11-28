@@ -1,5 +1,18 @@
 # PyroGate Completion Status Matrix
 
+## V0.5 guided demonstration
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Landing, input, analysis, decision, sorting and report | Complete and verified | Real desktop and mobile captures, seven viewport widths and browser navigation replay checks. |
+| Frozen ONNX and conservative routing | Complete and verified for functional diagnostics | Ten cases executed. The vape detection missed and the unknown prismatic cell was misclassified. Both received safe routes. |
+| Local virtual controller, history and CSV | Complete and verified | Ten hardware cases, SQLite receipt persistence, loopback-only browser run, and offline restart. |
+| Current full connected Wokwi matrix | Partially verified | Boot, authenticated telemetry, genuine battery, and report correlation passed. The remaining connected checks stopped after readiness and gateway failures. |
+| Physical bench and model redistribution | Open | Physical verification, fresh independent model qualification and redistribution rights remain pending. |
+
+[Case details](../wokwi/PyroGate/evidence/v05-guided-verification.md) · [Screenshot index](DEMO.md#v05-guided-demonstration)
+
+
 **Updated:** 2026-11-28 · **Branch:** `main` · **Stable Release:** `v0.1.0` (`264169f`)
 
 Status values follow the assignment taxonomy: `Complete and verified`, `Implemented but unverified`, `In progress`, `Blocked by external dependency`, `Not implemented`.

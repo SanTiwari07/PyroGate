@@ -4,7 +4,7 @@
 
 PyroGate is an educational recycling-intake prototype for the Arbiter Hacks V1 Rethinking Waste track. Lithium-ion cells and battery-containing products can be damaged during recycling and ignite. PyroGate tests a workflow that holds or diverts an incoming object before it reaches ordinary recycling.
 
-The operator console supports labeled test scenarios and image uploads. FastAPI validates the input, applies the deterministic safety gate, and commits the decision to a local SQLite audit ledger. The Digital Twin displays the backend decision. The Virtual Hardware Lab runs a local behavioral controller. Wokwi runs the ESP32 firmware in a separate simulator.
+The guided application takes visitors through an image upload or diagnostic fixture, analysis, a deterministic decision, sorting and a final report. FastAPI stores the inspection in SQLite and dispatches only after an explicit sorting action. The local Virtual Hardware Lab runs a backend-owned controller. Connected Wokwi runs the actual ESP32 firmware in simulation.
 
 [Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) · Open the shared project and press **Start the simulation**. The ESP32 circuit runs independently of the dashboard.
 
@@ -18,6 +18,8 @@ The repository history is consolidated on `main`, while each milestone remains t
 - **V0.2 — Experimental seven-class AI.** Local YOLOX-nano training and ONNX inference support the seven canonical labels. Minority hazard accuracy, PET material provenance and distribution rights remain release gates. The historical battery-only E2 experiment stays available as a separate local profile. [Experiments](ml/EXPERIMENT_RESULTS.md) · [Provenance](ml/SEVEN_CLASS_DATA_READINESS.md)
 - **V0.3 — Connected Wokwi.** Verified real ONNX upload decisions at 0° and 90° with matching ESP32 acknowledgement and SQLite event IDs. Fixtures cover 180° recycling, E-stop, watchdog and recovery. A connected ESP32 reboot held at 90°, rejected the retired boot and acknowledged a fresh fixture. [Connected evidence](wokwi/PyroGate/evidence/connected-verification.md)
 - **Virtual Hardware Lab.** Run the local controller with adjustable ultrasonic distance, a servo schematic, I/O status, simulated acknowledgements, E-stop, watchdog and recovery. The source-only preview uses the local backend and SQLite after setup. [Preview release](https://github.com/SanTiwari07/PyroGate/releases/tag/v0.1.1-virtual-lab)
+- **V0.5 — Guided UI prerelease.** Start on the landing page, inspect an image or preset, view the deterministic decision, and see the controller response in the report. [Source-only prerelease](https://github.com/SanTiwari07/PyroGate/releases/tag/v0.5.0-ui.1) · [Acceptance evidence](wokwi/PyroGate/evidence/v05-guided-verification.md)
+
 - **V0.4 — Demo preview.** Use offline startup after setup, review experimental model results in the console and export recent audit records. The pretrained detector benchmark runs separately from the application. [Judge walkthrough](planning/DEMO.md#current-judge-walkthrough) · [Benchmark](ml/PRETRAINED_BENCHMARK.md)
 
 Releases `v0.2.0` and `v0.3.0` will not be tagged until their respective acceptance criteria genuinely pass.
@@ -46,23 +48,22 @@ After the initial setup, run `.\start.ps1 -Offline` to start the same local serv
 
 If a port is occupied, the launcher reports the owner when available. Start another instance on free ports with `.\start.ps1 -BackendPort 8180 -FrontendPort 5183`. Set `$env:PYROGATE_DB_PATH` to a separate database path for independent test runs.
 
-Open the [operator console](http://127.0.0.1:5173) or [FastAPI docs](http://127.0.0.1:8000/docs). Vite proxies API requests to port 8000. For a production-bundle smoke test, run `npm.cmd --prefix frontend run build` then `npm.cmd --prefix frontend run preview`. Optional database and Vite settings are in [the environment example](.env.example).
+Open the [PyroGate application](http://127.0.0.1:5173) or [FastAPI docs](http://127.0.0.1:8000/docs). Vite proxies API requests to port 8000. For a production-bundle smoke test, run `npm.cmd --prefix frontend run build` then `npm.cmd --prefix frontend run preview`. Optional database and Vite settings are in [the environment example](.env.example).
 
 ## Experimental ONNX detectors
 
-Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a compatible local export directory containing `model.onnx` and `metadata.json`, then run `.\start.ps1`. The upload panel reports the focused classes, active model output classes, experimental outputs, version, detections, boxes, confidence and measured inference time. Both experimental model profiles can quarantine or hold. Diagnostic fixtures exercise all three routes. Unsupported hazards can produce high-confidence can predictions. [Training and export instructions](ml/README.md)
+Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a compatible local export directory containing `model.onnx` and `metadata.json`, then run `.\start.ps1`. The analysis page shows the model version, boxes, labels, confidence and measured inference time. Technology → Models shows the focused classes, active output roster and historical results. Both experimental model profiles can quarantine or hold. Diagnostic fixtures exercise all three routes. Unsupported hazards can produce high-confidence can predictions. [Training and export instructions](ml/README.md)
 
 ## Judge demonstration
 
-Start with the [offline-first judge walkthrough](planning/DEMO.md#current-judge-walkthrough). With an authorized local ONNX export, upload a rights-cleared photo and show the actual boxes, confidence, inference time and safety decision. With a missing model, use the named test fixtures for the three routes. In either case the Virtual Hardware Lab runs on loopback, including E-stop, watchdog and acknowledgements. Use **Export CSV** in the event log to download up to 1,000 recent inspection records.
+Follow the [guided judge walkthrough](planning/DEMO.md#v05-guided-demonstration). Start from the landing page and choose an image upload or a labeled scenario. Use **History** to reopen the report or download up to 1,000 recent inspections as CSV.
 
 ## Run an inspection
 
-1. Choose **Test scenarios** and run **Clean PET bottle**. The gate allows recycling at 180°.
-2. Run **Lithium-ion cell** or **Ambiguous power bank**. Both route to 0° quarantine under separate rules.
-3. Run **Blurry frame**. The gate holds at 90°. The audit ledger shows each source, decision, and reason.
-4. Upload a JPEG, PNG, or WebP up to 5 MiB. A readable frame undergoes a blur check. A sharp upload with the unavailable detector holds at 90° and records `MODEL_NOT_READY`. Upload bytes are discarded after inspection.
-5. Stop the API to observe the console close the simulated flap. Restart the API to recover access to existing records. A new inspection is required to actuate again.
+1. Select **Get Started**, then choose **Upload an image** or **Run a test scenario**. Uploads accept JPEG, PNG or WebP up to 5 MiB and 4096 px per edge. The browser keeps the most recent uploaded preview. SQLite stores the inspection result and controller evidence.
+2. Review the analysis and the safety decision. The Clean PET bottle scenario permits 180° recycling. Lithium-ion cell and Ambiguous power bank exercise different 0° quarantine rules. Blurry frame demonstrates 90° hold.
+3. Select **View sorting process**, then **Run sorting process**. Automatic mode prefers authenticated, ready Wokwi when an operator token is present. Otherwise it uses the local Virtual Hardware Lab. You can select either controller explicitly.
+4. Open the report to see the actual command result. Refreshing or revisiting results makes no sorting requests. A connected command that expires without a receipt remains unconfirmed. A separate local simulation requires a second explicit action after the connected dwell window.
 
 The test endpoint is `POST /api/v1/scenarios` with a named fixture such as `{"scenario":"mixed"}`. Uploads use `POST /api/v1/inspect` and the multipart `image` field. Metrics and paginated history come from `GET /api/v1/metrics` and `GET /api/v1/events`. `/livez` reports API and ledger availability. `/healthz` follows the model-readiness contract and returns 503 until a detector is ready.
 

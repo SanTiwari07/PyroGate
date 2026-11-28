@@ -1,5 +1,15 @@
 # UI/UX Design Specification — PyroGate
 
+## V0.5 design system and navigation
+
+The landing page uses a graphite surface, warm typography and an orange accent with the existing chute schematic. Its clearly labeled preview lets a visitor try all three angles. Operational pages use warm-white surfaces, compact progress and consistent controls. Red identifies quarantine and E-stop, amber identifies hold, and green identifies permitted recycling or controller readiness. Every state includes a text label.
+
+The main navigation links to Inspect, History and Technology. `/get-started` leads to `/inspect/upload` or `/inspect/scenario`. An inspection ID provides `/inspect/:id/analysis`, `/decision`, `/sorting` and `/report`. `/history/:id` opens the saved record. `/technology` links to `/technology/models`, `/technology/hardware`, `/technology/architecture` and `/documentation`. Missing records and invalid routes have recovery links.
+
+Details disclosures keep model research, device diagnostics and audit hashes accessible. Mobile navigation stays visible. Columns stack at narrow widths and detection overlays scale with the image. Local fonts, SVG schematics and CSS support the offline demo. [Screenshot index](DEMO.md#v05-guided-demonstration)
+
+
+
 **Design Direction:** **Scandinavian Industrial Editorial** — inspired by Wise's calm sage-tinted canvas (`#e8ebe6`), pure white surface-contrast cards (`#ffffff`), warm olive-black ink (`#0e0f0c`), vivid lime CTA (`#9fe870`), chunky `900`-weight display typography paired with crisp `Inter` (`600`/`400`), and generous `24px` (`rounded-xl`) pill geometry—elevated for PyroGate with a **tabular monospace telemetry layer (`JetBrains Mono`)**, a **strict brand-vs-safety color firewall**, and a **polarity-flipped dark hardware-simulation command band**.
 
 ---

@@ -1,5 +1,14 @@
 # PyroGate prototype checkpoint
 
+## V0.5 guided demonstration · 2026-11-28
+
+- Replaced the one-page console with a landing story and a guided inspection from upload or diagnostic scenario through analysis, decision, sorting and report. History, CSV and technical pages have separate navigation. [Walkthrough and screenshots](DEMO.md#v05-guided-demonstration)
+- Verified the frozen seven-class ONNX hash and graph, and ran all ten functional ML cases. The vape image produced no detections. The out-of-scope prismatic cell was predicted as pouch. Both routes were conservative. Experimental uploads never requested recycling. [ML cases](../ml/evidence/v05-diagnostic-matrix.json)
+- Passed 60 backend tests, 14 ML tests, the production build, 11 browser cases across fixture and model profiles, the native policy test, and CLI circuit lint. Three model cases were skipped in the fixture run and passed in their model-enabled invocations. Offline startup and SQLite restart persisted results. The local lab passed ten checks.
+- A bounded live Wokwi run verified boot, authentication, actual servo movement during a genuine battery inspection and its matched receipt in the report and SQLite. Four attempts occupied approximately 11 minutes. The hold upload was recorded, with connected dispatch unexecuted after a readiness timeout. The last attempt hit a gateway 503. The remaining connected matrix cases, CLI simulation and physical bench were unexecuted. [Hardware matrix](../wokwi/PyroGate/evidence/v05-guided-verification.md)
+- The source-only UI prerelease excludes model weights. Physical deployment, independent model qualification and redistribution rights remain open.
+
+
 ## Focused three-class demonstration · 2026-11-28
 
 - Scoped the MVP to cylindrical lithium-ion cells, pouch batteries and metal cans. The console now shows MVP classes and the experimental graph's full outputs. Live images stay at quarantine or hold. The previous seven-class and battery-only profiles continue to load. [ADR-019](DECISION_LOG.md#adr-019--focused-three-class-demonstration-and-qualification)

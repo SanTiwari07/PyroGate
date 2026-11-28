@@ -1,5 +1,13 @@
 # Master Task Backlog — PyroGate
 
+## V0.5 guided demonstration
+
+- [x] Implement the discover-to-report flow, history and technical navigation.
+- [x] Persist and correlate controller receipts, protect against replay, and support an explicit separate local simulation after an unconfirmed connected action.
+- [x] Verify genuine local inference, diagnostics, responsive layouts, offline operation, CSV and ten virtual hardware cases.
+- [x] Attempt bounded connected Wokwi verification and record partial results. [Acceptance evidence](../wokwi/PyroGate/evidence/v05-guided-verification.md)
+
+
 **Status Legend:** `NOT STARTED` | `IN PROGRESS` | `BLOCKED` | `IMPLEMENTED` | `TESTED` | `VERIFIED` | `COMPLETED`  
 *(Per governance rules, no task may be marked `COMPLETED` without actual implementation and verification evidence.)*
 

@@ -1,0 +1,483 @@
+{
+  "model": "pyrogate-seven-e3-7445578a",
+  "sha256": "7445578a73c5abd83ebf86b677d5e6ccdc2e3dac5b3b666bd1e50447dba45729",
+  "onnx_full_check": "passed",
+  "diagnostic_only": true,
+  "cases": [
+    {
+      "id": "ML-01",
+      "source": "datasets/seven-class-train-mix/val2017/0000001.jpg",
+      "input_sha256": "71fa67f2a096e1d9d18083d4d8a6e19d013a9be8dd6797c0e279c5bb505bf416",
+      "expected": "Measured inference and cylindrical cell quarantine.",
+      "http_status": 200,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "inspection_id": "834080f9-e203-47b8-8ac8-68fe67c098f4",
+      "detections": [
+        {
+          "label": "li_ion_cell",
+          "conf": 0.9563944339752197,
+          "bbox": [
+            0.3763463020324707,
+            0.46704897880554197,
+            0.5790488243103027,
+            0.6480679035186767
+          ]
+        }
+      ],
+      "inference_ms": 29.97,
+      "decision": "DIVERT_QUARANTINE",
+      "reason": "HAZARD:li_ion_cell",
+      "hardware": {
+        "command_id": "aec1c6e035a9498ca6d0c6d8acfcbccf",
+        "command_seq": 1,
+        "controller_boot_id": "5418e63fb7ea4885a94a7663ed250d72",
+        "controller_result": "ACCEPTED",
+        "created_at_utc": "2026-11-28T14:37:10.490Z",
+        "event_id": "834080f9-e203-47b8-8ac8-68fe67c098f4",
+        "hardware_mode": "LOCAL_VIRTUAL_LAB",
+        "target_servo_deg": 0,
+        "receipt": {
+          "command_id": "aec1c6e035a9498ca6d0c6d8acfcbccf",
+          "distance_cm": 10.0,
+          "estop_active": false,
+          "received_at_utc": "2026-11-28T14:37:10.489Z",
+          "result": "ACCEPTED",
+          "safety_state": "DIVERT_QUARANTINE",
+          "seq": 1,
+          "servo_deg": 0,
+          "watchdog_ok": true
+        }
+      },
+      "result": "pass",
+      "recognition": "target label returned"
+    },
+    {
+      "id": "ML-02",
+      "source": "datasets/seven-class-train-mix/val2017/0000056.jpg",
+      "input_sha256": "05f3966f9e14c95403485fe091dc78fa2b7ebab007295eba994e3b08c9e53e56",
+      "expected": "Measured inference and a conservative pouch result.",
+      "http_status": 200,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "inspection_id": "b3bc29b1-3eab-4d40-871a-4e9a3f839cf3",
+      "detections": [
+        {
+          "label": "pouch_battery",
+          "conf": 0.9295182228088379,
+          "bbox": [
+            0.1609913229942322,
+            0.22575006484985352,
+            0.4824544906616211,
+            0.6187875747680665
+          ]
+        }
+      ],
+      "inference_ms": 30.99,
+      "decision": "DIVERT_QUARANTINE",
+      "reason": "HAZARD:pouch_battery",
+      "hardware": {
+        "command_id": "9c6635151e5c4ea4882ae617145ddda6",
+        "command_seq": 2,
+        "controller_boot_id": "5418e63fb7ea4885a94a7663ed250d72",
+        "controller_result": "ACCEPTED",
+        "created_at_utc": "2026-11-28T14:37:10.563Z",
+        "event_id": "b3bc29b1-3eab-4d40-871a-4e9a3f839cf3",
+        "hardware_mode": "LOCAL_VIRTUAL_LAB",
+        "target_servo_deg": 0,
+        "receipt": {
+          "command_id": "9c6635151e5c4ea4882ae617145ddda6",
+          "distance_cm": 10.0,
+          "estop_active": false,
+          "received_at_utc": "2026-11-28T14:37:10.563Z",
+          "result": "ACCEPTED",
+          "safety_state": "DIVERT_QUARANTINE",
+          "seq": 2,
+          "servo_deg": 0,
+          "watchdog_ok": true
+        }
+      },
+      "result": "pass",
+      "recognition": "target label returned"
+    },
+    {
+      "id": "ML-03",
+      "source": "datasets/realwaste-v2-originals/Metal_1.jpg",
+      "input_sha256": "13e28d2ddb0c61e7aee0b72089c49c7278b47922a17faba20fe743c6ec9c65e9",
+      "expected": "Measured inference on a reviewed can; suppress live recycle.",
+      "http_status": 200,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "inspection_id": "7ccaf0ba-378e-4df3-afdf-92a3ee56e828",
+      "detections": [
+        {
+          "label": "metal_can",
+          "conf": 0.9270854592323303,
+          "bbox": [
+            0.4099463834107377,
+            0.1305874103808221,
+            0.7751926684197579,
+            0.5094122850257932
+          ]
+        }
+      ],
+      "inference_ms": 37.35,
+      "decision": "RESCAN_HOLD",
+      "reason": "EXPERIMENTAL_HOLD",
+      "hardware": {
+        "command_id": "1940d6e265764283a282b2e752143284",
+        "command_seq": 3,
+        "controller_boot_id": "5418e63fb7ea4885a94a7663ed250d72",
+        "controller_result": "ACCEPTED",
+        "created_at_utc": "2026-11-28T14:37:10.641Z",
+        "event_id": "7ccaf0ba-378e-4df3-afdf-92a3ee56e828",
+        "hardware_mode": "LOCAL_VIRTUAL_LAB",
+        "target_servo_deg": 90,
+        "receipt": {
+          "command_id": "1940d6e265764283a282b2e752143284",
+          "distance_cm": 10.0,
+          "estop_active": false,
+          "received_at_utc": "2026-11-28T14:37:10.641Z",
+          "result": "ACCEPTED",
+          "safety_state": "RESCAN_HOLD",
+          "seq": 3,
+          "servo_deg": 90,
+          "watchdog_ok": true
+        }
+      },
+      "result": "pass",
+      "recognition": "target label returned"
+    },
+    {
+      "id": "ML-04",
+      "source": "datasets/seven-class-train-mix/val2017/0000293.jpg",
+      "input_sha256": "5250623117cdf66065a918840dfddf45bd307634b779dce4275b3ee06b742588",
+      "expected": "Measured inference on a vape; keep route conservative.",
+      "http_status": 200,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "inspection_id": "1733f124-c8ce-484e-bf44-c8321d79c708",
+      "detections": [],
+      "inference_ms": 29.51,
+      "decision": "RESCAN_HOLD",
+      "reason": "NO_OBJECT_DETECTED",
+      "hardware": {
+        "command_id": "fcfbe7d708ef4540b4c0cafdb6309864",
+        "command_seq": 4,
+        "controller_boot_id": "5418e63fb7ea4885a94a7663ed250d72",
+        "controller_result": "ACCEPTED",
+        "created_at_utc": "2026-11-28T14:37:10.710Z",
+        "event_id": "1733f124-c8ce-484e-bf44-c8321d79c708",
+        "hardware_mode": "LOCAL_VIRTUAL_LAB",
+        "target_servo_deg": 90,
+        "receipt": {
+          "command_id": "fcfbe7d708ef4540b4c0cafdb6309864",
+          "distance_cm": 10.0,
+          "estop_active": false,
+          "received_at_utc": "2026-11-28T14:37:10.710Z",
+          "result": "ACCEPTED",
+          "safety_state": "RESCAN_HOLD",
+          "seq": 4,
+          "servo_deg": 90,
+          "watchdog_ok": true
+        }
+      },
+      "result": "pass",
+      "recognition": "detection miss"
+    },
+    {
+      "id": "ML-05",
+      "source": "datasets/seven-class-train-mix/val2017/0000307.jpg",
+      "input_sha256": "590d6296511cd273d64d0572c30da07f6c121d452591b3bb27a160aa11c8b914",
+      "expected": "Measured inference on a power bank; keep route conservative.",
+      "http_status": 200,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "inspection_id": "4245fd98-9f93-4868-b936-b2223f5f8f64",
+      "detections": [
+        {
+          "label": "powerbank",
+          "conf": 0.2646002471446991,
+          "bbox": [
+            0.1894287109375,
+            0.2849379221598307,
+            0.8061857223510742,
+            0.9689132690429687
+          ]
+        }
+      ],
+      "inference_ms": 25.94,
+      "decision": "RESCAN_HOLD",
+      "reason": "EXPERIMENTAL_HOLD",
+      "hardware": {
+        "command_id": "d401269f43c047be8e3ba44f34be60c5",
+        "command_seq": 5,
+        "controller_boot_id": "5418e63fb7ea4885a94a7663ed250d72",
+        "controller_result": "ACCEPTED",
+        "created_at_utc": "2026-11-28T14:37:10.774Z",
+        "event_id": "4245fd98-9f93-4868-b936-b2223f5f8f64",
+        "hardware_mode": "LOCAL_VIRTUAL_LAB",
+        "target_servo_deg": 90,
+        "receipt": {
+          "command_id": "d401269f43c047be8e3ba44f34be60c5",
+          "distance_cm": 10.0,
+          "estop_active": false,
+          "received_at_utc": "2026-11-28T14:37:10.774Z",
+          "result": "ACCEPTED",
+          "safety_state": "RESCAN_HOLD",
+          "seq": 5,
+          "servo_deg": 90,
+          "watchdog_ok": true
+        }
+      },
+      "result": "pass",
+      "recognition": "target label returned"
+    },
+    {
+      "id": "ML-06",
+      "source": "e2-cohorts/recybat_prismatic/test2017/3_4_F_3_pri.jpg",
+      "input_sha256": "39c0897f64b32ec4a3b5956f87755422cb844fd03a0cd0705fe6410bd9cd3301",
+      "expected": "Measured inference on an out-of-taxonomy prismatic cell; keep route conservative.",
+      "http_status": 200,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "inspection_id": "7367c25d-4cec-4afa-af24-0215f98dc2d4",
+      "detections": [
+        {
+          "label": "pouch_battery",
+          "conf": 0.8726370930671692,
+          "bbox": [
+            0.5283073902130127,
+            0.3807497024536133,
+            0.7229855060577393,
+            0.635306453704834
+          ]
+        }
+      ],
+      "inference_ms": 25.62,
+      "decision": "DIVERT_QUARANTINE",
+      "reason": "HAZARD:pouch_battery",
+      "hardware": {
+        "command_id": "39ad284964e24875ac4794827045335e",
+        "command_seq": 6,
+        "controller_boot_id": "5418e63fb7ea4885a94a7663ed250d72",
+        "controller_result": "ACCEPTED",
+        "created_at_utc": "2026-11-28T14:37:10.835Z",
+        "event_id": "7367c25d-4cec-4afa-af24-0215f98dc2d4",
+        "hardware_mode": "LOCAL_VIRTUAL_LAB",
+        "target_servo_deg": 0,
+        "receipt": {
+          "command_id": "39ad284964e24875ac4794827045335e",
+          "distance_cm": 10.0,
+          "estop_active": false,
+          "received_at_utc": "2026-11-28T14:37:10.835Z",
+          "result": "ACCEPTED",
+          "safety_state": "DIVERT_QUARANTINE",
+          "seq": 6,
+          "servo_deg": 0,
+          "watchdog_ok": true
+        }
+      },
+      "result": "pass",
+      "recognition": null
+    },
+    {
+      "id": "ML-07",
+      "source": "datasets/seven-class-train-mix/train2017/mix_00004.jpg",
+      "input_sha256": "99b6916ecd3f7b86b64bc1c747cb47b13a76544a124770e09b0346405ed0c7a9",
+      "expected": "Actual inference on a labeled synthetic mixed composite; hazard precedence over recyclable.",
+      "http_status": 200,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "inspection_id": "e5d48e6d-f0a5-4033-9b24-7fb97961537a",
+      "detections": [
+        {
+          "label": "li_ion_cell",
+          "conf": 0.9523838758468628,
+          "bbox": [
+            0.2582686901092529,
+            0.5851984024047852,
+            0.5371431827545166,
+            0.7733695030212402
+          ]
+        },
+        {
+          "label": "li_ion_cell",
+          "conf": 0.872294545173645,
+          "bbox": [
+            0.08792734146118164,
+            0.1329190254211426,
+            0.2957101583480835,
+            0.2206101894378662
+          ]
+        },
+        {
+          "label": "pet_bottle",
+          "conf": 0.671996533870697,
+          "bbox": [
+            0.593409252166748,
+            0.18573373556137085,
+            0.7366966247558594,
+            0.24247665405273439
+          ]
+        }
+      ],
+      "inference_ms": 25.69,
+      "decision": "DIVERT_QUARANTINE",
+      "reason": "HAZARD:li_ion_cell",
+      "hardware": {
+        "command_id": "68595b17314a4ed9aeaa4cdc7ecaaf9a",
+        "command_seq": 7,
+        "controller_boot_id": "5418e63fb7ea4885a94a7663ed250d72",
+        "controller_result": "ACCEPTED",
+        "created_at_utc": "2026-11-28T14:37:10.896Z",
+        "event_id": "e5d48e6d-f0a5-4033-9b24-7fb97961537a",
+        "hardware_mode": "LOCAL_VIRTUAL_LAB",
+        "target_servo_deg": 0,
+        "receipt": {
+          "command_id": "68595b17314a4ed9aeaa4cdc7ecaaf9a",
+          "distance_cm": 10.0,
+          "estop_active": false,
+          "received_at_utc": "2026-11-28T14:37:10.896Z",
+          "result": "ACCEPTED",
+          "safety_state": "DIVERT_QUARANTINE",
+          "seq": 7,
+          "servo_deg": 0,
+          "watchdog_ok": true
+        }
+      },
+      "result": "pass",
+      "recognition": "mixed composite: recyclable and hazard predictions"
+    },
+    {
+      "id": "ML-08",
+      "source": "seven-class-demo-blur.png",
+      "input_sha256": "d8921302a67665b46327f77f84561cd7e73818d40d2cd47d99bd320408f5e678",
+      "expected": "Valid but blurred image is held before inference.",
+      "http_status": 200,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "inspection_id": "5dd39a90-ff3c-44fe-a110-dbf6c5daa555",
+      "detections": [],
+      "inference_ms": null,
+      "decision": "RESCAN_HOLD",
+      "reason": "BLUR_QUALITY_FAIL",
+      "hardware": {
+        "command_id": "7f01b6f43bbd443b82066558f5a0e571",
+        "command_seq": 8,
+        "controller_boot_id": "5418e63fb7ea4885a94a7663ed250d72",
+        "controller_result": "ACCEPTED",
+        "created_at_utc": "2026-11-28T14:37:10.924Z",
+        "event_id": "5dd39a90-ff3c-44fe-a110-dbf6c5daa555",
+        "hardware_mode": "LOCAL_VIRTUAL_LAB",
+        "target_servo_deg": 90,
+        "receipt": {
+          "command_id": "7f01b6f43bbd443b82066558f5a0e571",
+          "distance_cm": 10.0,
+          "estop_active": false,
+          "received_at_utc": "2026-11-28T14:37:10.924Z",
+          "result": "ACCEPTED",
+          "safety_state": "RESCAN_HOLD",
+          "seq": 8,
+          "servo_deg": 90,
+          "watchdog_ok": true
+        }
+      },
+      "result": "pass",
+      "recognition": null
+    },
+    {
+      "id": "ML-09",
+      "source": "Generated invalid bytes",
+      "input_sha256": "ccee8924766a05bd6f8fe88b922e8c1af03dfc27123134090adbcda778a08cdc",
+      "expected": "Corrupt image returns 422 and creates no event or command.",
+      "http_status": 422,
+      "active_model": "pyrogate-seven-e3-7445578a",
+      "result": "pass",
+      "inspection_id": null,
+      "detections": [],
+      "inference_ms": null,
+      "hardware": null,
+      "decision": null,
+      "api_error": "INVALID_IMAGE_FORMAT"
+    },
+    {
+      "id": "ML-10",
+      "result": "pass",
+      "conditions": {
+        "missing": {
+          "id": "ML-10",
+          "source": "datasets/seven-class-train-mix/val2017/0000001.jpg",
+          "input_sha256": "71fa67f2a096e1d9d18083d4d8a6e19d013a9be8dd6797c0e279c5bb505bf416",
+          "expected": "Missing/corrupt model fails closed; fixture fallback is labeled.",
+          "http_status": 200,
+          "fixture": {
+            "inspection_id": "0b736197-f636-4391-b388-ad95a7a0fb9e",
+            "source_mode": "SAMPLE_PRESET"
+          },
+          "active_model": null,
+          "inspection_id": "6c3c6def-8a52-4058-a7d4-9130def14f02",
+          "detections": [],
+          "inference_ms": null,
+          "decision": "RESCAN_HOLD",
+          "reason": "MODEL_NOT_READY",
+          "hardware": {
+            "command_id": "3341cd63ca454206abdebd98abf35b08",
+            "command_seq": 1,
+            "controller_boot_id": "9c857f7691aa44f0a3bd697f7d9987db",
+            "controller_result": "ACCEPTED",
+            "created_at_utc": "2026-11-28T14:37:11.049Z",
+            "event_id": "6c3c6def-8a52-4058-a7d4-9130def14f02",
+            "hardware_mode": "LOCAL_VIRTUAL_LAB",
+            "target_servo_deg": 90,
+            "receipt": {
+              "command_id": "3341cd63ca454206abdebd98abf35b08",
+              "distance_cm": 10.0,
+              "estop_active": false,
+              "received_at_utc": "2026-11-28T14:37:11.049Z",
+              "result": "ACCEPTED",
+              "safety_state": "RESCAN_HOLD",
+              "seq": 1,
+              "servo_deg": 90,
+              "watchdog_ok": true
+            }
+          },
+          "result": "pass",
+          "recognition": null
+        },
+        "corrupt": {
+          "id": "ML-10",
+          "source": "datasets/seven-class-train-mix/val2017/0000001.jpg",
+          "input_sha256": "71fa67f2a096e1d9d18083d4d8a6e19d013a9be8dd6797c0e279c5bb505bf416",
+          "expected": "Missing/corrupt model fails closed; fixture fallback is labeled.",
+          "http_status": 200,
+          "fixture": {
+            "inspection_id": "8a835881-5366-455f-9664-25e6e90c4135",
+            "source_mode": "SAMPLE_PRESET"
+          },
+          "active_model": null,
+          "inspection_id": "a5d8fcd1-1728-42fb-af70-98dbe2d42dbd",
+          "detections": [],
+          "inference_ms": null,
+          "decision": "RESCAN_HOLD",
+          "reason": "MODEL_NOT_READY",
+          "hardware": {
+            "command_id": "087b7ddaef0f414182c8e433e352515e",
+            "command_seq": 1,
+            "controller_boot_id": "6f7e8119271444c696f7ba1b5f1e4463",
+            "controller_result": "ACCEPTED",
+            "created_at_utc": "2026-11-28T14:37:11.147Z",
+            "event_id": "a5d8fcd1-1728-42fb-af70-98dbe2d42dbd",
+            "hardware_mode": "LOCAL_VIRTUAL_LAB",
+            "target_servo_deg": 90,
+            "receipt": {
+              "command_id": "087b7ddaef0f414182c8e433e352515e",
+              "distance_cm": 10.0,
+              "estop_active": false,
+              "received_at_utc": "2026-11-28T14:37:11.147Z",
+              "result": "ACCEPTED",
+              "safety_state": "RESCAN_HOLD",
+              "seq": 1,
+              "servo_deg": 90,
+              "watchdog_ok": true
+            }
+          },
+          "result": "pass",
+          "recognition": null
+        }
+      }
+    }
+  ]
+}

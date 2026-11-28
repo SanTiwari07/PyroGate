@@ -1,5 +1,12 @@
 # Project Progress Dashboard — PyroGate
 
+## V0.5 guided product demonstration · 2026-11-28
+
+The guided client runs from landing through inspection report. History, source-aware CSV, model research and hardware controls remain accessible from separate routes. Server-side execution records preserve the inspection decision, command correlation and controller receipt through refresh and restart. The default automatic mode uses the local controller when an authenticated connected Wokwi session is unavailable.
+
+Functional ONNX, responsive browser and virtual-controller gates passed. Wokwi coverage is partial, including a fresh boot and a real battery upload matched through the guided report. The source-only release gate remains independent of model qualification and physical testing. [Evidence and case outcomes](../wokwi/PyroGate/evidence/v05-guided-verification.md)
+
+
 **Last Updated:** 2026-11-28  
 **Current Phase:** Integrated educational demonstration verified on `main`.
 

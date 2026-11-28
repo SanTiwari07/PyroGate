@@ -1,5 +1,24 @@
 # Judge Demonstration Plan & Video Script — PyroGate
 
+## V0.5 guided demonstration
+
+1. Open PyroGate and use **How It Works** or try the illustrated chute. Select **Get Started**.
+2. Choose **Upload an image** with an authorized local model and image, or **Run a test scenario** for a labeled fixture. Use Lithium-ion cell, Blurry frame and Clean PET bottle to show quarantine, hold and diagnostic recycling.
+3. Review the **Inspection analysis**, then **See safety decision**. The analysis records observed objects and the decision explains why the safety policy permitted its route.
+4. Select **View sorting process** and **Run sorting process**. Automatic prefers a ready connected ESP32 with a valid operator token. Otherwise it uses the local Virtual Hardware Lab. Its startup places a simulated item in the hopper. Use the E-stop to close the gate and release and reset the latch before commanding again.
+5. Open the **Inspection report**. Compare the permitted route with the controller acknowledgement and observed angle. Use **View history** to reopen records or export CSV. A separate local simulation is an explicit action after an unconfirmed Wokwi command expires and its maximum dwell has ended.
+
+Run `.\start.ps1 -Offline` after dependencies and any authorized model are installed. The most recent uploaded preview is stored in this browser. SQLite keeps the inspection and execution data. Wokwi can be opened independently via the public standalone link or configured as a separate authenticated connected simulator.
+
+| View | Actual screenshots |
+| --- | --- |
+| Before | [Desktop console](../docs/screenshots/console-desktop.png) · [Mobile console](../docs/screenshots/console-mobile.png) |
+| Discover and choose | [Landing](../docs/screenshots/v05-landing.png) · [Get Started](../docs/screenshots/v05-get-started.png) · [Mobile landing](../docs/screenshots/v05-mobile-landing.png) |
+| Inspect | [Upload](../docs/screenshots/v05-upload.png) · [Scenarios](../docs/screenshots/v05-scenario.png) · [Analysis](../docs/screenshots/v05-analysis.png) · [Mobile analysis](../docs/screenshots/v05-mobile-analysis.png) · [Decision](../docs/screenshots/v05-decision.png) |
+| Review | [Virtual sorting](../docs/screenshots/v05-virtual-sorting.png) · [Connected sorting](../docs/screenshots/v05-connected.png) · [Report](../docs/screenshots/v05-report.png) · [Mobile report](../docs/screenshots/v05-mobile-report.png) · [History](../docs/screenshots/v05-history.png) · [Technology](../docs/screenshots/v05-technology.png) |
+
+The battery image visible in the V0.5 captures is from RecyBat24 v3 by Ximena Carolina Acaro Chacón, Fabrizio Lo Scudo, Gregorio Cappuccino and Carmine Dodaro, under CC BY 4.0. The screenshots scale the source image and show the actual application’s detection overlay where applicable. [Source dataset](https://zenodo.org/records/15232653) · [License](https://creativecommons.org/licenses/by/4.0/)
+
 ## Current judge walkthrough
 
 1. Set up `.\start.ps1` once. For the presentation, run `.\start.ps1 -Offline` and open the local console. Prepare a rights-cleared hazard photo if the authorized experimental ONNX export is installed. The model status in the dashboard confirms inference availability.
