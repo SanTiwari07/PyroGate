@@ -1,6 +1,8 @@
 # PyroGate V0.1 checkpoint
 
-**Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.1` · **Milestone** Local intake workflow and standalone ESP32 demonstrated.
+**Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.1` · **Milestone** V0.1 release baseline verified.
+
+[Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) · The shared project opens without signing in. Wokwi builds and runs the ESP32 firmware independently of the dashboard.
 
 ## Implemented and verified
 
@@ -8,7 +10,7 @@
 - SQLite WAL event ledger with SHA-256 links, source-aware history, and recorded counts. A clean, hazard, and blur run persisted through termination and restart of the Uvicorn process. All three event IDs and counts matched after restart.
 - React/Vite console with image preview, scenario controls, history, metrics, and an SVG chute using actual API responses. A lost connection clears the prior route and holds at 90°. Verified in Edge at desktop and 375 px widths. [Desktop evidence](../docs/screenshots/console-desktop.png) · [Mobile evidence](../docs/screenshots/console-mobile.png)
 - ESP32 circuit and policy in `wokwi/PyroGate/`. Arduino CLI 1.6.0 with ESP32 cores 3.3.0 and 3.3.12 compiled successfully. The 3.3.12 ELF also passed a browser rerun of boot, detection, recycle, watchdog, and quarantine. The simulator exercised eight standalone scenarios. Wokwi CLI 0.29.1 lint passed with an informational note for the DevKitC v4 part. [Wokwi evidence](../wokwi/PyroGate/evidence/browser-verification.md)
-- 31 backend tests passed. Four Playwright tests passed. TypeScript and Vite production build passed. The native C++ policy test passed with warnings treated as errors, including the exact watchdog boundary and millisecond counter rollover.
+- The release regression passed 31 backend tests and five Playwright tests, including the dashboard link to the official Wokwi project. TypeScript and Vite production build, ESP32 core 3.3.12 compilation, and Wokwi lint passed. The prior native C++ policy test verified the exact watchdog boundary and millisecond counter rollover.
 
 ## Run and resume
 
@@ -34,8 +36,8 @@ Architecture and paths are recorded in [ADR-010](DECISION_LOG.md#adr-010-local-v
 ## Open and deferred
 
 - No blocking browser or API defect identified in the executed suite. The Python test runner emitted a Starlette/AnyIO alias deprecation warning. ESP32 core/library compilation emitted third-party warnings.
-- Automated Wokwi scenario execution requires `WOKWI_CLI_TOKEN`. Audible buzzer output was not independently measured. Public hosting and ESP32/dashboard synchronization are deferred.
-- Repository/model licensing selection, AI inference and measured recall, live camera and temporal voting, review/export, and cloud deployment remain open.
+- Automated Wokwi scenario execution requires `WOKWI_CLI_TOKEN`. Audible buzzer output was not independently measured. ESP32/dashboard synchronization remains deferred.
+- V0.1 is a deterministic prototype with fixture-based inspections. Training, inference, and model benchmarks are outside this release. Review/export and cloud deployment remain open.
 - The public Devpost rules resolved the Theme Track rubric weights. Wokwi-only eligibility, account registration, and sponsor conditions still require confirmation. [Official Devpost rules](https://arbiter-hacks-v1.devpost.com/rules)
 
-**Next milestone** Resolve ADR-007 and integrate a licensed seven-class ONNX detector with held-out hazard recall and latency measurements.
+**Release scope** Keep the test fixtures visibly labeled and use inert demonstration objects. Record future requirements before changing the inspection or actuator contracts.
