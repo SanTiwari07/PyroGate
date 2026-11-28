@@ -42,3 +42,15 @@ $env:PYTHONPATH = (Resolve-Path .tools/yolox).Path
 ```
 
 The trainer validates file and annotation hashes, trains one local CUDA process from random initialization, evaluates on the validation split each epoch, and atomically replaces latest.pth. It saves best.pth and per-epoch validation metrics. The target epoch, batch size, and validation patience are configurable. To continue this run, repeat the command with the same data, run directory, and batch size, add --resume, and set --epochs above the completed epoch count.
+
+## Export, evaluate, and run the model
+
+```powershell
+& $mlPython -m pip install -r ml/requirements-export.txt
+& $mlPython ml/export_batteries.py .tools/datasets/battery-v1 .tools/battery-run/best.pth .tools/battery-onnx
+& $mlPython ml/evaluate_batteries.py .tools/datasets/battery-v1 .tools/battery-onnx .tools/battery-test-metrics.json
+$env:PYROGATE_MODEL_DIR = (Resolve-Path .tools/battery-onnx).Path
+.\start.ps1 -BackendPort 8180 -FrontendPort 5183
+```
+
+Export verifies the native/ONNX outputs on 12 validation images before creating model metadata. The held-out evaluator reports two-class COCO AP, class precision/recall and confusion at IoU 0.5 and confidence 0.55, aggregate battery localization recall, and warmed CPU P95 for preprocessing, model and NMS on two threads. Select checkpoints and thresholds on validation. The test images contain only documented battery specimens.

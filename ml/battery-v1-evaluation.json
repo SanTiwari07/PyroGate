@@ -1,0 +1,52 @@
+{
+  "confidence": 0.55,
+  "confusion_labels": [
+    "li_ion_cell",
+    "pouch_battery",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      75
+    ],
+    [
+      0,
+      0,
+      269
+    ],
+    [
+      0,
+      34,
+      0
+    ]
+  ],
+  "cpu_threads": 2,
+  "hazard_localization_recall": 0.0,
+  "images": 329,
+  "iou": 0.5,
+  "latency_p95_ms": 32.86278001032769,
+  "map50": 0.03573004864461431,
+  "map50_95": 0.006283999365479276,
+  "model_bytes": 3728479,
+  "model_version": "pyrogate-battery-alpha-e8-a3acae2a",
+  "per_class": {
+    "li_ion_cell": {
+      "fn": 75,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "pouch_battery": {
+      "fn": 269,
+      "fp": 34,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    }
+  },
+  "specimens": 13,
+  "split": "test"
+}

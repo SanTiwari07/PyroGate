@@ -13,6 +13,12 @@
 
 **Experimental battery detector.** Created and revalidated an original-image split with 62 train, 13 validation and 13 held-out specimens. The GPU smoke test completed 8 optimizer steps and full validation. Mean loss was 90.50, peak allocated CUDA memory 1,971.9 MiB, and validation mAP50 was 0.0 for this eight-step checkpoint. Training and export are separate from the seven-class release, which still requires verified coverage. [ADR-011](DECISION_LOG.md#adr-011--experimental-battery-only-detector)
 
+### PyroGate V0.2 Experimental Battery Detector
+
+- Completed eight local GPU epochs with 188 optimizer steps per epoch. Mean training loss fell from 79.04 to 13.06. Validation selected epoch 8 at mAP50 3.12% and mAP50–95 0.52%. A separate smoke-test checkpoint resumed at epoch 2 and produced a new checkpoint and validation report.
+- Exported pyrogate-battery-alpha-e8-a3acae2a to ONNX (3,728,479 bytes). PyTorch and ONNX matched on 12 validation images and two retained detections. Maximum retained-box difference was 0.00763 px and maximum confidence difference was 0.0000105.
+- Held-out evaluation covered 329 images, 13 specimens, and 344 labeled batteries. At confidence 0.55 and IoU 0.50, hazard localization recall was 0%, with 344 missed boxes and 34 false positives. mAP50 was 3.57% and mAP50–95 was 0.63%. Warmed two-thread CPU P95 was 32.86 ms for preprocessing, inference and NMS. [Metrics and confusion matrix](../ml/battery-v1-evaluation.json)
+- The export and checkpoints are local. The two-class model remains experimental and below the hazard-recall target. The seven-class release still needs verified vape, powerbank, and recyclable data. No prerelease was published. Resume the existing standalone run and review validation before using a fresh holdout for release evaluation. [ML commands](../ml/README.md)
 ## V0.1 release checkpoint
 
 **Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.1` · **Milestone** V0.1 release baseline verified.
