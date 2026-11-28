@@ -1,6 +1,6 @@
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Activity, ArrowRight, CircleAlert, ClipboardList, Cpu, FlaskConical, PackageCheck, Shield, Wifi, WifiOff } from 'lucide-react'
+import { Activity, ArrowRight, CircleAlert, ClipboardList, Cpu, Download, FlaskConical, PackageCheck, Shield, Wifi, WifiOff } from 'lucide-react'
 import { DigitalTwin } from './DigitalTwin'
 import { ConnectedWokwi } from './ConnectedWokwi'
 import { VirtualHardwareLab } from './VirtualHardwareLab'
@@ -16,6 +16,7 @@ function App() {
   const [virtualBoot, setVirtualBoot] = useState<string | null>(null)
   const [switchError, setSwitchError] = useState('')
   const [switching, setSwitching] = useState(false)
+  const [labBusy, setLabBusy] = useState(false)
   const { connection, model, event, events, metrics, historyError } = state
   const online = connection === 'online'
   const offline = connection === 'offline'
@@ -40,7 +41,7 @@ function App() {
   }
 
   async function selectHardware(mode: typeof hardwareMode) {
-    if (mode === hardwareMode || state.busy || switching) return
+    if (mode === hardwareMode || state.busy || switching || labBusy) return
     setSwitching(true)
     setSwitchError('')
     try {
@@ -85,7 +86,14 @@ function App() {
 
       <section className="panel history" id="events" aria-labelledby="history-title">
         <div className="panel-head"><div><span className="eyebrow"><ClipboardList size={15}/> Audit ledger</span><h2 id="history-title">Recent inspections</h2></div>
-          <span className="mono muted" data-testid="upload-count">{metrics ? metrics.upload_events + (metrics.upload_events === 1 ? ' upload' : ' uploads') : '— uploads'}</span></div>
+          <div className="history-tools">
+            <span className="mono muted" data-testid="upload-count">{metrics ? metrics.upload_events + (metrics.upload_events === 1 ? ' upload' : ' uploads') : '— uploads'}</span>
+            {online && !historyError && events.length > 0 &&
+              <a className="export-link" href="/api/v1/export/csv" download title="Download up to 1,000 recent inspections">
+                <Download size={15} /> Export CSV
+              </a>}
+          </div>
+        </div>
         {(historyError || offline) && <p className="muted" role="status">Records may be stale while the ledger is unavailable.</p>}
         {events.length === 0 ? <div className="empty"><ClipboardList size={24}/><p>{metrics ? 'No inspections recorded yet.' : 'Waiting for ledger records.'}</p></div> :
           <div className="table-scroll" tabIndex={0} role="region" aria-label="Recent inspection records">
@@ -103,12 +111,12 @@ function App() {
       <section id="hardware" className="hardware-modes" aria-labelledby="hardware-mode-title">
         <h2 id="hardware-mode-title">Hardware mode</h2>
         <div className="switch" role="group" aria-label="Hardware operating mode">
-          {modes.map(([mode, title]) => <button type="button" key={mode} disabled={switching || state.busy}
+          {modes.map(([mode, title]) => <button type="button" key={mode} disabled={switching || state.busy || labBusy}
             aria-pressed={hardwareMode === mode} onClick={() => void selectHardware(mode)}>{title}</button>)}
         </div>
         {switchError && <p className="error" role="alert">{switchError}</p>}
       </section>
-      {hardwareMode === 'virtual' && <VirtualHardwareLab bootId={virtualBoot} onOpen={setVirtualBoot} onClose={stopLab}/>}
+      {hardwareMode === 'virtual' && <VirtualHardwareLab bootId={virtualBoot} onOpen={setVirtualBoot} onClose={stopLab} onBusyChange={setLabBusy}/>}
       {hardwareMode === 'connected' && <ConnectedWokwi onRecorded={state.refresh} token={operatorToken} setToken={setOperatorToken}/>}
       <section className="hardware" aria-labelledby="standalone-wokwi-title">
         <div><span className="eyebrow"><Cpu size={16}/> ESP32 hardware</span><h2 id="standalone-wokwi-title">Standalone Wokwi</h2>

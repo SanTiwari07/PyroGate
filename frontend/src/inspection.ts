@@ -13,7 +13,7 @@ const reasons: Record<string, string> = {
   MODEL_NOT_READY: 'The detector is unavailable. The chute stays closed.',
   DETECTOR_FAILURE: 'Detector failure. The chute stays closed.',
   EXPERIMENTAL_HOLD: 'The experimental detector holds this image for review.',
-  NO_OBJECT_DETECTED: 'No object was detected.',
+  NO_OBJECT_DETECTED: 'No object was detected. The chute stays on hold.',
   SUBTHRESHOLD_RECYCLE: 'Confidence is below the recycling threshold.',
   THERMAL_ANOMALY: 'Thermal input reached the quarantine threshold.',
 }
@@ -113,10 +113,13 @@ export function useInspection() {
       void refresh()
     } catch (failure) {
       if (current === version.current) {
-        setError(failure instanceof Error ? failure.message : 'Inspection failed. Try again.')
         if (failure instanceof APIError && failure.connectionFailure) {
+          setError(failure.message + ' Check the event log after reconnecting before submitting again.')
           setConnection('offline')
           setModel(null)
+          void refresh()
+        } else {
+          setError(failure instanceof Error ? failure.message : 'Inspection failed. Try again.')
         }
       }
     } finally {

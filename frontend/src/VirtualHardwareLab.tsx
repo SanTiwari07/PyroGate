@@ -31,8 +31,8 @@ function control(bootId: string, action: string, distance?: number | null) {
   })
 }
 
-export function VirtualHardwareLab({ bootId, onOpen, onClose }: {
-  bootId: string | null; onOpen: (id: string) => void; onClose: () => Promise<void>
+export function VirtualHardwareLab({ bootId, onOpen, onClose, onBusyChange }: {
+  bootId: string | null; onOpen: (id: string) => void; onClose: () => Promise<void>; onBusyChange: (busy: boolean) => void
 }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [distance, setDistance] = useState(30)
@@ -67,6 +67,7 @@ export function VirtualHardwareLab({ bootId, onOpen, onClose }: {
     sending.current = true
     ++version.current
     setBusy(true)
+    onBusyChange(true)
     setError('')
     try {
       if (action === 'close') {
@@ -85,6 +86,7 @@ export function VirtualHardwareLab({ bootId, onOpen, onClose }: {
     } finally {
       sending.current = false
       setBusy(false)
+      onBusyChange(false)
     }
   }
 

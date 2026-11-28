@@ -1,5 +1,26 @@
 import { expect, test } from '@playwright/test'
 
+test('keeps hardware mode locked while the virtual controller opens', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Virtual Hardware Lab', exact: true }).click()
+  const connected = page.getByRole('button', { name: 'Connected Wokwi', exact: true })
+  let release!: () => void
+  const opening = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/api/v1/virtual/session', async route => {
+    await opening
+    await route.continue()
+  })
+  try {
+    await page.getByRole('button', { name: 'Start Virtual Lab' }).click()
+    await expect(connected).toBeDisabled()
+  } finally {
+    release()
+  }
+  await expect(page.getByText('Virtual link active')).toBeVisible()
+  await connected.click()
+  await expect(page.getByRole('region', { name: 'Connected Wokwi' })).toBeVisible()
+})
+
 test('runs the Virtual Hardware Lab with only loopback network access', async ({ page }, testInfo) => {
   const origin = new URL(testInfo.project.use.baseURL!).origin
   await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort())
@@ -40,6 +61,9 @@ test('runs the Virtual Hardware Lab with only loopback network access', async ({
     await expect(lab.getByTestId('virtual-watchdog')).toHaveText('Ready')
     await expect(servo).toHaveText('90°')
     await expect(page.getByRole('cell', { name: 'Test fixture · Virtual Lab' }).first()).toBeVisible()
+    const downloaded = page.waitForEvent('download')
+    await page.getByRole('link', { name: 'Export CSV' }).click()
+    expect((await downloaded).suggestedFilename()).toBe('pyrogate_audit.csv')
 
     await page.setViewportSize({ width: 375, height: 850 })
     await expect(lab.getByRole('slider')).toBeVisible()
@@ -65,6 +89,8 @@ test('dispatches a seven-class ONNX upload through the local controller', async 
     await expect(lab.getByText(/10 CM · OBJECT PRESENT/)).toBeVisible()
     await page.getByRole('button', { name: 'Upload image', exact: true }).click()
     await expect(page.getByText('Experimental seven-class detector')).toBeVisible()
+    await page.getByText('Evaluation and limitations', { exact: true }).click()
+    await expect(page.getByText(/Vape recall was 15.79%/)).toBeVisible()
     await page.getByLabel('Image file').setInputFiles(image!)
     const submitted = page.waitForResponse(response => response.url().endsWith('/api/v1/inspect'))
     await page.getByRole('button', { name: 'Inspect and send to Virtual Lab' }).click()

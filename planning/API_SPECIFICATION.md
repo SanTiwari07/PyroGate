@@ -105,6 +105,7 @@
 ### `API-006` & `API-007`: `GET /api/v1/export/jsonl` & `GET /api/v1/export/csv`
 - `API-006` returns `application/x-ndjson` lines containing `image_rel_path`, `decision`, `operator_label`, `ground_truth_class`, and normalized YOLO bounding-box annotations.
 - `API-007` returns `text/csv` with `Content-Disposition: attachment; filename="pyrogate_audit.csv"`.
+  The local preview accepts `limit` from 1 to 1,000, defaults to 1,000 and orders the latest events first. An empty ledger yields a header row. CSV includes source and hardware fields, the recorded decision and the stored chain links. Formula-like text fields are escaped for spreadsheet applications. Canonical event JSON remains in SQLite for hash verification.
 
 ### `API-008`: `GET /api/v1/device/command`
 - **Query Params:** `device_id` (required, e.g., `wokwi-esp32-01`), `last_seq` (integer, default `0`).

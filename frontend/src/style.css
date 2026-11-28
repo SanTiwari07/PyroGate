@@ -41,6 +41,9 @@ h2 { font-size: clamp(1.55rem, 2.5vw, 2.15rem); margin-top: 6px; }
 .workspace { @apply grid gap-4; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
 .panel { background: #fff; border-radius: 24px; padding: clamp(15px, 2.3vw, 27px); min-width: 0; }
 .panel-head { align-items: start; margin-bottom: 17px; }
+.history-tools { display: grid; justify-items: end; gap: 6px; flex-shrink: 0; }
+.export-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; font-size: .81rem; font-weight: 700; }
+.export-link:hover { background: #edf1ec; }
 .switch { @apply grid grid-cols-2 gap-1; background: #edf0eb; border-radius: 10px; padding: 4px; }
 .switch button { @apply flex items-center justify-center gap-1.5; border-radius: 7px; min-height: 37px; font-size: .83rem; font-weight: 650; }
 .switch button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 2px #192b151a; }
@@ -76,6 +79,9 @@ h2 { font-size: clamp(1.55rem, 2.5vw, 2.15rem); margin-top: 6px; }
 .detection-overlay rect { fill: none; stroke: #ff4f36; stroke-width: 2.5; }
 .detection-labels { margin: 0; padding-left: 1.25rem; font-size: .85rem; }
 .model-scope { margin: 0; font-size: .85rem; overflow-wrap: anywhere; }
+.model-scope details { margin-top: 6px; }
+.model-scope summary { cursor: pointer; font-weight: 700; }
+.model-scope details p { margin-top: 4px; }
 .schematic { background-color: #eef2ed; background-image: radial-gradient(#ccd4c9 1px, transparent 1px); background-size: 16px 16px; border: 1px solid #d7dfd6; border-radius: 13px; padding: 10px 6px; }
 .schematic svg { width: 100%; height: clamp(210px, 25vw, 310px); }
 .schematic text { fill: #425143; font: 750 11px Consolas, monospace; letter-spacing: .07em; }

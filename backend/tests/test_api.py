@@ -1,3 +1,4 @@
+import csv
 import io
 from concurrent.futures import ThreadPoolExecutor
 
@@ -178,3 +179,20 @@ def test_seven_class_detector_routing(tmp_path, label, confidence, expected, rea
         result = upload(client, image_bytes()).json()
         assert (result["cmd"], result["reason"]) == (expected, reason)
         assert result["model_mode"] == "seven_class"
+
+
+def test_csv_export_preserves_source_and_hashes(client):
+    header_only = client.get("/api/v1/export/csv")
+    assert list(csv.DictReader(io.StringIO(header_only.text))) == []
+    fixture = run(client, "clean")
+    live = upload(client, image_bytes()).json()
+    response = client.get("/api/v1/export/csv")
+    assert response.headers["content-disposition"] == 'attachment; filename="pyrogate_audit.csv"'
+    rows = list(csv.DictReader(io.StringIO(response.text)))
+    assert len(rows) == 2
+    for row, event in zip(rows, [live, fixture]):
+        for field in ("event_id", "source_mode", "prev_hash", "sha256_hash"):
+            assert row[field] == event[field]
+    limited = client.get("/api/v1/export/csv?limit=1")
+    assert [row["event_id"] for row in csv.DictReader(io.StringIO(limited.text))] == [live["event_id"]]
+    assert client.get("/api/v1/export/csv?limit=1001").status_code == 422

@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, File, Form, Header, Query, UploadFile
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from PIL import Image
 from pydantic import BaseModel, ConfigDict, TypeAdapter
 from starlette.exceptions import HTTPException
@@ -341,6 +341,13 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
     @app.get("/api/v1/metrics")
     def metrics():
         return ledger.metrics()
+
+    @app.get("/api/v1/export/csv", response_class=Response)
+    def export_csv(limit: Annotated[int, Query(ge=1, le=1000)] = 1000):
+        return Response(ledger.recent_csv(limit), media_type="text/csv", headers={
+            "Content-Disposition": 'attachment; filename="pyrogate_audit.csv"',
+            "Cache-Control": "no-store",
+        })
 
     return app
 

@@ -43,13 +43,17 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(2500) })
   } catch {
-    throw new APIError('Backend connection interrupted. Try again when it reconnects.', true)
+    throw new APIError('Backend connection interrupted.', true)
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null)
     throw new APIError(body?.error?.message || 'Backend unavailable. Start or reconnect the local API.', response.status >= 500)
   }
-  return response.json()
+  try {
+    return await response.json()
+  } catch {
+    throw new APIError('The backend returned an unreadable response.', true)
+  }
 }
 
 export function validateActuation(event: Inspection) {

@@ -52,17 +52,25 @@ export function Intake({ connection, model, event, busy, error, inspect, wokwiTo
       </ol>}
       <label className="file-label">Image file<input type="file" accept=".jpg,.jpeg,.png,.webp" disabled={busy}
         onChange={e => setFile(e.target.files?.[0] ?? null)} /></label>
-      <small>JPEG, PNG, or WebP · 5 MiB max. {model?.onnx_ready ? 'Detector ready.' : 'Image checks are available. Inference requires a model.'}</small>
+      <small>JPEG, PNG, or WebP · 5 MiB max. {model?.onnx_ready ? 'Local inference available.' :
+        connection === 'online' ? 'Image checks are available. Use Test scenarios to demonstrate routing without a model.' :
+        'Detector status will appear when the backend connects.'}</small>
       {model?.model_mode === 'experimental_battery' && <p className="model-scope">
         <strong>Experimental battery detector</strong><br />
         <span className="mono">{model.model_version}</span><br />
         {(model.supported_classes ?? []).map(label).join(', ')}. Recycling is disabled for uploads.
       </p>}
-      {model?.model_mode === 'seven_class' && <p className="model-scope">
-        <strong>Experimental seven-class detector</strong><br />
-        <span className="mono">{model.model_version}</span><br />
-        {(model.supported_classes ?? []).map(label).join(', ')}. Uploads can quarantine or hold. Use a test fixture to demonstrate recycling.
-      </p>}
+      {model?.model_mode === 'seven_class' && <div className="model-scope">
+        <strong>Experimental seven-class detector</strong>
+        <p className="mono">{model.model_version}</p>
+        <p>{(model.supported_classes ?? []).map(label).join(', ')}. Images can trigger quarantine or hold. Use a test fixture to demonstrate recycling.</p>
+        {model.model_version === 'pyrogate-seven-e3-7445578a' && <details>
+          <summary>Evaluation and limitations</summary>
+          <p>On the 796-image historical internal holdout, hazard recall was 87.78% and CPU P95 was 22.80 ms.
+            Vape recall was 15.79% and powerbank recall was 20.00%.</p>
+          <p>Some specimens and capture sessions could only be inferred. PET material identity and performance on real mixed hazard and recycling scenes remain unverified.</p>
+        </details>}
+      </div>}
     </div>}
     <button className="primary submit" onClick={() => {
       const input = tab === 'fixture' ? selection : file

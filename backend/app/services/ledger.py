@@ -1,4 +1,6 @@
+import csv
 import hashlib
+import io
 import json
 import sqlite3
 from contextlib import closing
@@ -7,6 +9,12 @@ from pathlib import Path
 from .safety_gate import Decision
 
 GENESIS = "0" * 64
+EXPORT_FIELDS = (
+    "event_id", "created_at_utc", "source_mode", "scenario",
+    "decision", "servo_deg", "reason", "top_class", "top_conf",
+    "model_version", "inference_ms", "hardware_mode", "command_id",
+    "prev_hash", "sha256_hash",
+)
 
 
 def encode(event: dict) -> str:
@@ -89,6 +97,21 @@ class Ledger:
             {**json.loads(payload), "prev_hash": previous, "sha256_hash": digest}
             for payload, previous, digest in rows
         ]}
+
+    def recent_csv(self, limit: int) -> str:
+        output = io.StringIO(newline="")
+        writer = csv.writer(output)
+        writer.writerow(EXPORT_FIELDS)
+        for event in self.recent(limit, 0, None)["items"]:
+            values = []
+            for field in EXPORT_FIELDS:
+                value = event.get(field)
+                if isinstance(value, str) and (value.lstrip().startswith(("=", "+", "-", "@"))
+                                               or value.startswith(("\t", "\r", "\n"))):
+                    value = "'" + value
+                values.append(value)
+            writer.writerow(values)
+        return output.getvalue()
 
     def append_virtual_event(self, boot_id, timestamp, elapsed_ms, event):
         with self.connect() as db, db:
