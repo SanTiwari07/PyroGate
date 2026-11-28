@@ -1,8 +1,9 @@
 # Project Progress Dashboard — PyroGate
 
 **Last Updated:** 2026-11-28  
-**Current Phase:** V0.2 dataset acquisition & V0.3 live hardware verified (`main`)  
-**Current Milestone:** V0.1 (`v0.1.0`) published; V0.3 live Connected Wokwi fixture routes verified; V0.2 seven-class dataset/model and Phase D integration in progress. [Evidence](../wokwi/PyroGate/evidence/connected-verification.md)
+**Current Phase:** Integrated educational demonstration verified on `main`.
+
+**Current Milestone:** Offline Virtual Hardware Lab is independently verified. Real experimental ONNX uploads reached the Connected Wokwi ESP32. The detector's minority recall and source provenance keep V0.2 and V0.3 release gates open. [Current checkpoint](PROTOTYPE_STATUS.md) · [Completion matrix](COMPLETION_STATUS.md)
 
 ---
 
@@ -12,12 +13,12 @@
 | :--- | :--- | :--- | :--- |
 | **Planning Knowledge Base** | `COMPLETED (42/42)` | 100% | All 42 Markdown documents authored and cross-audited in `planning/`. |
 | **Hackathon Compliance & Registration** | `PENDING VERIFICATION` | 20% | Public listings audited; logged-in Devpost Rules/Prizes/Judging tabs pending (`OQ-001..003`). |
-| **AI/ML & Dataset** | `EXPERIMENTAL ONNX VERIFIED` | — | Frozen E2 reached 89.24% on historical test and 0% on 42 external terminal-view cylinders. Prerelease remains gated. New source acquisition and seven-class coverage remain open. |
+| **AI/ML & Dataset** | `EXPERIMENTAL ONNX VERIFIED` | — | Run 2 epoch 3 scored 87.78% aggregate hazard recall, 15.79% vape recall and 20.00% powerbank recall on the grouped internal holdout. Release gates remain open. [Evaluation](../ml/INDEPENDENT_EVALUATION.md) |
 | **Backend & Safety FSM** | `DEVICE BROKER TESTED` | — | Authenticated fixture delivery, telemetry, and status tested. Streaming stays deferred. |
-| **Frontend & Digital Twin** | `CONSOLE TESTED` | — | Edge regressions passed. Connected panel showed disconnected during the actual gateway outage and rendered injected reports in browser tests. |
-| **Wokwi ESP32 Simulation** | `STANDALONE VERIFIED` | — | Both builds compile. Connected firmware boot, watchdog, and E-stop verified in Wokwi. The public gateway blocked command and telemetry exchange. CLI needs a token. |
-| **Physical Hardware Rig (P1)** | `NOT STARTED` | 0% | Optional inert benchtop rig (`TASK-012`). |
-| **Testing & Benchmarks** | `HARDWARE REGRESSION TESTED` | — | 43 backend tests, eight browser tests, frontend build, native controller checks, ESP32 builds, and circuit lint passed. |
+| **Frontend & Digital Twin** | `CONSOLE TESTED` | — | Edge fixtures, real experimental ONNX, Connected Wokwi and the offline Virtual Hardware Lab verified. |
+| **Wokwi ESP32 Simulation** | `CONNECTED VERIFIED` | — | Actual live model and fixture commands, matching acknowledgements, servo movement and recovery verified. CLI simulation requires a token. |
+| **Physical Hardware Rig (P1)** | `PLAN VERIFIED` | — | Proposed wiring, assembly, estimate and acceptance plan. Construction remains pending. [Bench plan](PHYSICAL_HARDWARE_DEPLOYMENT.md) |
+| **Testing & Benchmarks** | `INTEGRATED REGRESSION TESTED` | — | 54 backend, 14 ML and 10 browser cases passed across compatible profiles. Both ESP32 builds, native controller and lint passed. |
 | **Cloud Deployment** | `NOT STARTED` | 0% | Vercel + HF Spaces/Deployxa strategy defined (`TASK-017`). |
 | **Demo Video & Submission** | `NOT STARTED` | 0% | Script & checklist ready (`DEMO.md`, `SUBMISSION_CHECKLIST.md`). |
 

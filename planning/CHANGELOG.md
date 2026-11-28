@@ -2,6 +2,12 @@
 
 All significant planning, requirement, architectural, and compliance updates are recorded chronologically below.
 
+## Integrated demonstration · 2026-11-28
+
+- Preserved Run 1 and completed bounded balanced fine-tuning. Froze, exported and scored the experimental seven-class detector. Documented its provenance and release blockers.
+- Verified genuine photo uploads through the authenticated Wokwi ESP32, including the servo, acknowledgement, SQLite correlation, E-stop, watchdog and API restart.
+- Verified the offline Virtual Hardware Lab from a fresh checkout and documented the proposed inert physical bench. See the current [prototype checkpoint](PROTOTYPE_STATUS.md).
+
 ## V0.3 hardware development · 2026-11-28
 
 - Added an authenticated fixture broker, device-only ingress, connected ESP32 build, and console telemetry panel under ADR-014.

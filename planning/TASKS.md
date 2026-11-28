@@ -20,7 +20,7 @@
 ## Phase 2: Dataset & AI/ML Pipeline
 
 - [ ] `TASK-003` | Acquire licensed seven-class detection data and create a leakage-free `70/15/15` split (`data/MANIFEST.json`) | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-002` | **Est:** `5h` | **AC:** `AC-003` | **Status:** `BLOCKED` Dataset V2 audited 89 new CERBEA terminal views and 195 RealWaste negative candidates. Grouped side and oblique cylindrical, external pouch and mixed scenes, three independently documented negative groups or more, and a fresh holdout are open. Five canonical classes still need verified box coverage. See `DATASET.md`.
-- [ ] `TASK-004` | Train 7-class detector, run Day 5 holdout eval (`>= 80%` hazard recall target), export `pyro_detector.onnx` + `metadata.json`, benchmark CPU latency | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-003` | **Est:** `5h` | **AC:** `AC-004`, `AC-005` | **Status:** `NOT STARTED` E4 remains gated on representative rights-verified data and a frozen grouped split.
+- [ ] `TASK-004` | Train 7-class detector, evaluate a frozen holdout, export ONNX and benchmark CPU latency | **Role:** AI/ML | **Priority:** `P0` | **Deps:** `TASK-003` | **AC:** `AC-004`, `AC-005` | **Status:** `TESTED` Run 2 epoch 3 exported and scored. Minority-class performance and independent data remain release gates. [Evaluation](../ml/INDEPENDENT_EVALUATION.md)
 
 ## Phase 3: Backend, Safety Policy & Database
 
@@ -32,9 +32,9 @@
 ## Phase 4: Firmware & Wokwi Simulation
 
 - [ ] `TASK-009` | Implement `wokwi/PyroGate/pyrogate_policy.h` (states, `Q/R/H/E/X/P`, `seq`+`ttl_ms`, E-Stop latch, 2500 ms watchdog) | **Role:** Embedded | **Priority:** `P0` | **Deps:** `TASK-002` | **Est:** `3h` | **AC:** `AC-014` | **Status:** `IN PROGRESS` Standalone controller compiled and exercised in the browser.
-- [ ] `TASK-010` | Build `wokwi/PyroGate/` (`diagram.json`, `sketch.ino`, `libraries.txt`, `wokwi.toml`, `README.md`), verify ESP32 compile & `Wokwi-GUEST` HTTPS PoC + standalone fallback, publish public URL | **Role:** Embedded | **Priority:** `P0` | **Deps:** `TASK-009`, `TASK-008` | **Est:** `5h` | **AC:** `AC-015`, `AC-016` | **Status:** `LIVE VERIFICATION BLOCKED` Both builds and standalone browser operation verified. Public Wokwi gateway WebSocket failed. [Evidence](../wokwi/PyroGate/evidence/connected-verification.md)
+- [x] `TASK-010` | Verify ESP32 builds, standalone access and `Wokwi-GUEST` HTTPS command flow | **Role:** Embedded | **Priority:** `P0` | **Deps:** `TASK-009`, `TASK-008` | **AC:** `AC-015`, `AC-016` | **Status:** `VERIFIED` Fixture routes and genuine model-based quarantine and hold observed in Wokwi. [Evidence](../wokwi/PyroGate/evidence/connected-verification.md)
 - [ ] `TASK-011` | Author and run `wokwi-cli` YAML automated scenarios (`STC-001..STC-008`), save logs/screenshots to `wokwi/PyroGate/evidence/` | **Role:** Embedded / QA | **Priority:** `P0` | **Deps:** `TASK-010` | **Est:** `3h` | **AC:** `AC-017` | **Status:** `IN PROGRESS` Eight scenarios exercised in the Wokwi browser. CLI YAML authored. Token required to run it.
-- [ ] `TASK-012` | Optional physical ESP32/Arduino Uno + HC-SR04 + Servo Y-chute inert demo rig | **Role:** Hardware | **Priority:** `P1` | **Deps:** `TASK-009` | **Est:** `5h` | **AC:** `AC-023` | **Status:** `NOT STARTED`
+- [ ] `TASK-012` | Optional physical ESP32 + HC-SR04 + servo inert demo rig | **Role:** Hardware | **Priority:** `P1` | **Deps:** `TASK-009` | **AC:** `AC-023` | **Status:** `IMPLEMENTED` for the deployment plan. Bench construction is pending. [Plan](PHYSICAL_HARDWARE_DEPLOYMENT.md)
 
 ## Phase 5: Frontend, Digital Twin & Simulation UI
 

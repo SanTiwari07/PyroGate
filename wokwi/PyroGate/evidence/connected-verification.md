@@ -41,3 +41,27 @@ The rebuilt standalone ELF booted at 90°. With the virtual object near 10 cm, S
 | Controller | Native C++17 passed with warnings treated as errors. Covered missing object, malformed route/angle, unsupported, duplicate, out-of-order and expired commands, connected lease expiry, watchdog, E-stop interlock, and reset. |
 
 Resume with the [connected runbook](../README.md#connected-wokwi-development). First check that the Wokwi NTP reference connects through the public gateway. Then load a new connected ELF with a fresh tunnel and temporary tokens. Run all three deterministic routes and verify the actual simulated servo, authenticated acknowledgement and telemetry, then disconnect and restart each side in turn.
+
+## Live ONNX upload verification · 2026-11-28
+
+The Connected Wokwi run used the experimental `pyrogate-seven-e3-7445578a` detector, certificate-verified ESP32 HTTPS over `Wokwi-GUEST`, and a temporary Cloudflare Quick Tunnel connected to the device-only loopback ingress. The public Wokwi project opened successfully. The connected ELF was uploaded for the browser session. The shared project remains the standalone firmware entry point.
+
+| Upload | Source | Backend outcome | ESP32 report and acknowledgement |
+| --- | --- | --- | --- |
+| Cylindrical battery | RecyBat24 validation photograph | Li-ion cell at 95.64%, quarantine | 0°, accepted |
+| Mixed hazard and recyclable | Training-only image composite | Hazard precedence, quarantine | 0°, accepted |
+| Uncertain battery | RecyBat24 validation photograph | Uncertainty quarantine | 0°, accepted |
+| Sharp frame with empty detections | Commons validation photograph | No object detected, hold | 90°, accepted |
+| Low-quality frame | Generated flat test image | Blur quality hold | 90°, accepted |
+| Unreadable file | Invalid bytes | HTTP 422 | No command issued |
+| Real battery with API restarted without a model | RecyBat24 validation photograph | Model unavailable, hold | 90°, accepted |
+
+Each delivered live command carried `LIVE_AI_UPLOAD`, matched its SQLite event and command sequence, and received a matching `ACCEPTED` with an ESP32 telemetry report. The quarantining battery case was inspection `ae1a6796-079a-47d3-a7f9-d6747a3148db`, command `a3f2af2bf37b4ec8a8e0783e9c3ad1af`, with a 0° Wokwi servo rendering and an accepted acknowledgement on the dashboard. The evidence includes the original input hashes, detection boxes, reported angles and serial events. The SQLite chain verified all 13 inspection records. [Observed commands and telemetry](connected-live-ai.json) · [Wokwi board capture](ai-upload-esp32-quarantine.png) · [Dashboard capture](ai-upload-connected-console.png)
+
+The battery photo visible in the dashboard is `train_000061_13_1_1_cyl.jpg` from RecyBat24 v3 by Ximena Carolina Acaro Chacón, Fabrizio Lo Scudo, Gregorio Cappuccino and Carmine Dodaro. The console displays a detection overlay on the CC BY 4.0 photo. [Dataset and license](https://zenodo.org/records/15232653)
+
+Fixture recycling, quarantine and hold reverified at 180°, 0° and 90°. The Wokwi E-stop moved an active recycle route to 90° and rejected a further recycle fixture. Release and Serial `X` restored idle. A fresh fixture recycled again. Stopping the relay caused an ESP32 watchdog timeout and disconnected status. Reopening it returned the controller to idle and a fresh quarantine command was accepted. Restarting the API with the model removed re-established telemetry and returned a real upload hold at 90°. The acceptance script exited 0.
+
+A separate trial observed the connected ESP32 reject an expired recycle command at 90°. Wokwi's ordinary Restart control booted the public standalone firmware. Connected boot replacement was covered by backend tests, and the live connected reupload check remained incomplete after a temporary-header collision in the test harness. Native and API tests covered duplicate, stale, expired and malformed command cases.
+
+Initial runs hit temporary tunnel setup failures and a browser Serial Monitor selector mismatch. The final rerun used a working tunnel and verified the recovery sequence above. Circuit lint returned only the existing DevKitC informational note. Wokwi CLI simulation was unexecuted because no CI token was available.

@@ -1,0 +1,794 @@
+{
+  "acceptance_exit_code": 0,
+  "browser_recovery_markers": [
+    "5. ESTOP RECOVERY PASSED",
+    "6. RELAY STOPPED -> CONSOLE SHOWS DISCONNECTED",
+    "7. RELAY RESTARTED -> CONSOLE RECONNECTED",
+    "8. POST-RECONNECT COMMAND PASSED"
+  ],
+  "connection": "Wokwi ESP32 via Wokwi-GUEST and certificate-verified HTTPS through a temporary Cloudflare Quick Tunnel with device-only loopback ingress",
+  "controller_recovery_events": [
+    {
+      "distance_cm": null,
+      "estop": false,
+      "event": "BOOT",
+      "last_cmd_seq": 0,
+      "mode": "CONNECTED_WOKWI",
+      "servo_deg": 90,
+      "state": "IDLE"
+    },
+    {
+      "distance_cm": 35.48276,
+      "estop": false,
+      "event": "WATCHDOG_TIMEOUT",
+      "last_cmd_seq": 0,
+      "mode": "CONNECTED_WOKWI",
+      "servo_deg": 90,
+      "state": "COMM_FAULT_SAFE"
+    },
+    {
+      "distance_cm": 10.15517,
+      "estop": true,
+      "event": "ESTOP_TRIGGERED",
+      "last_cmd_seq": 1795871909005,
+      "mode": "CONNECTED_WOKWI",
+      "servo_deg": 90,
+      "state": "EMERGENCY_STOP"
+    },
+    {
+      "detail": "52dffb546f654786bf296eb462bda8ab",
+      "distance_cm": 10.15517,
+      "estop": true,
+      "event": "ESTOP_ACTIVE_REJECTED",
+      "last_cmd_seq": 1795871909005,
+      "mode": "CONNECTED_WOKWI",
+      "servo_deg": 90,
+      "state": "EMERGENCY_STOP"
+    },
+    {
+      "detail": "X",
+      "distance_cm": 10.15517,
+      "estop": false,
+      "event": "COMMAND_ACCEPTED",
+      "last_cmd_seq": 1795871909005,
+      "mode": "CONNECTED_WOKWI",
+      "servo_deg": 90,
+      "state": "IDLE"
+    },
+    {
+      "distance_cm": 10.13793,
+      "estop": false,
+      "event": "WATCHDOG_TIMEOUT",
+      "last_cmd_seq": 1795871916154,
+      "mode": "CONNECTED_WOKWI",
+      "servo_deg": 90,
+      "state": "COMM_FAULT_SAFE"
+    },
+    {
+      "distance_cm": 10.13793,
+      "estop": false,
+      "event": "WATCHDOG_TIMEOUT",
+      "last_cmd_seq": 1795871925261,
+      "mode": "CONNECTED_WOKWI",
+      "servo_deg": 90,
+      "state": "COMM_FAULT_SAFE"
+    }
+  ],
+  "first_dashboard_sample_may_precede_telemetry_poll": true,
+  "fixture_observations": [
+    {
+      "ack": "ACCEPTED",
+      "ack_seq": 1795871899799,
+      "console_ack": "\u2014",
+      "console_servo": "90\u00b0",
+      "dom": {
+        "leds": [
+          [
+            "red",
+            false
+          ],
+          [
+            "green",
+            false
+          ],
+          [
+            "yellow",
+            false
+          ]
+        ],
+        "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(178) translate(-91.467 -59.773)"
+      },
+      "fixture": "clean",
+      "safety_state": "ALLOW_RECYCLE",
+      "telemetry_deg": 180
+    },
+    {
+      "ack": "ACCEPTED",
+      "ack_seq": 1795871903213,
+      "console_ack": "\u2014",
+      "console_servo": "90\u00b0",
+      "dom": {
+        "leds": [
+          [
+            "red",
+            false
+          ],
+          [
+            "green",
+            false
+          ],
+          [
+            "yellow",
+            false
+          ]
+        ],
+        "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(19.799999999999997) translate(-91.467 -59.773)"
+      },
+      "fixture": "hazard",
+      "safety_state": "DIVERT_QUARANTINE",
+      "telemetry_deg": 0
+    },
+    {
+      "ack": "ACCEPTED",
+      "ack_seq": 1795871907375,
+      "console_ack": "accepted \u00b7 6:48:28 PM",
+      "console_servo": "90\u00b0",
+      "dom": {
+        "leds": [
+          [
+            "red",
+            false
+          ],
+          [
+            "green",
+            false
+          ],
+          [
+            "yellow",
+            false
+          ]
+        ],
+        "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(87) translate(-91.467 -59.773)"
+      },
+      "fixture": "blur",
+      "safety_state": "RESCAN_HOLD",
+      "telemetry_deg": 90
+    },
+    {
+      "ack": "ACCEPTED",
+      "ack_seq": 1795871909005,
+      "console_ack": "accepted \u00b7 6:48:30 PM",
+      "console_servo": "180\u00b0",
+      "dom": {
+        "leds": [
+          [
+            "red",
+            false
+          ],
+          [
+            "green",
+            false
+          ],
+          [
+            "yellow",
+            false
+          ]
+        ],
+        "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(178) translate(-91.467 -59.773)"
+      },
+      "fixture": "clean",
+      "safety_state": "ALLOW_RECYCLE",
+      "telemetry_deg": 180
+    },
+    {
+      "ack": "ESTOP_ACTIVE_REJECTED",
+      "ack_seq": 1795871912604,
+      "console_ack": "\u2014",
+      "console_servo": "90\u00b0",
+      "dom": {
+        "leds": [
+          [
+            "red",
+            false
+          ],
+          [
+            "green",
+            false
+          ],
+          [
+            "yellow",
+            false
+          ]
+        ],
+        "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(87) translate(-91.467 -59.773)"
+      },
+      "fixture": "clean",
+      "safety_state": "EMERGENCY_STOP",
+      "telemetry_deg": 90
+    },
+    {
+      "ack": "ACCEPTED",
+      "ack_seq": 1795871916154,
+      "console_ack": "\u2014",
+      "console_servo": "90\u00b0",
+      "dom": {
+        "leds": [
+          [
+            "red",
+            false
+          ],
+          [
+            "green",
+            false
+          ],
+          [
+            "yellow",
+            false
+          ]
+        ],
+        "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(156.39999999999995) translate(-91.467 -59.773)"
+      },
+      "fixture": "clean",
+      "safety_state": "ALLOW_RECYCLE",
+      "telemetry_deg": 180
+    },
+    {
+      "ack": "ACCEPTED",
+      "ack_seq": 1795871925261,
+      "console_ack": "accepted \u00b7 6:48:46 PM",
+      "console_servo": "0\u00b0",
+      "dom": {
+        "leds": [
+          [
+            "red",
+            false
+          ],
+          [
+            "green",
+            false
+          ],
+          [
+            "yellow",
+            false
+          ]
+        ],
+        "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(0) translate(-91.467 -59.773)"
+      },
+      "fixture": "hazard",
+      "safety_state": "DIVERT_QUARANTINE",
+      "telemetry_deg": 0
+    }
+  ],
+  "invalid_image_response": {
+    "code": "INVALID_IMAGE_FORMAT",
+    "status": 422
+  },
+  "live_uploads": {
+    "blur": {
+      "event": {
+        "angle": 90,
+        "command_seq": 1795871896659,
+        "detections": [],
+        "event_id": "2672106f-33fd-4dce-8270-69b9db4abad9",
+        "inference_ms": null,
+        "model_version": "pyrogate-seven-e3-7445578a",
+        "reason": "BLUR_QUALITY_FAIL"
+      },
+      "input": {
+        "file": "seven-class-demo-blur.png",
+        "sha256": "d8921302a67665b46327f77f84561cd7e73818d40d2cd47d99bd320408f5e678",
+        "synthetic": true
+      },
+      "observation": {
+        "ack": {
+          "command_id": "ff7d4259a06a4c169ce997349b2341aa",
+          "received_at_utc": "2026-11-28T13:18:17.569Z",
+          "result": "ACCEPTED",
+          "seq": 1795871896659
+        },
+        "command": {
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "cmd": "H",
+          "command_id": "ff7d4259a06a4c169ce997349b2341aa",
+          "decision_source": "LIVE_AI_UPLOAD",
+          "delivery": "delivered",
+          "device_id": "wokwi-esp32-01",
+          "event_id": "2672106f-33fd-4dce-8270-69b9db4abad9",
+          "expires_at_utc": "2026-11-28T13:18:18.664Z",
+          "issued_at_utc": "2026-11-28T13:18:16.664Z",
+          "reason": "BLUR_QUALITY_FAIL",
+          "safety_state": "RESCAN_HOLD",
+          "seq": 1795871896659,
+          "servo_deg": 90,
+          "ttl_ms": 2000
+        },
+        "dashboardServo": "90\u00b0",
+        "dom": {
+          "leds": [
+            [
+              "red",
+              false
+            ],
+            [
+              "green",
+              false
+            ],
+            [
+              "yellow",
+              false
+            ]
+          ],
+          "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(87) translate(-91.467 -59.773)"
+        },
+        "telemetry": {
+          "acknowledgement": {
+            "command_id": "ff7d4259a06a4c169ce997349b2341aa",
+            "result": "ACCEPTED",
+            "seq": 1795871896659
+          },
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "device_id": "wokwi-esp32-01",
+          "distance_cm": 10.13793,
+          "estop_active": false,
+          "last_cmd_seq": 1795871896659,
+          "safety_state": "RESCAN_HOLD",
+          "sample_seq": 13,
+          "servo_deg": 90,
+          "source_mode": "WOKWI_SIMULATION",
+          "watchdog_ok": true
+        }
+      },
+      "sqlite_event_sha256": "691edba5c7716bf2050c521cd8ff75b2ae00975736a527946e1c9cadeafac647",
+      "verified": true
+    },
+    "hazard": {
+      "event": {
+        "angle": 0,
+        "command_seq": 1795871883575,
+        "detections": [
+          {
+            "bbox": [
+              0.3763463020324707,
+              0.46704897880554197,
+              0.5790488243103027,
+              0.6480679035186767
+            ],
+            "conf": 0.9563944339752197,
+            "label": "li_ion_cell"
+          }
+        ],
+        "event_id": "ae1a6796-079a-47d3-a7f9-d6747a3148db",
+        "inference_ms": 30.68,
+        "model_version": "pyrogate-seven-e3-7445578a",
+        "reason": "HAZARD:li_ion_cell"
+      },
+      "input": {
+        "file": "0000001.jpg",
+        "sha256": "71fa67f2a096e1d9d18083d4d8a6e19d013a9be8dd6797c0e279c5bb505bf416",
+        "synthetic": false
+      },
+      "observation": {
+        "ack": {
+          "command_id": "a3f2af2bf37b4ec8a8e0783e9c3ad1af",
+          "received_at_utc": "2026-11-28T13:18:04.221Z",
+          "result": "ACCEPTED",
+          "seq": 1795871883575
+        },
+        "command": {
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "cmd": "Q",
+          "command_id": "a3f2af2bf37b4ec8a8e0783e9c3ad1af",
+          "decision_source": "LIVE_AI_UPLOAD",
+          "delivery": "delivered",
+          "device_id": "wokwi-esp32-01",
+          "event_id": "ae1a6796-079a-47d3-a7f9-d6747a3148db",
+          "expires_at_utc": "2026-11-28T13:18:05.580Z",
+          "issued_at_utc": "2026-11-28T13:18:03.580Z",
+          "reason": "HAZARD:li_ion_cell",
+          "safety_state": "DIVERT_QUARANTINE",
+          "seq": 1795871883575,
+          "servo_deg": 0,
+          "ttl_ms": 2000
+        },
+        "dashboardServo": "0\u00b0",
+        "dom": {
+          "leds": [
+            [
+              "red",
+              false
+            ],
+            [
+              "green",
+              false
+            ],
+            [
+              "yellow",
+              false
+            ]
+          ],
+          "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(0) translate(-91.467 -59.773)"
+        },
+        "telemetry": {
+          "acknowledgement": {
+            "command_id": "a3f2af2bf37b4ec8a8e0783e9c3ad1af",
+            "result": "ACCEPTED",
+            "seq": 1795871883575
+          },
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "device_id": "wokwi-esp32-01",
+          "distance_cm": 10.13793,
+          "estop_active": false,
+          "last_cmd_seq": 1795871883575,
+          "safety_state": "DIVERT_QUARANTINE",
+          "sample_seq": 4,
+          "servo_deg": 0,
+          "source_mode": "WOKWI_SIMULATION",
+          "watchdog_ok": true
+        }
+      },
+      "sqlite_event_sha256": "38ebb88187e3ce10eebc19922c87347526ecffd75d31c8a4dd6ab9216dae7a0e",
+      "verified": true
+    },
+    "hold": {
+      "event": {
+        "angle": 90,
+        "command_seq": 1795871892978,
+        "detections": [],
+        "event_id": "2f642d4d-35fd-4333-95e1-e76bbd05edc0",
+        "inference_ms": 30.2,
+        "model_version": "pyrogate-seven-e3-7445578a",
+        "reason": "NO_OBJECT_DETECTED"
+      },
+      "input": {
+        "file": "0000282.jpg",
+        "sha256": "55a0c26c51099c2c5cb696779451700226e0390f3ea2345d745ed529baf30a7c",
+        "synthetic": false
+      },
+      "observation": {
+        "ack": {
+          "command_id": "c97b51cfa6984a94936b1f0ed66fd499",
+          "received_at_utc": "2026-11-28T13:18:14.357Z",
+          "result": "ACCEPTED",
+          "seq": 1795871892978
+        },
+        "command": {
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "cmd": "H",
+          "command_id": "c97b51cfa6984a94936b1f0ed66fd499",
+          "decision_source": "LIVE_AI_UPLOAD",
+          "delivery": "delivered",
+          "device_id": "wokwi-esp32-01",
+          "event_id": "2f642d4d-35fd-4333-95e1-e76bbd05edc0",
+          "expires_at_utc": "2026-11-28T13:18:14.981Z",
+          "issued_at_utc": "2026-11-28T13:18:12.981Z",
+          "reason": "NO_OBJECT_DETECTED",
+          "safety_state": "RESCAN_HOLD",
+          "seq": 1795871892978,
+          "servo_deg": 90,
+          "ttl_ms": 2000
+        },
+        "dashboardServo": "90\u00b0",
+        "dom": {
+          "leds": [
+            [
+              "red",
+              false
+            ],
+            [
+              "green",
+              false
+            ],
+            [
+              "yellow",
+              false
+            ]
+          ],
+          "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(87) translate(-91.467 -59.773)"
+        },
+        "telemetry": {
+          "acknowledgement": {
+            "command_id": "c97b51cfa6984a94936b1f0ed66fd499",
+            "result": "ACCEPTED",
+            "seq": 1795871892978
+          },
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "device_id": "wokwi-esp32-01",
+          "distance_cm": 10.10345,
+          "estop_active": false,
+          "last_cmd_seq": 1795871892978,
+          "safety_state": "RESCAN_HOLD",
+          "sample_seq": 11,
+          "servo_deg": 90,
+          "source_mode": "WOKWI_SIMULATION",
+          "watchdog_ok": true
+        }
+      },
+      "sqlite_event_sha256": "a9e4ef63a93771b4b2eb65dbf412598b5b6b4cf83eee2952f7e6d1ceea3f8b2b",
+      "verified": true
+    },
+    "mixed": {
+      "event": {
+        "angle": 0,
+        "command_seq": 1795871886623,
+        "detections": [
+          {
+            "bbox": [
+              0.2582686901092529,
+              0.5851984024047852,
+              0.5371431827545166,
+              0.7733695030212402
+            ],
+            "conf": 0.9523838758468628,
+            "label": "li_ion_cell"
+          },
+          {
+            "bbox": [
+              0.08792734146118164,
+              0.1329190254211426,
+              0.2957101583480835,
+              0.2206101894378662
+            ],
+            "conf": 0.872294545173645,
+            "label": "li_ion_cell"
+          },
+          {
+            "bbox": [
+              0.593409252166748,
+              0.18573373556137085,
+              0.7366966247558594,
+              0.24247665405273439
+            ],
+            "conf": 0.671996533870697,
+            "label": "pet_bottle"
+          }
+        ],
+        "event_id": "d200df47-91ef-4ed2-b11b-1f79430e5e0c",
+        "inference_ms": 31.21,
+        "model_version": "pyrogate-seven-e3-7445578a",
+        "reason": "HAZARD:li_ion_cell"
+      },
+      "input": {
+        "file": "mix_00004.jpg",
+        "sha256": "99b6916ecd3f7b86b64bc1c747cb47b13a76544a124770e09b0346405ed0c7a9",
+        "synthetic": true
+      },
+      "observation": {
+        "ack": {
+          "command_id": "0eae4951a39b41388d6e0becd06cee9e",
+          "received_at_utc": "2026-11-28T13:18:07.444Z",
+          "result": "ACCEPTED",
+          "seq": 1795871886623
+        },
+        "command": {
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "cmd": "Q",
+          "command_id": "0eae4951a39b41388d6e0becd06cee9e",
+          "decision_source": "LIVE_AI_UPLOAD",
+          "delivery": "delivered",
+          "device_id": "wokwi-esp32-01",
+          "event_id": "d200df47-91ef-4ed2-b11b-1f79430e5e0c",
+          "expires_at_utc": "2026-11-28T13:18:08.627Z",
+          "issued_at_utc": "2026-11-28T13:18:06.627Z",
+          "reason": "HAZARD:li_ion_cell",
+          "safety_state": "DIVERT_QUARANTINE",
+          "seq": 1795871886623,
+          "servo_deg": 0,
+          "ttl_ms": 2000
+        },
+        "dashboardServo": "90\u00b0",
+        "dom": {
+          "leds": [
+            [
+              "red",
+              false
+            ],
+            [
+              "green",
+              false
+            ],
+            [
+              "yellow",
+              false
+            ]
+          ],
+          "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(0) translate(-91.467 -59.773)"
+        },
+        "telemetry": {
+          "acknowledgement": {
+            "command_id": "0eae4951a39b41388d6e0becd06cee9e",
+            "result": "ACCEPTED",
+            "seq": 1795871886623
+          },
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "device_id": "wokwi-esp32-01",
+          "distance_cm": 10.13793,
+          "estop_active": false,
+          "last_cmd_seq": 1795871886623,
+          "safety_state": "DIVERT_QUARANTINE",
+          "sample_seq": 6,
+          "servo_deg": 0,
+          "source_mode": "WOKWI_SIMULATION",
+          "watchdog_ok": true
+        }
+      },
+      "sqlite_event_sha256": "e421489ab93b1817472b2411e8c606439f800f8e8c7f9c54a87ae655a672294b",
+      "verified": true
+    },
+    "model-unavailable": {
+      "event": {
+        "angle": 90,
+        "command_seq": 1795871929524,
+        "detections": [],
+        "event_id": "716a5bc1-d516-43ec-9f03-a2fc4d929ada",
+        "inference_ms": null,
+        "model_version": null,
+        "reason": "MODEL_NOT_READY"
+      },
+      "input": {
+        "file": "0000001.jpg",
+        "sha256": "71fa67f2a096e1d9d18083d4d8a6e19d013a9be8dd6797c0e279c5bb505bf416",
+        "synthetic": false
+      },
+      "observation": {
+        "ack": {
+          "command_id": "975cf2ecfd5440a3852ded771eadbd9c",
+          "received_at_utc": "2026-11-28T13:18:51.147Z",
+          "result": "ACCEPTED",
+          "seq": 1795871929524
+        },
+        "command": {
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "cmd": "H",
+          "command_id": "975cf2ecfd5440a3852ded771eadbd9c",
+          "decision_source": "LIVE_AI_UPLOAD",
+          "delivery": "delivered",
+          "device_id": "wokwi-esp32-01",
+          "event_id": "716a5bc1-d516-43ec-9f03-a2fc4d929ada",
+          "expires_at_utc": "2026-11-28T13:18:51.528Z",
+          "issued_at_utc": "2026-11-28T13:18:49.528Z",
+          "reason": "MODEL_NOT_READY",
+          "safety_state": "RESCAN_HOLD",
+          "seq": 1795871929524,
+          "servo_deg": 90,
+          "ttl_ms": 2000
+        },
+        "dashboardServo": "90\u00b0",
+        "dom": {
+          "leds": [
+            [
+              "red",
+              false
+            ],
+            [
+              "green",
+              false
+            ],
+            [
+              "yellow",
+              false
+            ]
+          ],
+          "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(87) translate(-91.467 -59.773)"
+        },
+        "telemetry": {
+          "acknowledgement": {
+            "command_id": "975cf2ecfd5440a3852ded771eadbd9c",
+            "result": "ACCEPTED",
+            "seq": 1795871929524
+          },
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "device_id": "wokwi-esp32-01",
+          "distance_cm": 10.13793,
+          "estop_active": false,
+          "last_cmd_seq": 1795871929524,
+          "safety_state": "RESCAN_HOLD",
+          "sample_seq": 41,
+          "servo_deg": 90,
+          "source_mode": "WOKWI_SIMULATION",
+          "watchdog_ok": true
+        }
+      },
+      "sqlite_event_sha256": "dc97b13bb77cebd925802c2c422347d519b1cad4f2934a0fa47a3e9294af2f48",
+      "verified": true
+    },
+    "uncertain": {
+      "event": {
+        "angle": 0,
+        "command_seq": 1795871889695,
+        "detections": [
+          {
+            "bbox": [
+              0.08861422538757324,
+              0.08881406784057617,
+              0.6042469024658204,
+              0.6001547813415528
+            ],
+            "conf": 0.7669035196304321,
+            "label": "paper_cardboard"
+          },
+          {
+            "bbox": [
+              0.06382622718811035,
+              0.02821030616760254,
+              0.6428750038146973,
+              0.5929150104522705
+            ],
+            "conf": 0.4120532274246216,
+            "label": "pouch_battery"
+          }
+        ],
+        "event_id": "cc628bb9-f770-4560-ab55-3aecd8db3fb7",
+        "inference_ms": 27.71,
+        "model_version": "pyrogate-seven-e3-7445578a",
+        "reason": "UNCERTAIN_FAIL_SAFE"
+      },
+      "input": {
+        "file": "0000113.jpg",
+        "sha256": "1e2b66d49d19acfa796edc58a7fead0c30eb4e30238779d79c8f7f4d0b17acee",
+        "synthetic": false
+      },
+      "observation": {
+        "ack": {
+          "command_id": "e816f89d8f9a4d33a8b752497cbade48",
+          "received_at_utc": "2026-11-28T13:18:10.729Z",
+          "result": "ACCEPTED",
+          "seq": 1795871889695
+        },
+        "command": {
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "cmd": "Q",
+          "command_id": "e816f89d8f9a4d33a8b752497cbade48",
+          "decision_source": "LIVE_AI_UPLOAD",
+          "delivery": "delivered",
+          "device_id": "wokwi-esp32-01",
+          "event_id": "cc628bb9-f770-4560-ab55-3aecd8db3fb7",
+          "expires_at_utc": "2026-11-28T13:18:11.700Z",
+          "issued_at_utc": "2026-11-28T13:18:09.700Z",
+          "reason": "UNCERTAIN_FAIL_SAFE",
+          "safety_state": "DIVERT_QUARANTINE",
+          "seq": 1795871889695,
+          "servo_deg": 0,
+          "ttl_ms": 2000
+        },
+        "dashboardServo": "90\u00b0",
+        "dom": {
+          "leds": [
+            [
+              "red",
+              false
+            ],
+            [
+              "green",
+              false
+            ],
+            [
+              "yellow",
+              false
+            ]
+          ],
+          "servoTransform": "user-select: none;; translate(91.467 59.773) rotate(0) translate(-91.467 -59.773)"
+        },
+        "telemetry": {
+          "acknowledgement": {
+            "command_id": "e816f89d8f9a4d33a8b752497cbade48",
+            "result": "ACCEPTED",
+            "seq": 1795871889695
+          },
+          "boot_id": "6234d9517e9de159e50667b130d4c041",
+          "device_id": "wokwi-esp32-01",
+          "distance_cm": 10.13793,
+          "estop_active": false,
+          "last_cmd_seq": 1795871889695,
+          "safety_state": "DIVERT_QUARANTINE",
+          "sample_seq": 8,
+          "servo_deg": 0,
+          "source_mode": "WOKWI_SIMULATION",
+          "watchdog_ok": true
+        }
+      },
+      "sqlite_event_sha256": "de971974c9ca490e8108f460cd83d8d730db00c9a33a360a78c67a7e25adf149",
+      "verified": true
+    }
+  },
+  "sqlite_hash_chain_verified_rows": 13
+}

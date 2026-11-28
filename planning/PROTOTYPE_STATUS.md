@@ -1,5 +1,16 @@
 # PyroGate prototype checkpoint
 
+## Integrated demonstration checkpoint
+
+**Date** 2026-11-28 · **Branch** `main`
+
+- The 45-epoch Run 1 and eight-epoch Run 2 are preserved. Run 2 epoch 3 produced the selected experimental ONNX artifact. A frozen internal holdout scored 87.78% hazard localization recall and 22.80 ms CPU P95. Vape recall was 15.79% and powerbank recall was 20.00%. PET provenance, genuine mixed holdout coverage, physical specimen independence and redistribution rights remain open. [Holdout report](../ml/INDEPENDENT_EVALUATION.md#seven-class-model--frozen-internal-holdout)
+- A real image upload actuated Wokwi through the authenticated ESP32, with matching command, acknowledgement, dashboard telemetry and SQLite event. The live run also verified uncertain and mixed uploads, safe holds, E-stop, watchdog, relay recovery and API restart without a model. [Connected evidence](../wokwi/PyroGate/evidence/connected-verification.md#live-onnx-upload-verification--2026-11-28)
+- The Virtual Hardware Lab demonstrates 0°, 90° and 180° routes with simulated ultrasonic distance, E-stop, watchdog, OLED, buzzer and persistent events. The connected ESP32 and virtual controller have distinct sessions and telemetry sources. [Desktop](../docs/screenshots/virtual-lab-desktop.png) · [375 px mobile](../docs/screenshots/virtual-lab-mobile.png) · [Physical bench plan](PHYSICAL_HARDWARE_DEPLOYMENT.md)
+- A fresh GitHub checkout installed Python and frontend dependencies through `.\start.ps1`. Backend regression passed 54 tests, including the native trace comparison, and ML regression passed 14 tests. The actual local checkout built the frontend and both ESP32 profiles. Native policy tests and circuit lint passed. Browser tests passed seven fixture/offline cases, two separate frozen battery-only upload cases, and one seven-class ONNX upload through the live local lab. Three model-dependent cases were skipped during the fixture-only invocation and passed in their matching model configurations. The offline browser test blocked all non-loopback requests, and the model-enabled launcher ran with pip indexing and npm network fetches disabled after dependency setup.
+- The new seven-class trainer resumed a separate one-step smoke checkpoint from epoch 1 to epoch 2. The original Run 1 process exit status was unavailable, with completion corroborated by the final checkpoint and log. Run 2 and the final Wokwi acceptance harness exited 0. Separate probes verified a 90° hold for a checksum mismatch and a corrupt graph with a matching metadata checksum. Wokwi CLI simulation and physical bench validation remain unexecuted.
+- V0.1 remains published at `264169f`. V0.2 and V0.3 remain gated by the experimental model and unresolved provenance and distribution requirements. The offline lab is independently eligible for a source-only simulation preview.
+
 ## Seven-class development checkpoint
 
 - Run 1 completed all 45 epochs and saved two checkpoints with optimizer state. Epoch 40 led validation mAP50–95 at 42.32%. Epoch 45 detected 1/20 vape boxes and 3/15 powerbank boxes. The original process exit code was unavailable. [Validation history and hashes](../ml/evidence/seven-class-run1.json)
@@ -12,8 +23,8 @@
 **Date** 2026-11-28 · **Branch** `main` (consolidated from `codex/pyrogate-v0.1`, `codex/pyrogate-v0.2`, `codex/pyrogate-v0.3-hardware`)
 
 - **V0.1 (`v0.1.0`)**: Published functional prototype. Verified backend, frontend, SQLite WAL ledger, browser Digital Twin, `.\start.ps1`, and standalone Wokwi simulation.
-- **V0.2**: AI implementation available (YOLOX-nano training/ONNX export, frozen two-class E2 baseline, seven-class dataset importer), but seven-class dataset acquisition, training, and independent model validation remain incomplete. E2 remains unpublished and gated after failing external CERBEA terminal localization (0/42) and RealWaste packaging negative controls (20/20 quarantined).
-- **V0.3**: Connected hardware implementation and live Wokwi fixture communication verified (180° recycle, 0° quarantine, 90° hold, E-stop latch/rejection, Serial `X` recovery, relay disconnect/reconnect). Integration with seven-class AI inference remains pending before `v0.3.0`. [Live evidence](../wokwi/PyroGate/evidence/connected-verification.md)
+- **V0.2 at consolidation**: YOLOX-nano training/export, the frozen E2 baseline and the seven-class importer were available. The subsequent seven-class results are in the integrated demonstration checkpoint.
+- **V0.3 at consolidation**: Live Wokwi fixture communication was verified. Subsequent AI dispatch is recorded above. [Live evidence](../wokwi/PyroGate/evidence/connected-verification.md)
 
 ## V0.3 hardware development
 

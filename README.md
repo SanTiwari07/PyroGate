@@ -14,7 +14,7 @@ The repository history is consolidated on `main`, while each milestone remains t
 
 - **V0.1 — Published functional prototype (`v0.1.0`):** Complete and verified with labeled fixtures, FastAPI safety gate, SQLite ledger, browser Digital Twin, one-command startup (`.\start.ps1`), and standalone Wokwi ESP32 simulation.
 - **V0.2 — Experimental seven-class AI.** Local YOLOX-nano training and ONNX inference support the seven canonical labels. Minority hazard accuracy, PET material provenance and distribution rights remain release gates. The historical battery-only E2 experiment stays available as a separate local profile. [Experiments](ml/EXPERIMENT_RESULTS.md) · [Provenance](ml/SEVEN_CLASS_DATA_READINESS.md)
-- **V0.3 — Connected Wokwi.** The ESP32 has verified fixture routing at 180°, 0° and 90°, including E-stop, watchdog and recovery. The operator can dispatch trusted live inspection quarantine and hold commands for evaluation. [Connected evidence](wokwi/PyroGate/evidence/connected-verification.md)
+- **V0.3 — Connected Wokwi.** Verified real ONNX upload decisions at 0° and 90° with matching ESP32 acknowledgement and SQLite event IDs. Fixtures cover 180° recycling, E-stop, watchdog and recovery. [Connected evidence](wokwi/PyroGate/evidence/connected-verification.md)
 - **Virtual Hardware Lab.** Run the local controller with adjustable ultrasonic distance, a servo schematic, I/O status, simulated acknowledgements, E-stop, watchdog and recovery. The lab uses the local backend and SQLite after setup.
 
 Releases `v0.2.0` and `v0.3.0` will not be tagged until their respective acceptance criteria genuinely pass.
@@ -27,7 +27,7 @@ Releases `v0.2.0` and `v0.3.0` will not be tagged until their respective accepta
 | `ml/` | Dataset preparation, experimental training, evaluation, and ONNX export |
 | `planning/` | Engineering contracts, backlog, and verification checkpoint |
 
-[Desktop console](docs/screenshots/console-desktop.png) · [Mobile console](docs/screenshots/console-mobile.png)
+[Desktop console](docs/screenshots/console-desktop.png) · [Mobile console](docs/screenshots/console-mobile.png) · [Virtual Lab desktop](docs/screenshots/virtual-lab-desktop.png) · [Virtual Lab mobile](docs/screenshots/virtual-lab-mobile.png)
 
 ## Run locally on Windows
 

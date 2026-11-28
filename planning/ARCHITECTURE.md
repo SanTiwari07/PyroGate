@@ -137,3 +137,7 @@ sequenceDiagram
 - **AI Inference Architecture:** Single-worker `onnxruntime` CPU session loaded once at FastAPI lifespan startup; `640x480` RGB → letterboxed `640x640` tensor → NMS → Safety FSM. Details in [AI_ML.md](./AI_ML.md).
 - **Hardware & Wokwi Architecture:** ESP32 DevKitC v4 + HC-SR04 + Servo + 3 LEDs + Buzzer + E-Stop + SSD1306 OLED. Details in [WOKWI_SIMULATION.md](./WOKWI_SIMULATION.md) and [HARDWARE.md](./HARDWARE.md).
 - **Deployment & Scalability:** Single Docker container for backend + SQLite volume/local store (or optional managed DB if scaled), paired with static CDN hosting on Vercel; horizontal scaling beyond 1 node would require moving SQLite + in-memory command broker to PostgreSQL + Redis. Details in [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+## 7. Integrated controller paths
+
+The API owns the safety decision and records the inspection. The browser Digital Twin visualizes that decision. The Virtual Hardware Lab consumes a trusted outcome inside a distinct local session and returns simulated telemetry, including its actual modeled state and acknowledgement. Connected Wokwi downloads a leased, boot-bound command through an authenticated outbound HTTPS transport and reports ESP32 firmware state. Standalone Wokwi uses the independent Serial Monitor path. [Connected inspection ADR](DECISION_LOG.md#adr-016--trusted-connected-image-dispatch) · [Virtual Lab ADR](DECISION_LOG.md#adr-017--offline-virtual-hardware-lab)

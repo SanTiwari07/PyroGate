@@ -83,3 +83,7 @@
 
 - **Versioning:** Track `model_version` (e.g., `pyro-v1.0-onnx`), dataset manifest hash, training seed (`42`), and git commit inside `models/metadata.json`.
 - **Active Learning (`AdaptionLabs` Alignment):** Operator-reviewed events in `QUARANTINE_REVIEWS` export as standardized YOLO/JSONL manifests (`GET /api/v1/export/jsonl`) for incremental fine-tuning.
+
+## Experimental seven-class operating profile
+
+The local experimental graph uses the seven canonical classes and the existing preprocessing and 0.55 hazard threshold. The recorded test is an internal grouped holdout. Under the experimental authorization profile, live uploads can quarantine or hold. Fixture recycling continues to exercise the 180° route. The aggregate point estimate and CPU timing met their targets. Per-hazard recall, material provenance, external validation and distribution requirements remain open. [Frozen evaluation](../ml/INDEPENDENT_EVALUATION.md) · [ADR-015](DECISION_LOG.md#adr-015--experimental-seven-class-model)
