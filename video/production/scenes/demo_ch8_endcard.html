@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — End Credits</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--hero-bg);
+      color: var(--paper);
+    }
+    .stage {
+      width: 1920px;
+      height: 1080px;
+      padding: 84px 112px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .end-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 80px;
+      align-items: center;
+      flex: 1;
+    }
+    .end-headline {
+      font-size: 68px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 28px 0 20px;
+      color: var(--paper);
+    }
+    .end-sub {
+      font-size: 24px;
+      line-height: 1.48;
+      color: var(--hero-muted);
+      margin: 0 0 32px;
+      max-width: 760px;
+    }
+    .repo-link {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--mark-accent);
+      letter-spacing: -0.01em;
+    }
+    .chute-frame {
+      height: 460px;
+      width: 100%;
+    }
+    .credits {
+      border-top: 1px solid var(--dark-line);
+      padding-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #9ba59b;
+    }
+    .credits strong {
+      color: #d5d8d0;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div>
+      <img src="../../assets/branding/pyrogate-logo-dark.svg" alt="PyroGate" style="height:68px;" />
+    </div>
+
+    <div class="end-grid">
+      <div id="leftCol">
+        <h1 class="end-headline">Inspect. Decide.<br/>Divert Safely.</h1>
+        <p class="end-sub">
+          Local YOLOX-Nano perception bounded by deterministic ADR-002 policy, simulated ESP32 telemetry, and SHA-256 audit logs.
+        </p>
+        <div class="repo-link mono">github.com/SanTiwari07/PyroGate</div>
+      </div>
+
+      <div class="chute-frame" id="endChute"></div>
+    </div>
+
+    <div class="credits">
+      <div>
+        <strong>Photography &amp; Datasets (Wikimedia Commons · CC BY / CC BY-SA):</strong>
+        U.S. Marine Corps (PD) · Sevenethics (CC0) · Ubahnverleih (CC0) · Mpt-matthew (CC BY-SA 3.0) · blahedo (CC BY-SA 2.5) · Oregon State Univ. (CC BY-SA 2.0) · Suyash Dwivedi (CC BY-SA 4.0) · RecyBat24 by Acaro Chacón et al. (CC BY 4.0) · RealWaste by Single et al. (CC BY 4.0).
+      </div>
+      <div style="text-align:right;">
+        <strong>Audio &amp; Voice:</strong>
+        "Placid Ambient" by MusicLFiles (CC BY 4.0) · Narration via NarraReel · Video built on open-source PyroGate prototype.
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      const leftCol = document.getElementById('leftCol');
+      const endChute = document.getElementById('endChute');
+
+      window.renderAt = function (t, duration = 12) {
+        const p = M.clamp01(t / Math.max(0.1, duration));
+        const inEase = M.easeOutCubic(M.segmentProgress(p, 0.0, 0.22));
+        leftCol.style.opacity = inEase.toFixed(3);
+        leftCol.style.transform = `translateY(${((1 - inEase) * 16).toFixed(1)}px)`;
+
+        const angle = M.lerp(90, 0, M.easeInOutCubic(M.segmentProgress(p, 0.12, 0.48)));
+        endChute.innerHTML = M.chuteSVG({
+          angle,
+          dark: true,
+          virtual: false,
+          routeMode: angle <= 30 ? 'quarantine' : 'hold',
+          objectProgress: p > 0.35 ? M.clamp01((p - 0.35) / 0.55) : null,
+        });
+      };
+
+      window.renderAt(6, 12);
+    })();
+  </script>
+</body>
+</html>

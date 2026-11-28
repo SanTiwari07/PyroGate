@@ -1,0 +1,106 @@
+{
+  "clips": [
+    {
+      "name": "app_01_landing.webm",
+      "path": "C:\\Projects\\02_Hackathons_and_Flagship_Apps\\PyroGate\\video\\recordings\\application\\app_01_landing.webm",
+      "resolution": "1920x1080"
+    },
+    {
+      "name": "app_02_live_battery_upload.webm",
+      "path": "C:\\Projects\\02_Hackathons_and_Flagship_Apps\\PyroGate\\video\\recordings\\application\\app_02_live_battery_upload.webm",
+      "resolution": "1920x1080",
+      "event_id": "e651ba29-09f2-4e87-85b8-645ed8e98ac8",
+      "model_version": "pyrogate-seven-e3-7445578a",
+      "inference_ms": 49.97,
+      "detections": [
+        {
+          "label": "li_ion_cell",
+          "conf": 0.9563944339752197,
+          "bbox": [
+            0.3763463020324707,
+            0.46704897880554197,
+            0.5790488243103027,
+            0.6480679035186767
+          ]
+        }
+      ],
+      "decision": "DIVERT_QUARANTINE",
+      "reason": "HAZARD:li_ion_cell",
+      "servo_deg": 0,
+      "sha256_hash": "ae0e48cea10c885f859c744ca43d4ea3f6df9a2f19c42da61a7395b550f50ff2"
+    },
+    {
+      "name": "app_03_uncertain_and_blur.webm",
+      "path": "C:\\Projects\\02_Hackathons_and_Flagship_Apps\\PyroGate\\video\\recordings\\application\\app_03_uncertain_and_blur.webm",
+      "resolution": "1920x1080",
+      "uncertain_event": {
+        "event_id": "ab32d4b0-6913-4a88-b79b-4c342c24e335",
+        "inference_ms": 28.39,
+        "detections": [
+          {
+            "label": "paper_cardboard",
+            "conf": 0.7669035196304321,
+            "bbox": [
+              0.08861422538757324,
+              0.08881406784057617,
+              0.6042469024658204,
+              0.6001547813415528
+            ]
+          },
+          {
+            "label": "pouch_battery",
+            "conf": 0.4120532274246216,
+            "bbox": [
+              0.06382622718811035,
+              0.02821030616760254,
+              0.6428750038146973,
+              0.5929150104522705
+            ]
+          }
+        ],
+        "decision": "DIVERT_QUARANTINE",
+        "reason": "UNCERTAIN_FAIL_SAFE",
+        "servo_deg": 0
+      },
+      "blur_event": {
+        "event_id": "7f8e046a-f5e5-460a-b1b1-98bcb59c12a9",
+        "inference_ms": null,
+        "detections": [],
+        "decision": "RESCAN_HOLD",
+        "reason": "BLUR_QUALITY_FAIL",
+        "servo_deg": 90
+      }
+    },
+    {
+      "name": "app_04_diagnostic_recycle_and_lab.webm",
+      "path": "C:\\Projects\\02_Hackathons_and_Flagship_Apps\\PyroGate\\video\\recordings\\virtual-lab\\app_04_diagnostic_recycle_and_lab.webm",
+      "resolution": "1920x1080"
+    },
+    {
+      "name": "app_05_history_and_technology.webm",
+      "path": "C:\\Projects\\02_Hackathons_and_Flagship_Apps\\PyroGate\\video\\recordings\\application\\app_05_history_and_technology.webm",
+      "resolution": "1920x1080"
+    },
+    {
+      "name": "reel_app_battery.webm",
+      "path": "C:\\Projects\\02_Hackathons_and_Flagship_Apps\\PyroGate\\video\\recordings\\application\\reel_app_battery.webm",
+      "resolution": "1080x1920",
+      "event_id": "e2c5190d-2181-44b4-9be2-d5ad2ac6b5e1",
+      "inference_ms": 62.17,
+      "detections": [
+        {
+          "label": "li_ion_cell",
+          "conf": 0.9563944339752197,
+          "bbox": [
+            0.3763463020324707,
+            0.46704897880554197,
+            0.5790488243103027,
+            0.6480679035186767
+          ]
+        }
+      ],
+      "decision": "DIVERT_QUARANTINE",
+      "servo_deg": 0
+    }
+  ]
+}

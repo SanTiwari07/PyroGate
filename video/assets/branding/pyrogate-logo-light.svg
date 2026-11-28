@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" role="img" aria-label="PyroGate Logo Light">
+  <rect width="640" height="160" rx="20" fill="#f7f5ef" stroke="#dcded4" stroke-width="2"/>
+  <rect x="28" y="34" width="92" height="92" rx="22" fill="#252c26"/>
+  <path d="M74 51l26 11.5v20.2c0 15.8-11 29.4-26 33.3-15-3.9-26-17.5-26-33.3V62.5L74 51z" fill="none" stroke="#ff987e" stroke-width="5.5" stroke-linejoin="round"/>
+  <text x="146" y="96" fill="#1b211e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-2.5">PyroGate</text>
+  <text x="148" y="128" fill="#a4371f" font-family="JetBrains Mono, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="2.4">DETECT · DECIDE · DIVERT</text>
+</svg>

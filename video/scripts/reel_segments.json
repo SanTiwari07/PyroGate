@@ -1,0 +1,58 @@
+[
+  {
+    "id": "reel_01",
+    "chapter": "Hook",
+    "target_start_s": 0.0,
+    "target_end_s": 4.0,
+    "tts_text": "This tiny battery could start a fire inside a recycling facility.",
+    "caption_text": "This tiny battery could start a fire inside a recycling facility."
+  },
+  {
+    "id": "reel_02",
+    "chapter": "Problem",
+    "target_start_s": 4.2,
+    "target_end_s": 11.5,
+    "tts_text": "Hidden lithium cells ignite under compactors, and raw A-I alone isn't safe to gate machinery.",
+    "caption_text": "Hidden lithium cells ignite under compactors, and raw AI alone isn't safe to gate machinery."
+  },
+  {
+    "id": "reel_03",
+    "chapter": "Introduce PyroGate",
+    "target_start_s": 11.5,
+    "target_end_s": 17.5,
+    "tts_text": "Meet PyroGate: local vision paired with deterministic safety rules.",
+    "caption_text": "Meet PyroGate: local vision paired with deterministic safety rules."
+  },
+  {
+    "id": "reel_04",
+    "chapter": "Genuine AI detection",
+    "target_start_s": 17.5,
+    "target_end_s": 27.5,
+    "tts_text": "Yolo-X Nano on On-nix spots a cell at ninety-five point six percent confidence in real time, while blurry frames fail safe.",
+    "caption_text": "YOLOX-Nano on ONNX spots a cell at 95.6% confidence in real time, while blurry frames fail safe."
+  },
+  {
+    "id": "reel_05",
+    "chapter": "Actual sorting simulation",
+    "target_start_s": 27.5,
+    "target_end_s": 39.0,
+    "tts_text": "Our simulated E-S-P thirty-two chute quarantines hazards at zero degrees, holds uncertainty at ninety, opens one-eighty on fixtures, and locks on E-stop.",
+    "caption_text": "Our simulated ESP32 chute quarantines hazards at 0°, holds uncertainty at 90°, opens 180° on fixtures, and locks on E-stop."
+  },
+  {
+    "id": "reel_06",
+    "chapter": "Key differentiator",
+    "target_start_s": 39.0,
+    "target_end_s": 48.0,
+    "tts_text": "A-I proposes; deterministic policy decides. Missing detections never recycle, and S-Q-Lite records a Shah two fifty-six chain.",
+    "caption_text": "AI proposes; deterministic policy decides. Missing detections never recycle, and SQLite records a SHA-256 chain."
+  },
+  {
+    "id": "reel_07",
+    "chapter": "Branding & CTA",
+    "target_start_s": 50.0,
+    "target_end_s": 55.0,
+    "tts_text": "PyroGate. Fail-closed intake safety. Inspect the full repository on GitHub.",
+    "caption_text": "PyroGate. Fail-closed intake safety. Inspect the full repository at github.com/SanTiwari07/PyroGate."
+  }
+]

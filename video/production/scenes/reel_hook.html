@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — Reel Hook (1080x1920)</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #141815;
+      color: var(--paper);
+    }
+    .stage {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #141815;
+    }
+    .photo-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .photo-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Subtle top and bottom-caption vignettes only; keep photography natural */
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 20, 18, 0.62) 0%,
+        rgba(16, 20, 18, 0.25) 26%,
+        rgba(16, 20, 18, 0.00) 45%,
+        rgba(16, 20, 18, 0.52) 72%,
+        rgba(16, 20, 18, 0.84) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+    .title-overlay {
+      position: absolute;
+      top: 230px;
+      left: 64px;
+      right: 164px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .hook-title {
+      margin: 0;
+      font-size: 66px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #f7f5ef;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+    }
+    .hook-sub {
+      margin: 18px 0 0;
+      font-size: 28px;
+      line-height: 1.38;
+      color: rgba(247, 245, 239, 0.90);
+      font-weight: 500;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+    }
+    .attrib {
+      position: absolute;
+      left: 64px;
+      bottom: 570px;
+      z-index: 3;
+      font-size: 14px;
+      color: rgba(247, 245, 239, 0.62);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="photo-layer" id="shot0">
+      <img src="../../assets/photos/recybat24_cylindrical_cell.jpg" alt="Cylindrical lithium-ion cell" style="object-position:50% 52%;" />
+    </div>
+    <div class="photo-layer" id="shot1">
+      <img src="../../assets/photos/li_ion_18650_cells.jpg" alt="Lithium-ion 18650 and 21700 battery cells" style="object-position:50% 50%;" />
+    </div>
+
+    <div class="scrim"></div>
+
+    <div class="title-overlay" id="titleOverlay">
+      <h1 class="hook-title">One hidden battery can ignite a recycling line.</h1>
+      <p class="hook-sub">Punctured cells trigger thermal runaway inside compactors.</p>
+    </div>
+
+    <div class="attrib" id="attribLabel">RecyBat24 (Acaro Chacón et al., CC BY 4.0)</div>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      const shot0 = document.getElementById('shot0');
+      const shot1 = document.getElementById('shot1');
+      const titleOverlay = document.getElementById('titleOverlay');
+      const attribLabel = document.getElementById('attribLabel');
+
+      window.renderAt = function (t, duration = 4.5) {
+        const p = M.clamp01(t / Math.max(0.1, duration));
+        const fade = M.easeInOutCubic(M.segmentProgress(p, 0.45, 0.58));
+        shot0.style.opacity = (1 - fade).toFixed(3);
+        shot1.style.opacity = fade.toFixed(3);
+
+        const z0 = M.lerp(1.06, 1.24, M.easeOutCubic(M.segmentProgress(p, 0.0, 0.58)));
+        shot0.style.transform = `scale(${z0.toFixed(4)})`;
+
+        const z1 = M.lerp(1.03, 1.14, M.easeOutCubic(M.segmentProgress(p, 0.45, 1.0)));
+        shot1.style.transform = `scale(${z1.toFixed(4)})`;
+
+        const topIn = M.easeOutCubic(M.segmentProgress(p, 0.0, 0.22));
+        titleOverlay.style.opacity = topIn.toFixed(3);
+        titleOverlay.style.transform = `translateY(${((1 - topIn) * 14).toFixed(1)}px)`;
+        attribLabel.textContent = fade < 0.5 ? 'RecyBat24 · CC BY 4.0' : 'Sevenethics · CC0 1.0';
+      };
+
+      window.renderAt(1.2, 4.5);
+    })();
+  </script>
+</body>
+</html>

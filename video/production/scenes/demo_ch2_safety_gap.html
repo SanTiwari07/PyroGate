@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — Why Vision Alone Cannot Control Hardware</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .stage {
+      width: 1920px;
+      height: 1080px;
+      padding: 72px 96px 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header {
+      max-width: 1100px;
+    }
+    .title {
+      margin: 0;
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 12px 0 0;
+      font-size: 24px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      flex: 1;
+      margin-top: 40px;
+      min-height: 0;
+    }
+    .col {
+      border-radius: 22px;
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .col-left {
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+    }
+    .col-right {
+      background: var(--hero-bg);
+      color: var(--paper);
+    }
+    .col-heading {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .col-desc {
+      font-size: 19px;
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+    .col-right .col-desc {
+      color: var(--hero-muted);
+    }
+    .flow-line {
+      font-size: 17px;
+      font-weight: 600;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .col-right .flow-line {
+      border-color: var(--dark-line);
+      color: var(--hero-muted);
+    }
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      margin: 18px 0;
+    }
+    .scenario-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      opacity: 0.36;
+    }
+    .col-right .scenario-row {
+      border-bottom-color: var(--dark-line);
+    }
+    .scenario-row.active {
+      opacity: 1;
+    }
+    .s-name {
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .s-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .col-right .s-sub { color: var(--hero-muted); }
+    .s-outcome {
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .chute-row {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: center;
+      padding-top: 16px;
+    }
+    .chute-box {
+      width: 320px;
+      height: 190px;
+    }
+    .angle-big {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .status-desc {
+      font-size: 18px;
+      line-height: 1.42;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <header class="header">
+      <h1 class="title">Why Vision Alone Cannot Control Hardware</h1>
+      <p class="subtitle">Probabilistic models can misread blurred or obscured items. Physical gates require deterministic rules.</p>
+    </header>
+
+    <main class="columns">
+      <section class="col col-left" id="leftCol">
+        <div>
+          <h2 class="col-heading">Direct Model Control</h2>
+          <p class="col-desc">Without a safety boundary, missing detections leave the line open.</p>
+          <div class="flow-line mono">Camera Frame &rarr; Vision Model &rarr; Direct Actuator</div>
+
+          <div class="scenario-list">
+            <div class="scenario-row" id="fault1">
+              <div>
+                <div class="s-name">Motion Blur</div>
+                <div class="s-sub">Frame loses sharpness before inference</div>
+              </div>
+              <span class="s-outcome mono" style="color:var(--quarantine-text);">Missed hazard</span>
+            </div>
+            <div class="scenario-row" id="fault2">
+              <div>
+                <div class="s-name">Low-Confidence Prediction</div>
+                <div class="s-sub">Score 0.41 falls below naive cutoff</div>
+              </div>
+              <span class="s-outcome mono" style="color:var(--quarantine-text);">Ignored alert</span>
+            </div>
+            <div class="scenario-row" id="fault3">
+              <div>
+                <div class="s-name">Unavailable Model</div>
+                <div class="s-sub">Process error or timeout returns no class</div>
+              </div>
+              <span class="s-outcome mono" style="color:var(--quarantine-text);">Fail-open risk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chute-row">
+          <div class="chute-box" id="leftChute"></div>
+          <div>
+            <div class="angle-big mono" id="leftAngle" style="color:var(--quarantine-text);">180° · Recycle</div>
+            <div class="status-desc" id="leftDesc" style="color:var(--muted);">
+              A missed lithium battery can pass straight toward ordinary compaction.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="col col-right" id="rightCol">
+        <div>
+          <h2 class="col-heading">PyroGate Policy Layer</h2>
+          <p class="col-desc">Perception proposes detections; deterministic policy commands the chute.</p>
+          <div class="flow-line mono">YOLOX Advisory &rarr; ADR-002 Policy &rarr; Bounded Chute</div>
+
+          <div class="scenario-list">
+            <div class="scenario-row" id="rule1">
+              <div>
+                <div class="s-name">Image Sharpness Check</div>
+                <div class="s-sub">Laplacian variance below 80 skips model</div>
+              </div>
+              <span class="s-outcome mono" style="color:var(--hold-dark);">90° · Safe Hold</span>
+            </div>
+            <div class="scenario-row" id="rule2">
+              <div>
+                <div class="s-name">Uncertainty Guard Band</div>
+                <div class="s-sub">Confidence in [0.35, 0.65) diverts safely</div>
+              </div>
+              <span class="s-outcome mono" style="color:var(--quarantine-dark);">0° · Quarantine</span>
+            </div>
+            <div class="scenario-row" id="rule3">
+              <div>
+                <div class="s-name">Error &amp; Empty Fallback</div>
+                <div class="s-sub">HTTP 503 or empty frame blocks recycling</div>
+              </div>
+              <span class="s-outcome mono" style="color:var(--hold-dark);">90° · Safe Hold</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chute-row">
+          <div class="chute-box" id="rightChute"></div>
+          <div>
+            <div class="angle-big mono" id="rightAngle" style="color:var(--hold-dark);">90° · Safe Hold</div>
+            <div class="status-desc" id="rightDesc" style="color:var(--hero-muted);">
+              Unclear, blurred, or unverified items never open the recycling route.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      const leftCol = document.getElementById('leftCol');
+      const rightCol = document.getElementById('rightCol');
+      const leftChute = document.getElementById('leftChute');
+      const rightChute = document.getElementById('rightChute');
+      const leftAngleEl = document.getElementById('leftAngle');
+      const leftDescEl = document.getElementById('leftDesc');
+      const rightAngleEl = document.getElementById('rightAngle');
+      const rightDescEl = document.getElementById('rightDesc');
+
+      const faults = [document.getElementById('fault1'), document.getElementById('fault2'), document.getElementById('fault3')];
+      const rules = [document.getElementById('rule1'), document.getElementById('rule2'), document.getElementById('rule3')];
+
+      window.renderAt = function (t, duration = 22) {
+        const p = M.clamp01(t / Math.max(0.1, duration));
+
+        const leftAlpha = M.easeOutCubic(M.segmentProgress(p, 0.0, 0.14));
+        const rightAlpha = M.easeOutCubic(M.segmentProgress(p, 0.08, 0.22));
+        leftCol.style.opacity = leftAlpha.toFixed(3);
+        rightCol.style.opacity = rightAlpha.toFixed(3);
+
+        let activeIdx = 0;
+        let leftAng = 90;
+        let rightAng = 90;
+        let leftObj = null;
+        let rightObj = null;
+
+        if (p < 0.42) {
+          activeIdx = 0;
+          const seg = M.segmentProgress(p, 0.14, 0.42);
+          leftAng = M.lerp(90, 180, M.easeInOutCubic(M.segmentProgress(seg, 0.1, 0.45)));
+          rightAng = 90;
+          leftObj = seg > 0.35 ? M.clamp01((seg - 0.35) / 0.55) : null;
+          rightObj = seg > 0.35 ? M.clamp01((seg - 0.35) / 0.55) : null;
+          leftDescEl.textContent = 'Blurred frame passes unchecked toward the open 180° recycling route.';
+          rightAngleEl.textContent = '90° · Safe Hold';
+          rightAngleEl.style.color = '#f2c078';
+          rightDescEl.textContent = 'Sharpness check fails below variance 80 and locks the gate at center hold.';
+        } else if (p < 0.72) {
+          activeIdx = 1;
+          const seg = M.segmentProgress(p, 0.42, 0.72);
+          leftAng = 180;
+          rightAng = M.lerp(90, 0, M.easeInOutCubic(M.segmentProgress(seg, 0.08, 0.40)));
+          leftObj = M.clamp01(seg / 0.85);
+          rightObj = M.clamp01(seg / 0.85);
+          leftDescEl.textContent = 'A low-confidence score is discarded, leaving compaction unprotected.';
+          rightAngleEl.textContent = '0° · Quarantine';
+          rightAngleEl.style.color = '#ff8b7f';
+          rightDescEl.textContent = 'Confidence inside [0.35, 0.65) triggers automatic 0° quarantine.';
+        } else {
+          activeIdx = 2;
+          const seg = M.segmentProgress(p, 0.72, 1.0);
+          leftAng = 180;
+          rightAng = M.lerp(0, 90, M.easeInOutCubic(M.segmentProgress(seg, 0.08, 0.40)));
+          leftObj = M.clamp01(seg / 0.85);
+          rightObj = M.clamp01(seg / 0.85);
+          leftDescEl.textContent = 'If inference fails or times out, direct actuation leaves hazards unguarded.';
+          rightAngleEl.textContent = '90° · Safe Hold';
+          rightAngleEl.style.color = '#f2c078';
+          rightDescEl.textContent = 'Service faults and empty detections hold fail-closed at 90°.';
+        }
+
+        faults.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+        rules.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+
+        leftAngleEl.textContent = `${Math.round(leftAng)}° · ${leftAng >= 150 ? 'Recycle' : 'Hold'}`;
+        leftChute.innerHTML = M.chuteSVG({
+          angle: leftAng,
+          dark: false,
+          virtual: false,
+          routeMode: leftAng >= 150 ? 'recycle' : 'hold',
+          objectProgress: leftObj,
+        });
+
+        rightChute.innerHTML = M.chuteSVG({
+          angle: rightAng,
+          dark: true,
+          virtual: true,
+          routeMode: rightAng <= 30 ? 'quarantine' : 'hold',
+          objectProgress: rightObj,
+        });
+      };
+
+      window.renderAt(12, 22);
+    })();
+  </script>
+</body>
+</html>

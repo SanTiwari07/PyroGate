@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — Proposed Physical Bench Architecture</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--hero-bg);
+      color: var(--paper);
+    }
+    .stage {
+      width: 1920px;
+      height: 1080px;
+      padding: 68px 96px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .title {
+      margin: 0;
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+    .subtitle {
+      margin: 10px 0 0;
+      font-size: 21px;
+      color: var(--hero-muted);
+    }
+    .status-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--hold-dark);
+      white-space: nowrap;
+    }
+    .schematic-layout {
+      flex: 1;
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 44px;
+      min-height: 0;
+    }
+    .svg-panel {
+      background: var(--hero-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 20px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bom-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .bom-title {
+      margin: 0 0 18px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .pin-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .pin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--dark-line);
+      font-size: 18px;
+      opacity: 0.45;
+    }
+    .pin-row:first-child {
+      border-top: 1px solid var(--dark-line);
+    }
+    .pin-row.active {
+      opacity: 1;
+    }
+    .pin-name { font-weight: 700; color: var(--paper); }
+    .pin-gpio { font-weight: 600; color: var(--mark-accent); font-size: 15px; }
+    .req-note {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--hero-muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--dark-line);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <header class="header">
+      <div>
+        <h1 class="title">Proposed Low-Force Physical Bench</h1>
+        <p class="subtitle">Isolated power, voltage-divided echo sensing, and hardwired emergency stop from PHYSICAL_HARDWARE_DEPLOYMENT.md.</p>
+      </div>
+      <div class="status-text mono">Conceptual plan · Not yet built physically</div>
+    </header>
+
+    <main class="schematic-layout">
+      <section class="svg-panel">
+        <svg viewBox="0 0 1120 620" style="width:100%;height:100%;display:block;">
+          <g stroke="#28312a" stroke-width="1">
+            <path d="M80 40V580M280 40V580M480 40V580M680 40V580M880 40V580M1040 40V580"/>
+            <path d="M40 120H1080M40 280H1080M40 440H1080"/>
+          </g>
+
+          <rect x="44" y="70" width="216" height="76" rx="12" fill="#191e1b" stroke="#6f8373" stroke-width="1.5"/>
+          <text x="152" y="104" text-anchor="middle" fill="#f7f5ef" font-family="Inter, sans-serif" font-size="18" font-weight="700">USB 5V Supply</text>
+          <text x="152" y="128" text-anchor="middle" fill="#b8bfb7" font-family="JetBrains Mono, monospace" font-size="13">Logic Only (Board)</text>
+          <path d="M260 108 H360" stroke="#9ed999" stroke-width="2.5"/>
+
+          <rect x="44" y="190" width="216" height="84" rx="12" fill="#261f1d" stroke="#fc7756" stroke-width="1.5"/>
+          <text x="152" y="224" text-anchor="middle" fill="#f7f5ef" font-family="Inter, sans-serif" font-size="18" font-weight="700">Fused 5V Supply</text>
+          <text x="152" y="250" text-anchor="middle" fill="#ff987e" font-family="JetBrains Mono, monospace" font-size="13">Separate Servo Branch</text>
+
+          <rect x="44" y="326" width="240" height="114" rx="12" fill="#2b1e1d" stroke="#ff4f36" stroke-width="2"/>
+          <text x="164" y="362" text-anchor="middle" fill="#fbe7e7" font-family="Inter, sans-serif" font-size="19" font-weight="800">Latching E-Stop</text>
+          <text x="164" y="388" text-anchor="middle" fill="#ff987e" font-family="JetBrains Mono, monospace" font-size="13">NC Cuts Actuator 5V</text>
+          <text x="164" y="410" text-anchor="middle" fill="#ff987e" font-family="JetBrains Mono, monospace" font-size="13">NO -&gt; GPIO 33 (Active Low)</text>
+          <path d="M152 274 V326" stroke="#fc7756" stroke-width="2.5"/>
+          <path d="M284 384 H360" stroke="#ff8b7f" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+          <rect x="360" y="70" width="320" height="370" rx="16" fill="#172219" stroke="#d5d8d0" stroke-width="2"/>
+          <text x="520" y="114" text-anchor="middle" fill="#f7f5ef" font-family="Inter, sans-serif" font-size="26" font-weight="800">ESP32 DevKitC V4</text>
+          <text x="520" y="142" text-anchor="middle" fill="#b8bfb7" font-family="JetBrains Mono, monospace" font-size="14">ESP32-WROOM-32 · 115200 Baud</text>
+
+          <rect x="388" y="176" width="264" height="234" rx="12" fill="#1d261f" stroke="#323b33" stroke-width="1"/>
+          <text x="406" y="212" fill="#d3f6cd" font-family="JetBrains Mono, monospace" font-size="14">GPIO 4  -&gt; HC-SR04 TRIG</text>
+          <text x="406" y="246" fill="#d3f6cd" font-family="JetBrains Mono, monospace" font-size="14">GPIO 5  &lt;- ECHO (Divider)</text>
+          <text x="406" y="280" fill="#f2c078" font-family="JetBrains Mono, monospace" font-size="14">GPIO 18 -&gt; SG90 Servo PWM</text>
+          <text x="406" y="314" fill="#d5d8d0" font-family="JetBrains Mono, monospace" font-size="14">GPIO 21/22 -&gt; OLED 0x3C</text>
+          <text x="406" y="348" fill="#d5d8d0" font-family="JetBrains Mono, monospace" font-size="14">GPIO 25/26/27 -&gt; Status LEDs</text>
+          <text x="406" y="382" fill="#ff987e" font-family="JetBrains Mono, monospace" font-size="14">GPIO 14 -&gt; Piezo · 33 &lt;- Stop</text>
+
+          <rect x="760" y="54" width="310" height="122" rx="14" fill="#191e1b" stroke="#6f8373" stroke-width="1.5"/>
+          <text x="915" y="88" text-anchor="middle" fill="#f7f5ef" font-family="Inter, sans-serif" font-size="20" font-weight="800">HC-SR04 Ultrasonic</text>
+          <text x="915" y="116" text-anchor="middle" fill="#9ed999" font-family="JetBrains Mono, monospace" font-size="14">1.5 kOhm / 2.2 kOhm Divider</text>
+          <text x="915" y="140" text-anchor="middle" fill="#c9cec7" font-family="JetBrains Mono, monospace" font-size="13">5.00 V Echo -&gt; ~2.97 V GPIO 5</text>
+          <path d="M680 100 H760" stroke="#9ed999" stroke-width="2.5"/>
+          <path d="M680 135 H760" stroke="#f2c078" stroke-width="2.5"/>
+
+          <rect x="760" y="206" width="310" height="148" rx="14" fill="#191e1b" stroke="#f2c078" stroke-width="1.5"/>
+          <text x="915" y="240" text-anchor="middle" fill="#f7f5ef" font-family="Inter, sans-serif" font-size="20" font-weight="800">SG90-Class Servo</text>
+          <text x="915" y="266" text-anchor="middle" fill="#f2c078" font-family="JetBrains Mono, monospace" font-size="14">GPIO 18 PWM · Guarded Flap</text>
+          <text x="915" y="294" text-anchor="middle" fill="#c9cec7" font-family="JetBrains Mono, monospace" font-size="13">0° Quarantine · 90° Hold · 180° Recy</text>
+          <path d="M680 284 H760" stroke="#f2c078" stroke-width="2.5"/>
+
+          <path d="M164 440 V510 H1094 V280 H1070" fill="none" stroke="#fc7756" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="540" y="500" text-anchor="middle" fill="#ff987e" font-family="JetBrains Mono, monospace" font-size="13">ACTUATOR POWER INTERRUPTED BY HARDWIRED E-STOP NC CONTACT</text>
+
+          <rect x="760" y="384" width="310" height="114" rx="14" fill="#172219" stroke="#6f8373" stroke-width="1.5"/>
+          <text x="915" y="418" text-anchor="middle" fill="#d3f6cd" font-family="Inter, sans-serif" font-size="19" font-weight="800">OLED &amp; Indicators</text>
+          <text x="915" y="444" text-anchor="middle" fill="#c9cec7" font-family="JetBrains Mono, monospace" font-size="13">I2C 0x3C · R/G/Y LEDs (330 Ohm)</text>
+          <text x="915" y="468" text-anchor="middle" fill="#c9cec7" font-family="JetBrains Mono, monospace" font-size="13">Piezo Buzzer (GPIO 14)</text>
+          <path d="M680 410 H760" stroke="#d3f6cd" stroke-width="2.5"/>
+
+          <path d="M100 548 H1020" stroke="#6f8373" stroke-width="3" stroke-linecap="round"/>
+          <text x="560" y="578" text-anchor="middle" fill="#c9cec7" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">COMMON SIGNAL GROUND (STAR POINT)</text>
+        </svg>
+      </section>
+
+      <section class="bom-panel">
+        <div>
+          <h2 class="bom-title">Electrical Allocation</h2>
+          <div class="pin-list">
+            <div class="pin-row" id="pin0"><span class="pin-name">ESP32 DevKitC V4</span><span class="pin-gpio mono">USB 5V</span></div>
+            <div class="pin-row" id="pin1"><span class="pin-name">HC-SR04 + 1.5k / 2.2k Divider</span><span class="pin-gpio mono">GPIO 4 / 5</span></div>
+            <div class="pin-row" id="pin2"><span class="pin-name">SG90 Servo (Fused 5V)</span><span class="pin-gpio mono">GPIO 18</span></div>
+            <div class="pin-row" id="pin3"><span class="pin-name">SSD1306 OLED (3.3V I2C)</span><span class="pin-gpio mono">GPIO 21 / 22</span></div>
+            <div class="pin-row" id="pin4"><span class="pin-name">Status LEDs + Piezo Buzzer</span><span class="pin-gpio mono">25–27 · 14</span></div>
+            <div class="pin-row" id="pin5"><span class="pin-name">Hardwired Latching E-Stop</span><span class="pin-gpio mono">GPIO 33 + NC</span></div>
+            <div class="pin-row" id="pin6"><span class="pin-name">3 Labeled Chute Compartments</span><span class="pin-gpio mono">0° · 90° · 180°</span></div>
+          </div>
+        </div>
+
+        <div class="req-note">
+          Educational prototype designed strictly for inert props with a guarded low-force flap, physical E-stop cut-off, and no industrial certification claims.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      const pinRows = Array.from({ length: 7 }, (_, i) => document.getElementById(`pin${i}`));
+
+      window.renderAt = function (t, duration = 16) {
+        const p = M.clamp01(t / Math.max(0.1, duration));
+        const activePin = Math.min(6, Math.floor(p * 7));
+        pinRows.forEach((row, i) => row.classList.toggle('active', i === activePin));
+      };
+
+      window.renderAt(5, 16);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "demo_01",
+    "chapter": "Ch 1: The problem",
+    "target_start_s": 0.0,
+    "target_end_s": 12.0,
+    "tts_text": "Every day, hidden lithium-ion batteries slip inside household recycling bins. Cylindrical cells, swollen pouch batteries, disposable vapes, and powerbanks end up buried under everyday cardboard and plastic.",
+    "caption_text": "Every day, hidden lithium-ion batteries slip inside household recycling bins. Cylindrical cells, swollen pouch batteries, disposable vapes, and powerbanks end up buried under everyday cardboard and plastic."
+  },
+  {
+    "id": "demo_02",
+    "chapter": "Ch 1: The problem",
+    "target_start_s": 12.0,
+    "target_end_s": 25.0,
+    "tts_text": "When a collection truck or sorting line compacts that stream, punctured cells can enter thermal runaway, igniting surrounding waste and endangering facility staff.",
+    "caption_text": "When a collection truck or sorting line compacts that stream, punctured cells can enter thermal runaway, igniting surrounding waste and endangering facility staff."
+  },
+  {
+    "id": "demo_03",
+    "chapter": "Ch 2: The missing safety layer",
+    "target_start_s": 25.0,
+    "target_end_s": 37.0,
+    "tts_text": "Most intake chutes still rely on rapid manual spot checks or unguarded mechanical compaction. And dropping an off-the-shelf vision model directly onto a diverter gate isn't safe enough.",
+    "caption_text": "Most intake chutes still rely on rapid manual spot checks or unguarded mechanical compaction. And dropping an off-the-shelf vision model directly onto a diverter gate isn't safe enough."
+  },
+  {
+    "id": "demo_04",
+    "chapter": "Ch 2: The missing safety layer",
+    "target_start_s": 37.0,
+    "target_end_s": 50.0,
+    "tts_text": "Neural networks are probabilistic. Without an independent safety layer, a blurry frame, a low-confidence detection, or a crashed model could accidentally open the recycling chute.",
+    "caption_text": "Neural networks are probabilistic. Without an independent safety layer, a blurry frame, a low-confidence detection, or a crashed model could accidentally open the recycling chute."
+  },
+  {
+    "id": "demo_05",
+    "chapter": "Ch 3: Introducing PyroGate",
+    "target_start_s": 50.0,
+    "target_end_s": 62.0,
+    "tts_text": "That is why we built PyroGate, a local educational prototype designed for deterministic battery hazard routing at recycling intake, keeping safety logic transparent and auditable.",
+    "caption_text": "That is why we built PyroGate, a local educational prototype designed for deterministic battery hazard routing at recycling intake, keeping safety logic transparent and auditable."
+  },
+  {
+    "id": "demo_06",
+    "chapter": "Ch 3: Introducing PyroGate",
+    "target_start_s": 62.0,
+    "target_end_s": 75.0,
+    "tts_text": "PyroGate separates perception from authority across three stages: Detect hazards with Yolo-X Nano on On-nix Runtime, Decide with deterministic safety rules, and Divert through a fail-closed gate controller.",
+    "caption_text": "PyroGate separates perception from authority across three stages: Detect hazards with YOLOX-Nano on ONNX Runtime, Decide with deterministic safety rules, and Divert through a fail-closed gate controller."
+  },
+  {
+    "id": "demo_07",
+    "chapter": "Ch 4: Complete application walkthrough",
+    "target_start_s": 75.0,
+    "target_end_s": 85.0,
+    "tts_text": "On the landing page, an interactive chute schematic previews the three gate angles: zero degrees quarantine, ninety degrees hold, and one hundred eighty degrees recycle. Let's click Get Started.",
+    "caption_text": "On the landing page, an interactive chute schematic previews the three gate angles: 0° quarantine, 90° hold, and 180° recycle. Let's click Get Started."
+  },
+  {
+    "id": "demo_08",
+    "chapter": "Ch 4: Complete application walkthrough",
+    "target_start_s": 85.0,
+    "target_end_s": 102.0,
+    "tts_text": "First, we upload a lithium-ion cell photo. Yolo-X Nano on On-nix Runtime runs on C-P-U in fifty milliseconds, boxes the cell at ninety-five point six percent confidence, and commands zero-degree quarantine.",
+    "caption_text": "First, we upload a lithium-ion cell photo. YOLOX-Nano on ONNX Runtime runs on CPU in 49.97 ms, boxes the cell at 95.6% confidence, and commands 0° quarantine."
+  },
+  {
+    "id": "demo_09",
+    "chapter": "Ch 4: Complete application walkthrough",
+    "target_start_s": 102.0,
+    "target_end_s": 117.0,
+    "tts_text": "Next, we upload a mixed cardboard and pouch photo. Even with cardboard at seventy-seven percent, a forty-one percent pouch prediction hits the uncertain band, triggering uncertain fail-safe to zero-degree quarantine.",
+    "caption_text": "Next, we upload a mixed cardboard and pouch photo. Even with cardboard at 77%, a 41% pouch prediction hits the uncertain band, triggering UNCERTAIN_FAIL_SAFE to 0° quarantine."
+  },
+  {
+    "id": "demo_10",
+    "chapter": "Ch 4: Complete application walkthrough",
+    "target_start_s": 117.0,
+    "target_end_s": 128.0,
+    "tts_text": "Now we upload a blurred frame. Open C-V flags Laplacian sharpness below eighty, skips inference, and returns blur quality fail at ninety degrees.",
+    "caption_text": "Now we upload a blurred frame. OpenCV flags Laplacian sharpness below 80, skips inference, and returns BLUR_QUALITY_FAIL at 90°."
+  },
+  {
+    "id": "demo_11",
+    "chapter": "Ch 4: Complete application walkthrough",
+    "target_start_s": 128.0,
+    "target_end_s": 138.0,
+    "tts_text": "By strict rule, experimental live On-nix uploads can only quarantine at zero degrees or hold at ninety. They never open the recycling chute.",
+    "caption_text": "By strict rule, experimental live ONNX uploads can only quarantine at 0° or hold at 90°. They never open the recycling chute."
+  },
+  {
+    "id": "demo_12",
+    "chapter": "Ch 4: Complete application walkthrough",
+    "target_start_s": 138.0,
+    "target_end_s": 150.0,
+    "tts_text": "To demonstrate recycling safely, we select the labeled Clean P-E-T bottle diagnostic fixture, which routes to one hundred eighty degrees as a preset scenario.",
+    "caption_text": "To demonstrate recycling safely, we select the labeled Clean PET bottle diagnostic fixture, which routes to 180° as a preset scenario."
+  },
+  {
+    "id": "demo_13",
+    "chapter": "Ch 5: Hardware in action",
+    "target_start_s": 150.0,
+    "target_end_s": 166.0,
+    "tts_text": "At the sorting stage, PyroGate clearly separates its Virtual Hardware Lab, an offline backend simulation, from Connected Walk-wee, which runs real E-S-P thirty-two firmware over H-T-T-P-S, and the standalone Walk-wee circuit.",
+    "caption_text": "At the sorting stage, PyroGate clearly separates its Virtual Hardware Lab, an offline backend simulation, from Connected Wokwi, which runs real ESP32 firmware over HTTPS, and the standalone Wokwi circuit."
+  },
+  {
+    "id": "demo_14",
+    "chapter": "Ch 5: Hardware in action",
+    "target_start_s": 166.0,
+    "target_end_s": 183.0,
+    "tts_text": "Recycling requires the ultrasonic sensor to detect an object closer than fifteen centimeters; without presence, it refuses and holds at ninety. With an object present, the gate executes zero, ninety, or diagnostic one-eighty and returns a matched receipt.",
+    "caption_text": "Recycling requires the ultrasonic sensor to detect an object closer than 15 cm; without presence, it refuses and holds at 90°. With an object present, the gate executes 0°, 90°, or diagnostic 180° and returns a matched receipt."
+  },
+  {
+    "id": "demo_15",
+    "chapter": "Ch 5: Hardware in action",
+    "target_start_s": 183.0,
+    "target_end_s": 199.0,
+    "tts_text": "Hardware faults stay fail-safe. Pressing the emergency stop latches the gate at ninety degrees and rejects commands. Releasing the switch isn't enough; an operator must press reset latch before motion resumes.",
+    "caption_text": "Hardware faults stay fail-safe. Pressing the emergency stop latches the gate at 90° and rejects commands. Releasing the switch isn't enough; an operator must press reset latch before motion resumes."
+  },
+  {
+    "id": "demo_16",
+    "chapter": "Ch 5: Hardware in action",
+    "target_start_s": 199.0,
+    "target_end_s": 215.0,
+    "tts_text": "If the control link drops for twenty-five hundred milliseconds, the firmware watchdog trips into comm fault safe, returning the chute to ninety degrees with zero stale command replay.",
+    "caption_text": "If the control link drops for 2500 ms, the firmware watchdog trips into COMM_FAULT_SAFE, returning the chute to 90° with zero stale command replay."
+  },
+  {
+    "id": "demo_17",
+    "chapter": "Ch 6: How the system works",
+    "target_start_s": 215.0,
+    "target_end_s": 228.0,
+    "tts_text": "End to end, ten steps govern every inspection. First, an image enters Fast A-P-I validation, followed by the Open C-V Laplacian blur gate requiring variance of at least eighty.",
+    "caption_text": "End to end, ten steps govern every inspection. First, an image enters FastAPI validation, followed by the OpenCV Laplacian blur gate requiring variance of at least 80."
+  },
+  {
+    "id": "demo_18",
+    "chapter": "Ch 6: How the system works",
+    "target_start_s": 228.0,
+    "target_end_s": 241.0,
+    "tts_text": "Third, Yolo-X Nano On-nix processes a six-forty-by-six-forty tensor to emit raw detections. Fifth, A-D-R zero-zero-two safety rules evaluate precedence, returning a Fast A-P-I decision and queuing a two-second broker lease.",
+    "caption_text": "Third, YOLOX-Nano ONNX processes a 640×640 tensor to emit raw detections. Fifth, ADR-002 safety rules evaluate precedence, returning a FastAPI decision and queuing a 2000 ms broker lease."
+  },
+  {
+    "id": "demo_19",
+    "chapter": "Ch 6: How the system works",
+    "target_start_s": 241.0,
+    "target_end_s": 255.0,
+    "tts_text": "Eighth, Connected Walk-wee or the Virtual Hardware Lab executes and signs an acknowledgement receipt, and tenth, S-Q-Lite W-A-L records the event in a Shah two fifty-six hash chain.",
+    "caption_text": "Eighth, Connected Wokwi or the Virtual Hardware Lab executes and signs an acknowledgement receipt, and tenth, SQLite WAL records the event in a SHA-256 hash chain."
+  },
+  {
+    "id": "demo_20",
+    "chapter": "Ch 7: What makes PyroGate different",
+    "target_start_s": 255.0,
+    "target_end_s": 270.0,
+    "tts_text": "PyroGate treats A-I as advisory, never authoritative. Unavailable or corrupt models, blur failures, and missing detections always hold at ninety degrees, while uncertain predictions quarantine at zero, all reproducible offline with start dot P-S-one.",
+    "caption_text": "PyroGate treats AI as advisory, never authoritative. Unavailable or corrupt models, blur failures, and missing detections always hold at 90°, while uncertain predictions quarantine at 0°, all reproducible offline with start.ps1."
+  },
+  {
+    "id": "demo_21",
+    "chapter": "Ch 7: What makes PyroGate different",
+    "target_start_s": 270.0,
+    "target_end_s": 285.0,
+    "tts_text": "Every decision and hardware receipt is linked in an exportable C-S-V and Shah two fifty-six ledger that persists across restarts. On our internal holdout, the seven-class model reached eighty-seven point seven-eight percent hazard recall at twenty-two point eight milliseconds C-P-U P-ninety-five, and twenty-five point six-four milliseconds through the adapter.",
+    "caption_text": "Every decision and hardware receipt is linked in an exportable CSV and SHA-256 ledger that persists across restarts. On our internal holdout, the seven-class model reached 87.78% hazard recall at 22.80 ms CPU P95, and 25.64 ms through the adapter."
+  },
+  {
+    "id": "demo_22",
+    "chapter": "Ch 7: What makes PyroGate different",
+    "target_start_s": 285.0,
+    "target_end_s": 300.0,
+    "tts_text": "We report its limits openly: vape recall is fifteen point seven-nine percent, powerbanks twenty percent, and external cylindrical terminal views zero of forty-two. The model remains experimental pending fresh independent qualification.",
+    "caption_text": "We report its limits openly: vape recall is 15.79%, powerbanks 20.00%, and external cylindrical terminal views 0 of 42. The model remains experimental pending fresh independent qualification."
+  },
+  {
+    "id": "demo_23",
+    "chapter": "Ch 8: Future vision & conclusion",
+    "target_start_s": 300.0,
+    "target_end_s": 317.0,
+    "tts_text": "Looking ahead, here is our proposed physical bench, not yet built: a camera, an E-S-P thirty-two Dev-Kit-C V-four, an H-C S-R zero-four sensor with an echo voltage divider, an S-G ninety servo on a fused supply, three labeled compartments, and a latching E-stop requiring careful calibration and independent position sensing.",
+    "caption_text": "Looking ahead, here is our proposed physical bench, not yet built: a camera, an ESP32 DevKitC V4, an HC-SR04 sensor with an ECHO voltage divider, an SG90 servo on a fused supply, three labeled compartments, and a latching E-stop requiring careful calibration and independent position sensing."
+  },
+  {
+    "id": "demo_24",
+    "chapter": "Ch 8: Future vision & conclusion",
+    "target_start_s": 317.0,
+    "target_end_s": 330.0,
+    "tts_text": "PyroGate proves fail-closed intake safety from pixels to actuators, while keeping simulation distinct from physical deployment. Inspect the code and benchmarks on GitHub at San-Tiwari-zero-seven slash PyroGate.",
+    "caption_text": "PyroGate proves fail-closed intake safety from pixels to actuators, while keeping simulation distinct from physical deployment. Inspect the code and benchmarks at github.com/SanTiwari07/PyroGate."
+  }
+]

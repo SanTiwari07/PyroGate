@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — Instagram Reel Cover (1080x1920)</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--hero-bg);
+      color: var(--paper);
+    }
+    .cover {
+      width: 1080px;
+      height: 1920px;
+      padding: 250px 76px 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .headline {
+      margin: 0;
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: var(--paper);
+    }
+    .headline .accent {
+      color: var(--mark-accent);
+    }
+    .mid-evidence {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .photo-box {
+      background: #f7f5ef;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 440px;
+      padding: 10px;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      display: block;
+    }
+    .chute-card {
+      background: var(--hero-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 18px;
+      padding: 28px 24px;
+      height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bottom-line {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--mark-accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="top-block">
+      <img src="../../assets/branding/pyrogate-logo-dark.svg" alt="PyroGate" style="height:72px;" />
+      <h1 class="headline">Stop Battery Fires<br/><span class="accent">Before Compaction</span></h1>
+    </div>
+
+    <div class="mid-evidence">
+      <div class="photo-box">
+        <img src="../../../docs/screenshots/current/analysis.png" alt="YOLOX-Nano live cell detection" />
+      </div>
+
+      <div class="chute-card">
+        <div class="mono" style="font-size:20px;font-weight:800;color:#ff8b7f;">0° Quarantine</div>
+        <div style="height:310px;width:100%;" id="chuteBox"></div>
+        <div style="font-size:16px;color:var(--hero-muted);text-align:center;">
+          Deterministic ADR-002 policy
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-line mono">github.com/SanTiwari07/PyroGate</div>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      document.getElementById('chuteBox').innerHTML = M.chuteSVG({
+        angle: 0,
+        dark: true,
+        virtual: true,
+        routeMode: 'quarantine',
+        objectProgress: 0.72,
+      });
+      window.renderAt = function () {};
+    })();
+  </script>
+</body>
+</html>

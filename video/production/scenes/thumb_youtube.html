@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — YouTube Thumbnail (1280x720)</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--hero-bg);
+      color: var(--paper);
+    }
+    .thumb {
+      width: 1280px;
+      height: 720px;
+      display: grid;
+      grid-template-columns: 620px 660px;
+    }
+    .left {
+      padding: 58px 48px 56px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--hero-bg);
+    }
+    .headline {
+      margin: 0;
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: var(--paper);
+    }
+    .headline .accent {
+      color: var(--mark-accent);
+    }
+    .sub {
+      margin: 18px 0 0;
+      font-size: 23px;
+      line-height: 1.38;
+      color: var(--hero-muted);
+      font-weight: 500;
+    }
+    .right {
+      background: var(--paper);
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .evidence-frame {
+      background: #fffefa;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 400px;
+      padding: 8px;
+    }
+    .evidence-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+    }
+    .chute-inset {
+      background: var(--hero-bg);
+      border-radius: 16px;
+      padding: 16px 24px;
+      height: 224px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+      align-items: center;
+      color: var(--paper);
+    }
+  </style>
+</head>
+<body>
+  <div class="thumb">
+    <div class="left">
+      <img src="../../assets/branding/pyrogate-logo-dark.svg" alt="PyroGate" style="height:56px;" />
+
+      <div>
+        <h1 class="headline">Fail-Closed<br/><span class="accent">Battery Safety</span><br/>at Intake</h1>
+        <p class="sub">Local vision, deterministic rules, and simulated ESP32 hardware control.</p>
+      </div>
+
+      <div class="mono" style="font-size:17px;color:#c9cec7;">0° Quarantine · 90° Hold · 180° Fixture</div>
+    </div>
+
+    <div class="right">
+      <div class="evidence-frame">
+        <img src="../../../docs/screenshots/current/analysis.png" alt="PyroGate live analysis detection" />
+      </div>
+
+      <div class="chute-inset">
+        <div style="height:192px;width:240px;" id="chuteBox"></div>
+        <div>
+          <div class="mono" style="font-size:32px;font-weight:800;color:#ff8b7f;margin-bottom:8px;">0° Quarantine</div>
+          <div style="font-size:16px;line-height:1.4;color:var(--hero-muted);">
+            AI proposes; deterministic ADR-002 policy decides.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      document.getElementById('chuteBox').innerHTML = M.chuteSVG({
+        angle: 0,
+        dark: true,
+        virtual: true,
+        routeMode: 'quarantine',
+        objectProgress: 0.72,
+      });
+      window.renderAt = function () {};
+    })();
+  </script>
+</body>
+</html>

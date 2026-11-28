@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — Detect. Decide. Divert.</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .stage {
+      width: 1920px;
+      height: 1080px;
+      padding: 76px 96px 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .brand-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .title {
+      margin: 24px 0 0;
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 14px 0 0;
+      font-size: 23px;
+      color: var(--muted);
+      line-height: 1.4;
+      max-width: 720px;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      margin: 36px 0 12px;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      opacity: 0.34;
+    }
+    .step-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    .step-item.active {
+      opacity: 1;
+    }
+    .step-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+    .step-item.active .step-num {
+      color: var(--orange);
+    }
+    .step-title {
+      margin: 0 0 8px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .step-desc {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+    .right-stage {
+      height: 100%;
+      background: var(--hero-bg);
+      border-radius: 26px;
+      padding: 52px 54px;
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .route-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .route-name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .route-angle {
+      font-size: 32px;
+      font-weight: 800;
+    }
+    .chute-wrap {
+      height: 520px;
+      width: 100%;
+    }
+    .route-foot {
+      border-top: 1px solid var(--dark-line);
+      padding-top: 20px;
+      font-size: 18px;
+      color: var(--hero-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="left-col">
+      <div>
+        <div class="brand-head">
+          <img src="../../assets/branding/pyrogate-logo-light.svg" alt="PyroGate" style="height:56px;" />
+        </div>
+        <h1 class="title">Detect. Decide. Divert.</h1>
+        <p class="subtitle">
+          Separating probabilistic local vision from deterministic safety control across simulated hardware.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step-item" id="s1">
+          <div class="step-num mono">01</div>
+          <div>
+            <h2 class="step-title">Detect</h2>
+            <p class="step-desc">Local YOLOX-Nano ONNX inspects frames on CPU in ~22–28 ms. Detections are advisory only.</p>
+          </div>
+        </div>
+        <div class="step-item" id="s2">
+          <div class="step-num mono">02</div>
+          <div>
+            <h2 class="step-title">Decide</h2>
+            <p class="step-desc">Deterministic ADR-002 rules evaluate blur, hazard confidence, uncertainty bands, and service health.</p>
+          </div>
+        </div>
+        <div class="step-item" id="s3">
+          <div class="step-num mono">03</div>
+          <div>
+            <h2 class="step-title">Divert</h2>
+            <p class="step-desc">Leased commands drive a 0°, 90°, or diagnostic 180° gate with ultrasonic presence check and E-stop latch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-stage">
+      <div class="route-head">
+        <div class="route-name" id="routeName">Quarantine</div>
+        <div class="route-angle mono" id="routeAngle" style="color:#ff8b7f;">0°</div>
+      </div>
+
+      <div class="chute-wrap" id="chuteBox"></div>
+
+      <div class="route-foot mono" id="routeFoot">
+        <span>Potential hazard detected</span>
+        <span>Virtual &amp; Wokwi verified</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      const steps = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3')];
+      const chuteBox = document.getElementById('chuteBox');
+      const routeName = document.getElementById('routeName');
+      const routeAngle = document.getElementById('routeAngle');
+      const routeFoot = document.getElementById('routeFoot');
+
+      window.renderAt = function (t, duration = 22) {
+        const p = M.clamp01(t / Math.max(0.1, duration));
+        let activeStage = 0;
+        let angle = 0;
+        let objProg = null;
+        let routeMode = 'quarantine';
+
+        if (p < 0.34) {
+          activeStage = 0;
+          const k = M.segmentProgress(p, 0.0, 0.34);
+          angle = M.lerp(90, 0, M.easeInOutCubic(M.segmentProgress(k, 0.05, 0.45)));
+          objProg = k > 0.35 ? M.clamp01((k - 0.35) / 0.55) : null;
+          routeMode = angle <= 35 ? 'quarantine' : 'hold';
+          routeName.textContent = 'Quarantine Route';
+          routeAngle.textContent = `${Math.round(angle)}°`;
+          routeAngle.style.color = '#ff8b7f';
+          routeFoot.innerHTML = '<span>Lithium-ion cell identified</span><span>0° isolation path</span>';
+        } else if (p < 0.67) {
+          activeStage = 1;
+          const k = M.segmentProgress(p, 0.34, 0.67);
+          angle = M.lerp(0, 90, M.easeInOutCubic(M.segmentProgress(k, 0.05, 0.45)));
+          objProg = k > 0.35 ? M.clamp01((k - 0.35) / 0.55) : null;
+          routeMode = angle >= 60 ? 'hold' : 'quarantine';
+          routeName.textContent = 'Fail-Closed Hold';
+          routeAngle.textContent = `${Math.round(angle)}°`;
+          routeAngle.style.color = '#f2c078';
+          routeFoot.innerHTML = '<span>Blur, fault, or empty input</span><span>90° center lock</span>';
+        } else {
+          activeStage = 2;
+          const k = M.segmentProgress(p, 0.67, 1.0);
+          angle = M.lerp(90, 180, M.easeInOutCubic(M.segmentProgress(k, 0.05, 0.45)));
+          objProg = k > 0.35 ? M.clamp01((k - 0.35) / 0.55) : null;
+          routeMode = angle >= 145 ? 'recycle' : 'hold';
+          routeName.textContent = 'Diagnostic Fixture';
+          routeAngle.textContent = `${Math.round(angle)}°`;
+          routeAngle.style.color = '#9ed999';
+          routeFoot.innerHTML = '<span>Labeled preset · HC-SR04 &lt; 15 cm</span><span>180° recycling chute</span>';
+        }
+
+        steps.forEach((el, idx) => el.classList.toggle('active', idx === activeStage));
+        chuteBox.innerHTML = M.chuteSVG({ angle, dark: true, virtual: true, routeMode, objectProgress: objProg });
+      };
+
+      window.renderAt(2, 22);
+    })();
+  </script>
+</body>
+</html>

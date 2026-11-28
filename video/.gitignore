@@ -1,0 +1,15 @@
+# Ignore large rendered exports, raw recordings, temporary caches, and private voice files
+exports/**/*.mp4
+recordings/**/*.webm
+recordings/**/*.mp4
+recordings/**/*.sqlite3*
+recordings/scripts/tmp_*
+previews/
+audio/narration/
+audio/music/
+audio/effects/
+quality-assurance/frames_*/
+production/cache/
+production/build/
+production/node_modules/
+*.tmp

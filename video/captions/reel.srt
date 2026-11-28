@@ -1,0 +1,111 @@
+1
+00:00:00,250 --> 00:00:01,508
+This tiny battery could
+
+2
+00:00:01,508 --> 00:00:02,578
+start a fire inside a
+
+3
+00:00:02,578 --> 00:00:03,860
+recycling facility.
+
+4
+00:00:04,910 --> 00:00:06,953
+Hidden lithium cells ignite
+
+5
+00:00:06,953 --> 00:00:08,996
+under compactors, and raw AI
+
+6
+00:00:08,996 --> 00:00:10,699
+alone isn't safe to gate
+
+7
+00:00:10,699 --> 00:00:11,700
+machinery.
+
+8
+00:00:12,670 --> 00:00:14,427
+Meet PyroGate: local vision
+
+9
+00:00:14,427 --> 00:00:16,111
+paired with deterministic
+
+10
+00:00:16,111 --> 00:00:17,140
+safety rules.
+
+11
+00:00:18,130 --> 00:00:20,165
+YOLOX-Nano on ONNX spots a
+
+12
+00:00:20,165 --> 00:00:22,292
+cell at 95.6% confidence in
+
+13
+00:00:22,292 --> 00:00:24,142
+real time, while blurry
+
+14
+00:00:24,142 --> 00:00:25,680
+frames fail safe.
+
+15
+00:00:26,560 --> 00:00:28,658
+Our simulated ESP32 chute
+
+16
+00:00:28,658 --> 00:00:30,852
+quarantines hazards at 0°,
+
+17
+00:00:30,852 --> 00:00:32,951
+holds uncertainty at 90°,
+
+18
+00:00:32,951 --> 00:00:35,145
+opens 180° on fixtures, and
+
+19
+00:00:35,145 --> 00:00:36,630
+locks on E-stop.
+
+20
+00:00:37,550 --> 00:00:39,982
+AI proposes; deterministic
+
+21
+00:00:39,982 --> 00:00:42,110
+policy decides. Missing
+
+22
+00:00:42,110 --> 00:00:44,440
+detections never recycle,
+
+23
+00:00:44,440 --> 00:00:46,872
+and SQLite records a SHA-256
+
+24
+00:00:46,872 --> 00:00:47,630
+chain.
+
+25
+00:00:48,550 --> 00:00:49,913
+PyroGate. Fail-closed intake
+
+26
+00:00:49,913 --> 00:00:51,014
+safety. Inspect the full
+
+27
+00:00:51,014 --> 00:00:51,643
+repository at
+
+28
+00:00:51,643 --> 00:00:53,470
+github.com/SanTiwari07/PyroGate.

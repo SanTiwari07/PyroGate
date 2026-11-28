@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — Hidden Lithium Batteries in Recycling Intake</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--hero-bg);
+      color: var(--paper);
+    }
+    .stage {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+      overflow: hidden;
+      background: #141815;
+    }
+    .photo-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .photo-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+    }
+    /* Subtle bottom-only vignette so photography remains bright and natural */
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 20, 18, 0.00) 48%,
+        rgba(16, 20, 18, 0.42) 76%,
+        rgba(16, 20, 18, 0.78) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+    .caption-overlay {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 78px;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      pointer-events: none;
+    }
+    .copy {
+      max-width: 1040px;
+    }
+    .lt-title {
+      margin: 0;
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: #f7f5ef;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+    }
+    .lt-sub {
+      margin: 14px 0 0;
+      font-size: 25px;
+      line-height: 1.42;
+      color: rgba(247, 245, 239, 0.90);
+      font-weight: 500;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+    }
+    .attrib {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(247, 245, 239, 0.64);
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="photo-layer" id="shot0"><img src="../../assets/photos/mrf_conveyor_sorting.jpg" alt="Recycling intake sorting conveyor" /></div>
+    <div class="photo-layer" id="shot1"><img src="../../assets/photos/li_ion_18650_cells.jpg" alt="Cylindrical lithium-ion cells" /></div>
+    <div class="photo-layer" id="shot2"><img src="../../assets/photos/pouch_lipo_battery.jpg" alt="Swollen pouch lithium-ion battery" /></div>
+    <div class="photo-layer" id="shot3"><img src="../../assets/photos/steel_recycling_bales.jpg" alt="Compacted recycling bales" /></div>
+    <div class="photo-layer" id="shot4"><img src="../../assets/photos/aluminum_cans_crushed.jpg" alt="Crushed aluminum cans" /></div>
+
+    <div class="scrim"></div>
+
+    <div class="caption-overlay">
+      <div class="copy" id="copyBlock">
+        <h1 class="lt-title">Hidden Lithium Batteries in Recycling Intake</h1>
+        <p class="lt-sub">
+          Discarded batteries, vapes and power banks often enter recycling facilities hidden among ordinary household waste.
+        </p>
+      </div>
+      <div class="attrib" id="attribText">U.S. Marine Corps · Public Domain</div>
+    </div>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+
+      const SHOTS = [
+        {
+          el: document.getElementById('shot0'),
+          start: 0.00, end: 0.24,
+          s0: 1.02, s1: 1.10, x0: 0, x1: -18, y0: 0, y1: -8,
+          attrib: 'U.S. Marine Corps · Public Domain'
+        },
+        {
+          el: document.getElementById('shot1'),
+          start: 0.19, end: 0.44,
+          s0: 1.03, s1: 1.11, x0: -12, x1: 12, y0: 6, y1: -6,
+          attrib: 'Sevenethics · CC0 1.0'
+        },
+        {
+          el: document.getElementById('shot2'),
+          start: 0.39, end: 0.64,
+          s0: 1.10, s1: 1.03, x0: 10, x1: -10, y0: 0, y1: 8,
+          attrib: 'Mpt-matthew · CC BY-SA 3.0'
+        },
+        {
+          el: document.getElementById('shot3'),
+          start: 0.59, end: 0.84,
+          s0: 1.02, s1: 1.10, x0: 0, x1: 16, y0: 8, y1: -6,
+          attrib: 'blahedo · CC BY-SA 2.5'
+        },
+        {
+          el: document.getElementById('shot4'),
+          start: 0.79, end: 1.04,
+          s0: 1.03, s1: 1.12, x0: 12, x1: -12, y0: -6, y1: 6,
+          attrib: 'Oregon State Univ. · CC BY-SA 2.0'
+        }
+      ];
+
+      const copyBlock = document.getElementById('copyBlock');
+      const attribText = document.getElementById('attribText');
+
+      window.renderAt = function (t, duration = 22) {
+        const p = M.clamp01(t / Math.max(0.1, duration));
+        let activeShot = SHOTS[0];
+
+        for (let i = 0; i < SHOTS.length; i++) {
+          const sh = SHOTS[i];
+          const fadeDur = 0.05;
+          let alpha = 0;
+          if (i === 0 && p < sh.end) {
+            alpha = 1 - M.easeInOutCubic(M.segmentProgress(p, sh.end - fadeDur, sh.end));
+          } else if (i === SHOTS.length - 1 && p >= sh.start) {
+            alpha = M.easeInOutCubic(M.segmentProgress(p, sh.start, sh.start + fadeDur));
+          } else if (p >= sh.start && p <= sh.end) {
+            const fadeIn = M.easeInOutCubic(M.segmentProgress(p, sh.start, sh.start + fadeDur));
+            const fadeOut = 1 - M.easeInOutCubic(M.segmentProgress(p, sh.end - fadeDur, sh.end));
+            alpha = Math.min(fadeIn, fadeOut);
+          }
+
+          const localP = M.segmentProgress(p, sh.start, Math.min(1.0, sh.end));
+          const scale = M.lerp(sh.s0, sh.s1, localP);
+          const tx = M.lerp(sh.x0, sh.x1, localP);
+          const ty = M.lerp(sh.y0, sh.y1, localP);
+          sh.el.style.opacity = alpha.toFixed(3);
+          sh.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+
+          if (p >= sh.start && (i === SHOTS.length - 1 || p < SHOTS[i + 1].start + fadeDur * 0.5)) {
+            activeShot = sh;
+          }
+        }
+
+        const copyIn = M.easeOutCubic(M.segmentProgress(p, 0.02, 0.14));
+        copyBlock.style.opacity = copyIn.toFixed(3);
+        copyBlock.style.transform = `translateY(${((1 - copyIn) * 16).toFixed(1)}px)`;
+        attribText.textContent = activeShot.attrib;
+      };
+
+      window.renderAt(2, 22);
+    })();
+  </script>
+</body>
+</html>

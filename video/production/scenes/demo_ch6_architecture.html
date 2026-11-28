@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — End-to-End Trust Boundary Pipeline</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .stage {
+      width: 1920px;
+      height: 1080px;
+      padding: 68px 96px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .title {
+      margin: 0;
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+    .subtitle {
+      margin: 12px 0 0;
+      font-size: 22px;
+      color: var(--muted);
+    }
+    .pipeline-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      margin: 24px 0;
+    }
+    .row-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .node {
+      background: var(--paper-alt);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 22px;
+      min-height: 186px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0.42;
+    }
+    .node.done {
+      opacity: 0.85;
+      border-color: #b7c2b6;
+    }
+    .node.active {
+      opacity: 1;
+      background: #ffffff;
+      border: 2px solid var(--orange);
+      box-shadow: 0 12px 32px rgba(27, 33, 30, 0.08);
+    }
+    .node-num {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .node.active .node-num { color: var(--orange); }
+    .node.done .node-num { color: var(--recycle-text); }
+    .node-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 10px 0 6px;
+      line-height: 1.2;
+    }
+    .node-spec {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .connector-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .detail-bar {
+      background: var(--hero-bg);
+      color: var(--paper);
+      border-radius: 18px;
+      padding: 28px 36px;
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+    .detail-num {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--mark-accent);
+    }
+    .detail-title {
+      font-size: 25px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+    .detail-text {
+      font-size: 18px;
+      color: var(--hero-muted);
+      margin: 0;
+    }
+    .detail-file {
+      font-size: 15px;
+      color: var(--oled-text);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <header>
+      <h1 class="title">End-to-End Trust Boundary Pipeline</h1>
+      <p class="subtitle">Ten deterministic stages from image upload to matched controller receipt and SHA-256 audit chain.</p>
+    </header>
+
+    <main class="pipeline-area">
+      <svg class="connector-layer" viewBox="0 0 1728 436" preserveAspectRatio="none">
+        <path id="c12" d="M326 93 H350" stroke="#dcded4" stroke-width="3"/>
+        <path id="c23" d="M676 93 H700" stroke="#dcded4" stroke-width="3"/>
+        <path id="c34" d="M1026 93 H1050" stroke="#dcded4" stroke-width="3"/>
+        <path id="c45" d="M1376 93 H1400" stroke="#dcded4" stroke-width="3"/>
+        <path id="c56" d="M1563 186 V218 H163 V250" fill="none" stroke="#dcded4" stroke-width="3"/>
+        <path id="c67" d="M326 343 H350" stroke="#dcded4" stroke-width="3"/>
+        <path id="c78" d="M676 343 H700" stroke="#dcded4" stroke-width="3"/>
+        <path id="c89" d="M1026 343 H1050" stroke="#dcded4" stroke-width="3"/>
+        <path id="c910" d="M1376 343 H1400" stroke="#dcded4" stroke-width="3"/>
+      </svg>
+      <div class="row-grid" id="row1"></div>
+      <div class="row-grid" id="row2"></div>
+    </main>
+
+    <section class="detail-bar">
+      <div class="detail-num mono" id="insNum">01</div>
+      <div>
+        <h2 class="detail-title" id="insTitle">Image Input</h2>
+        <p class="detail-text" id="insDetail">Multipart camera frame, uploaded photo, or labeled preset enters intake.</p>
+      </div>
+      <div class="detail-file mono" id="insFile">frontend/src/Intake.tsx · POST /api/v1/inspect</div>
+    </section>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      const STEPS = [
+        { num: '01', title: 'Image Input', spec: 'Upload or diagnostic fixture', detail: 'Multipart frame (<= 5 MB) or labeled test preset enters the API boundary.', file: 'frontend/src/Intake.tsx · POST /api/v1/inspect' },
+        { num: '02', title: 'Blur Quality Gate', spec: 'OpenCV Laplacian >= 80', detail: 'Checks magic bytes and sharpness before running inference; blurred frames hold at 90°.', file: 'backend/app/services/image_quality.py' },
+        { num: '03', title: 'YOLOX-Nano ONNX', spec: '1x3x640x640 CPU session', detail: 'Runs local ONNX Runtime inference (~22–28 ms P95) over padded letterbox input.', file: 'backend/app/services/onnx_detector.py' },
+        { num: '04', title: 'Raw Detections', spec: 'Advisory boxes & scores', detail: 'Decodes 8400 anchor candidates across 7 classes; never touches GPIO pins directly.', file: 'backend/app/services/onnx_detector.py' },
+        { num: '05', title: 'ADR-002 Policy Gate', spec: 'Deterministic precedence', detail: 'Enforces hazard >= 0.55, uncertainty band [0.35, 0.65), and fail-closed defaults.', file: 'backend/app/services/safety_gate.py' },
+        { num: '06', title: 'Safety Decision', spec: '0°, 90°, or preset 180°', detail: 'Issues immutable inspection result with permitted route and reason code.', file: 'backend/app/main.py' },
+        { num: '07', title: 'Command Broker', spec: '2000 ms lease · monotonic seq', detail: 'Queues Q / H / R command bound to controller boot ID and strict lease window.', file: 'backend/app/services/device.py' },
+        { num: '08', title: 'Controller & Firmware', spec: 'HC-SR04 < 15 cm · E-Stop', detail: 'Virtual Lab or Wokwi ESP32 checks ultrasonic presence, E-stop latch, and 2500 ms watchdog.', file: 'wokwi/PyroGate/sketch/ | virtual_lab.py' },
+        { num: '09', title: 'Matched Receipt', spec: 'command_id · seq · boot_id', detail: 'Telemetry acknowledgement verifies the exact commanded servo angle.', file: 'backend/app/services/device.py' },
+        { num: '10', title: 'SHA-256 SQLite Ledger', spec: 'WAL chain · CSV export', detail: 'Appends inspection decision and hardware receipt into a tamper-evident hash chain.', file: 'backend/app/services/ledger.py' }
+      ];
+
+      const row1 = document.getElementById('row1');
+      const row2 = document.getElementById('row2');
+      const nodes = [];
+      STEPS.forEach((s, idx) => {
+        const div = document.createElement('div');
+        div.className = 'node';
+        div.innerHTML = `
+          <div class="node-num mono">${s.num}</div>
+          <div>
+            <h3 class="node-title">${s.title}</h3>
+            <div class="node-spec">${s.spec}</div>
+          </div>
+        `;
+        (idx < 5 ? row1 : row2).appendChild(div);
+        nodes.push(div);
+      });
+
+      const conns = ['c12','c23','c34','c45','c56','c67','c78','c89','c910'].map(id => document.getElementById(id));
+      const insNum = document.getElementById('insNum');
+      const insTitle = document.getElementById('insTitle');
+      const insDetail = document.getElementById('insDetail');
+      const insFile = document.getElementById('insFile');
+
+      window.renderAt = function (t, duration = 35) {
+        const p = M.clamp01(t / Math.max(0.1, duration));
+        const activeIdx = Math.min(9, Math.floor(p * 10));
+
+        nodes.forEach((c, i) => {
+          c.classList.remove('done', 'active');
+          if (i < activeIdx) c.classList.add('done');
+          else if (i === activeIdx) c.classList.add('active');
+        });
+
+        conns.forEach((line, i) => {
+          line.setAttribute('stroke', i < activeIdx ? (i === activeIdx - 1 ? '#a4371f' : '#556e57') : '#dcded4');
+          line.setAttribute('stroke-width', i === activeIdx - 1 ? '4' : '3');
+        });
+
+        const s = STEPS[activeIdx];
+        insNum.textContent = s.num;
+        insTitle.textContent = s.title;
+        insDetail.textContent = s.detail;
+        insFile.textContent = s.file;
+      };
+
+      window.renderAt(14, 35);
+    })();
+  </script>
+</body>
+</html>

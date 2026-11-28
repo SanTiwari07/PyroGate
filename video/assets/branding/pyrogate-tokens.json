@@ -1,0 +1,38 @@
+{
+  "brand": "PyroGate",
+  "palette": {
+    "paper": "#f7f5ef",
+    "paperAlt": "#fffefa",
+    "paperSoft": "#eeede3",
+    "ink": "#1b211e",
+    "heroBg": "#191e1b",
+    "heroCard": "#222923",
+    "heroSchematicBg": "#1a211c",
+    "markBg": "#252c26",
+    "markAccent": "#ff987e",
+    "muted": "#555e56",
+    "heroMuted": "#d5d8d0",
+    "line": "#dcded4",
+    "darkLine": "#414b40",
+    "orange": "#a4371f",
+    "orangeHover": "#852913",
+    "fire": "#fc7756",
+    "quarantineText": "#8b2229",
+    "quarantineBg": "#fbe7e7",
+    "quarantineStroke": "#ff4f36",
+    "recycleText": "#054d28",
+    "recycleBg": "#e2f6d5",
+    "holdText": "#694600",
+    "holdBg": "#fff1c4",
+    "neutralText": "#39463a",
+    "neutralBg": "#edf1ec",
+    "oledBg": "#172219",
+    "oledText": "#d3f6cd"
+  },
+  "typography": {
+    "sans": "Inter, 'Segoe UI', system-ui, sans-serif",
+    "mono": "'JetBrains Mono', Consolas, monospace"
+  },
+  "github": "https://github.com/SanTiwari07/PyroGate",
+  "wokwi": "https://wokwi.com/projects/481904698586963969"
+}

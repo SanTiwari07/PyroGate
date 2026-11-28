@@ -1,0 +1,411 @@
+1
+00:00:00,213 --> 00:00:03,028
+Every day, hidden lithium-ion batteries slip inside
+
+2
+00:00:03,028 --> 00:00:04,466
+household recycling bins.
+
+3
+00:00:04,466 --> 00:00:07,531
+Cylindrical cells, swollen pouch batteries, disposable
+
+4
+00:00:07,531 --> 00:00:10,221
+vapes, and powerbanks end up buried under everyday
+
+5
+00:00:10,221 --> 00:00:11,622
+cardboard and plastic.
+
+6
+00:00:12,399 --> 00:00:15,993
+When a collection truck or sorting line compacts that
+
+7
+00:00:15,993 --> 00:00:19,506
+stream, punctured cells can enter thermal runaway,
+
+8
+00:00:19,506 --> 00:00:23,179
+igniting surrounding waste and endangering facility
+
+9
+00:00:23,179 --> 00:00:23,808
+staff.
+
+10
+00:00:24,874 --> 00:00:27,867
+Most intake chutes still rely on rapid manual spot
+
+11
+00:00:27,867 --> 00:00:30,575
+checks or unguarded mechanical compaction.
+
+12
+00:00:30,575 --> 00:00:33,781
+And dropping an off-the-shelf vision model directly
+
+13
+00:00:33,781 --> 00:00:36,283
+onto a diverter gate isn't safe enough.
+
+14
+00:00:37,060 --> 00:00:39,312
+Neural networks are probabilistic.
+
+15
+00:00:39,312 --> 00:00:42,653
+Without an independent safety layer, a blurry frame, a
+
+16
+00:00:42,653 --> 00:00:45,850
+low-confidence detection, or a crashed model could
+
+17
+00:00:45,850 --> 00:00:48,469
+accidentally open the recycling chute.
+
+18
+00:00:49,534 --> 00:00:52,585
+That is why we built PyroGate, a local educational
+
+19
+00:00:52,585 --> 00:00:55,927
+prototype designed for deterministic battery hazard
+
+20
+00:00:55,927 --> 00:00:59,050
+routing at recycling intake, keeping safety logic
+
+21
+00:00:59,050 --> 00:01:00,944
+transparent and auditable.
+
+22
+00:01:01,721 --> 00:01:04,647
+PyroGate separates perception from authority across
+
+23
+00:01:04,647 --> 00:01:07,509
+three stages: Detect hazards with YOLOX-Nano on ONNX
+
+24
+00:01:07,509 --> 00:01:10,436
+Runtime, Decide with deterministic safety rules, and
+
+25
+00:01:10,436 --> 00:01:13,130
+Divert through a fail-closed gate controller.
+
+26
+00:01:14,195 --> 00:01:18,066
+On the landing page, an interactive chute schematic
+
+27
+00:01:18,066 --> 00:01:20,441
+previews the three gate angles:
+
+28
+00:01:20,441 --> 00:01:23,607
+0° quarantine, 90° hold, and 180° recycle.
+
+29
+00:01:23,607 --> 00:01:25,605
+Let's click Get Started.
+
+30
+00:01:26,382 --> 00:01:29,452
+First, we upload a lithium-ion cell photo.
+
+31
+00:01:29,452 --> 00:01:33,035
+YOLOX-Nano on ONNX Runtime runs on CPU in 49.97 ms,
+
+32
+00:01:33,035 --> 00:01:36,703
+boxes the cell at 95.6% confidence, and commands 0°
+
+33
+00:01:36,703 --> 00:01:37,791
+quarantine.
+
+34
+00:01:38,568 --> 00:01:41,742
+Next, we upload a mixed cardboard and pouch photo.
+
+35
+00:01:41,742 --> 00:01:44,915
+Even with cardboard at 77%, a 41% pouch prediction
+
+36
+00:01:44,915 --> 00:01:47,258
+hits the uncertain band, triggering
+
+37
+00:01:47,258 --> 00:01:49,977
+UNCERTAIN_FAIL_SAFE to 0° quarantine.
+
+38
+00:01:50,754 --> 00:01:53,313
+Now we upload a blurred frame.
+
+39
+00:01:53,313 --> 00:01:57,612
+OpenCV flags Laplacian sharpness below 80, skips
+
+40
+00:01:57,612 --> 00:02:02,164
+inference, and returns BLUR_QUALITY_FAIL at 90°.
+
+41
+00:02:02,940 --> 00:02:07,596
+By strict rule, experimental live ONNX uploads can
+
+42
+00:02:07,596 --> 00:02:10,844
+only quarantine at 0° or hold at 90°.
+
+43
+00:02:10,844 --> 00:02:14,350
+They never open the recycling chute.
+
+44
+00:02:15,127 --> 00:02:19,769
+To demonstrate recycling safely, we select the labeled
+
+45
+00:02:19,769 --> 00:02:24,213
+Clean PET bottle diagnostic fixture, which routes to
+
+46
+00:02:24,213 --> 00:02:26,536
+180° as a preset scenario.
+
+47
+00:02:27,601 --> 00:02:30,497
+At the sorting stage, PyroGate clearly separates its
+
+48
+00:02:30,497 --> 00:02:33,456
+Virtual Hardware Lab, an offline backend simulation,
+
+49
+00:02:33,456 --> 00:02:36,351
+from Connected Wokwi, which runs real ESP32 firmware
+
+50
+00:02:36,351 --> 00:02:39,011
+over HTTPS, and the standalone Wokwi circuit.
+
+51
+00:02:39,788 --> 00:02:42,514
+Recycling requires the ultrasonic sensor to detect an
+
+52
+00:02:42,514 --> 00:02:43,758
+object closer than 15 cm;
+
+53
+00:02:43,758 --> 00:02:46,069
+without presence, it refuses and holds at 90°.
+
+54
+00:02:46,069 --> 00:02:48,677
+With an object present, the gate executes 0°, 90°, or
+
+55
+00:02:48,677 --> 00:02:51,197
+diagnostic 180° and returns a matched receipt.
+
+56
+00:02:51,974 --> 00:02:53,839
+Hardware faults stay fail-safe.
+
+57
+00:02:53,839 --> 00:02:56,704
+Pressing the emergency stop latches the gate at 90°
+
+58
+00:02:56,704 --> 00:02:57,970
+and rejects commands.
+
+59
+00:02:57,970 --> 00:02:59,969
+Releasing the switch isn't enough;
+
+60
+00:02:59,969 --> 00:03:02,700
+an operator must press reset latch before motion
+
+61
+00:03:02,700 --> 00:03:03,383
+resumes.
+
+62
+00:03:04,160 --> 00:03:07,974
+If the control link drops for 2500 ms, the firmware
+
+63
+00:03:07,974 --> 00:03:12,060
+watchdog trips into COMM_FAULT_SAFE, returning the
+
+64
+00:03:12,060 --> 00:03:15,570
+chute to 90° with zero stale command replay.
+
+65
+00:03:16,635 --> 00:03:19,749
+End to end, ten steps govern every inspection.
+
+66
+00:03:19,749 --> 00:03:23,502
+First, an image enters FastAPI validation, followed by
+
+67
+00:03:23,502 --> 00:03:27,095
+the OpenCV Laplacian blur gate requiring variance of
+
+68
+00:03:27,095 --> 00:03:28,044
+at least 80.
+
+69
+00:03:28,821 --> 00:03:31,988
+Third, YOLOX-Nano ONNX processes a 640×640 tensor to
+
+70
+00:03:31,988 --> 00:03:33,254
+emit raw detections.
+
+71
+00:03:33,254 --> 00:03:36,280
+Fifth, ADR-002 safety rules evaluate precedence,
+
+72
+00:03:36,280 --> 00:03:39,236
+returning a FastAPI decision and queuing a 2000 ms
+
+73
+00:03:39,236 --> 00:03:40,230
+broker lease.
+
+74
+00:03:41,007 --> 00:03:44,597
+Eighth, Connected Wokwi or the Virtual Hardware Lab
+
+75
+00:03:44,597 --> 00:03:48,187
+executes and signs an acknowledgement receipt, and
+
+76
+00:03:48,187 --> 00:03:51,777
+tenth, SQLite WAL records the event in a SHA-256 hash
+
+77
+00:03:51,777 --> 00:03:52,417
+chain.
+
+78
+00:03:53,482 --> 00:03:56,098
+PyroGate treats AI as advisory, never authoritative.
+
+79
+00:03:56,098 --> 00:03:58,543
+Unavailable or corrupt models, blur failures, and
+
+80
+00:03:58,543 --> 00:04:01,215
+missing detections always hold at 90°, while uncertain
+
+81
+00:04:01,215 --> 00:04:03,945
+predictions quarantine at 0°, all reproducible offline
+
+82
+00:04:03,945 --> 00:04:04,891
+with start.ps1.
+
+83
+00:04:05,668 --> 00:04:07,996
+Every decision and hardware receipt is linked in an
+
+84
+00:04:07,996 --> 00:04:10,540
+exportable CSV and SHA-256 ledger that persists across
+
+85
+00:04:10,540 --> 00:04:12,922
+restarts. On our internal holdout, the seven-class
+
+86
+00:04:12,922 --> 00:04:15,195
+model reached 87.78% hazard recall at 22.80 ms CPU
+
+87
+00:04:15,195 --> 00:04:17,077
+P95, and 25.64 ms through the adapter.
+
+88
+00:04:17,854 --> 00:04:19,492
+We report its limits openly:
+
+89
+00:04:19,492 --> 00:04:22,699
+vape recall is 15.79%, powerbanks 20.00%, and external
+
+90
+00:04:22,699 --> 00:04:24,746
+cylindrical terminal views 0 of 42.
+
+91
+00:04:24,746 --> 00:04:27,408
+The model remains experimental pending fresh
+
+92
+00:04:27,408 --> 00:04:29,264
+independent qualification.
+
+93
+00:04:30,329 --> 00:04:32,335
+Looking ahead, here is our proposed physical bench,
+
+94
+00:04:32,335 --> 00:04:32,882
+not yet built:
+
+95
+00:04:32,882 --> 00:04:34,887
+a camera, an ESP32 DevKitC V4, an HC-SR04 sensor with
+
+96
+00:04:34,887 --> 00:04:36,711
+an ECHO voltage divider, an SG90 servo on a fused
+
+97
+00:04:36,711 --> 00:04:38,716
+supply, three labeled compartments, and a latching
+
+98
+00:04:38,716 --> 00:04:40,859
+E-stop requiring careful calibration and independent
+
+99
+00:04:40,859 --> 00:04:41,738
+position sensing.
+
+100
+00:04:42,515 --> 00:04:45,574
+PyroGate proves fail-closed intake safety from pixels
+
+101
+00:04:45,574 --> 00:04:48,568
+to actuators, while keeping simulation distinct from
+
+102
+00:04:48,568 --> 00:04:51,562
+physical deployment. Inspect the code and benchmarks
+
+103
+00:04:51,562 --> 00:04:53,924
+at github.com/SanTiwari07/PyroGate.

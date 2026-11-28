@@ -1,0 +1,53 @@
+/* PyroGate Cinematic Documentary Design System — Warm Paper, Graphite, and clean editorial type */
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/branding/fonts/Inter-Bold.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f5ef;
+  --paper-alt: #fffefa;
+  --paper-soft: #eeede3;
+  --ink: #1b211e;
+  --hero-bg: #191e1b;
+  --hero-card: #212823;
+  --hero-schematic: #1a211c;
+  --muted: #5b645c;
+  --hero-muted: #c9cec7;
+  --line: #dedfd6;
+  --dark-line: #323b33;
+  --orange: #a4371f;
+  --fire: #fc7756;
+  --mark-accent: #ff987e;
+
+  --quarantine-text: #8b2229;
+  --quarantine-dark: #ff8b7f;
+  --quarantine-stroke: #ff4f36;
+  --recycle-text: #054d28;
+  --recycle-dark: #9ed999;
+  --hold-text: #694600;
+  --hold-dark: #f2c078;
+
+  --oled-bg: #172219;
+  --oled-text: #d3f6cd;
+
+  --font-sans: "Inter", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

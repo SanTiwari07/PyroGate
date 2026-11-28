@@ -1,0 +1,42 @@
+[Script Info]
+Title: PyroGate Reel Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Inter,52,&H00EFF5F7,&H007E98FF,&H1E1B1E19,&H1E1B1E19,1,0,0,0,100,100,0,0,3,14,0,2,68,160,395,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:01.51,Default,,0,0,0,,This tiny battery could
+Dialogue: 0,0:00:01.51,0:00:02.58,Default,,0,0,0,,start a {\c&H007E98FF&}fire{\c&H00EFF5F7&} inside a
+Dialogue: 0,0:00:02.58,0:00:03.86,Default,,0,0,0,,recycling facility.
+Dialogue: 0,0:00:04.91,0:00:06.95,Default,,0,0,0,,Hidden lithium\Ncells ignite
+Dialogue: 0,0:00:06.95,0:00:09.00,Default,,0,0,0,,under {\c&H007E98FF&}compactors,{\c&H00EFF5F7&}\Nand raw AI
+Dialogue: 0,0:00:09.00,0:00:10.70,Default,,0,0,0,,alone isn't\Nsafe to gate
+Dialogue: 0,0:00:10.70,0:00:11.70,Default,,0,0,0,,machinery.
+Dialogue: 0,0:00:12.67,0:00:14.43,Default,,0,0,0,,Meet {\c&H007E98FF&}PyroGate:{\c&H00EFF5F7&}\Nlocal vision
+Dialogue: 0,0:00:14.43,0:00:16.11,Default,,0,0,0,,paired with\N{\c&H007E98FF&}deterministic{\c&H00EFF5F7&}
+Dialogue: 0,0:00:16.11,0:00:17.14,Default,,0,0,0,,safety rules.
+Dialogue: 0,0:00:18.13,0:00:20.16,Default,,0,0,0,,{\c&H007E98FF&}YOLOX-Nano{\c&H00EFF5F7&} on\N{\c&H007E98FF&}ONNX{\c&H00EFF5F7&} spots a
+Dialogue: 0,0:00:20.16,0:00:22.29,Default,,0,0,0,,cell at {\c&H007E98FF&}95.6%{\c&H00EFF5F7&}\Nconfidence in
+Dialogue: 0,0:00:22.29,0:00:24.14,Default,,0,0,0,,real time, while blurry
+Dialogue: 0,0:00:24.14,0:00:25.68,Default,,0,0,0,,frames {\c&H007E98FF&}fail{\c&H00EFF5F7&} {\c&H007E98FF&}safe.{\c&H00EFF5F7&}
+Dialogue: 0,0:00:26.56,0:00:28.66,Default,,0,0,0,,Our simulated\N{\c&H007E98FF&}ESP32{\c&H00EFF5F7&} chute
+Dialogue: 0,0:00:28.66,0:00:30.85,Default,,0,0,0,,quarantines\Nhazards at {\c&H007E98FF&}0°,{\c&H00EFF5F7&}
+Dialogue: 0,0:00:30.85,0:00:32.95,Default,,0,0,0,,holds uncertainty\Nat {\c&H007E98FF&}90°,{\c&H00EFF5F7&}
+Dialogue: 0,0:00:32.95,0:00:35.14,Default,,0,0,0,,opens {\c&H007E98FF&}180°{\c&H00EFF5F7&} on\Nfixtures, and
+Dialogue: 0,0:00:35.14,0:00:36.63,Default,,0,0,0,,locks on {\c&H007E98FF&}E-stop.{\c&H00EFF5F7&}
+Dialogue: 0,0:00:37.55,0:00:39.98,Default,,0,0,0,,AI proposes;\N{\c&H007E98FF&}deterministic{\c&H00EFF5F7&}
+Dialogue: 0,0:00:39.98,0:00:42.11,Default,,0,0,0,,policy decides. Missing
+Dialogue: 0,0:00:42.11,0:00:44.44,Default,,0,0,0,,detections\Nnever recycle,
+Dialogue: 0,0:00:44.44,0:00:46.87,Default,,0,0,0,,and {\c&H007E98FF&}SQLite{\c&H00EFF5F7&}\Nrecords a {\c&H007E98FF&}SHA-256{\c&H00EFF5F7&}
+Dialogue: 0,0:00:46.87,0:00:47.63,Default,,0,0,0,,chain.
+Dialogue: 0,0:00:48.55,0:00:49.91,Default,,0,0,0,,{\c&H007E98FF&}PyroGate.{\c&H00EFF5F7&}\NFail-closed intake
+Dialogue: 0,0:00:49.91,0:00:51.01,Default,,0,0,0,,safety. Inspect\Nthe full
+Dialogue: 0,0:00:51.01,0:00:51.64,Default,,0,0,0,,repository at
+Dialogue: 0,0:00:51.64,0:00:53.47,Default,,0,0,0,,github.com/SanTiwari07/PyroGate.\N

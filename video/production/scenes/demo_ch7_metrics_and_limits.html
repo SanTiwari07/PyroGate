@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyroGate — Evaluated Accuracy &amp; Known Limitations</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <style>
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .stage {
+      width: 1920px;
+      height: 1080px;
+      padding: 68px 96px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header {
+      max-width: 1180px;
+    }
+    .title {
+      margin: 0;
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+    .subtitle {
+      margin: 12px 0 0;
+      font-size: 22px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      flex: 1;
+      margin-top: 38px;
+      min-height: 0;
+    }
+    .panel {
+      border-radius: 22px;
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .panel-metrics {
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+    }
+    .panel-limits {
+      background: var(--hero-bg);
+      color: var(--paper);
+    }
+    .panel-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .panel-sub {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+    .panel-limits .panel-sub { color: var(--hero-muted); }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 24px 0;
+      margin: 20px 0 24px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .kpi-val {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .kpi-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+    .kpi-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--recycle-text);
+    }
+    .bar-target {
+      position: absolute;
+      left: 80%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--orange);
+    }
+    .footnote {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    .limit-list {
+      display: flex;
+      flex-direction: column;
+      margin: 24px 0;
+    }
+    .limit-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .limit-row:first-child {
+      border-top: 1px solid var(--dark-line);
+    }
+    .limit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .limit-name {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .limit-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--quarantine-dark);
+    }
+    .limit-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #252d26;
+      overflow: hidden;
+    }
+    .limit-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--fire);
+    }
+    .limit-note {
+      font-size: 15px;
+      color: var(--hero-muted);
+      margin-top: 8px;
+    }
+    .policy-note {
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--paper);
+      padding-top: 18px;
+      border-top: 1px solid var(--dark-line);
+    }
+    .policy-note span {
+      display: block;
+      font-size: 15px;
+      color: var(--hero-muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <header class="header">
+      <h1 class="title">Model Performance &amp; Honest Disclosures</h1>
+      <p class="subtitle">Verified internal holdout benchmarks alongside documented failure modes in pyrogate-seven-e3-7445578a.</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel panel-metrics" id="metricsPanel">
+        <div>
+          <h2 class="panel-title">Internal Holdout Evaluation</h2>
+          <p class="panel-sub">796 images · 862 annotated boxes · Confidence >= 0.55</p>
+
+          <div class="kpi-row">
+            <div>
+              <div class="kpi-val mono" style="color:var(--recycle-text);" id="kpiRecall">87.78%</div>
+              <div class="kpi-label">Aggregate Hazard Recall</div>
+              <div class="kpi-sub mono">309 / 352 boxes · CI 76.5–93.2%</div>
+            </div>
+            <div>
+              <div class="kpi-val mono" id="kpiHoldoutP95">22.80 ms</div>
+              <div class="kpi-label">Holdout CPU P95</div>
+              <div class="kpi-sub mono">P50: 20.86 ms</div>
+            </div>
+            <div>
+              <div class="kpi-val mono" id="kpiAdapterP95">25.64 ms</div>
+              <div class="kpi-label">Adapter CPU P95</div>
+              <div class="kpi-sub mono">P50: 22.09 ms · Budget <= 150 ms</div>
+            </div>
+          </div>
+
+          <div class="bar-list">
+            <div>
+              <div class="bar-head">
+                <span>Lithium-Ion Cell</span>
+                <span class="mono" style="color:var(--recycle-text);">90.14% recall · 92.75% precision</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="barLi" style="width:0%;"></div>
+                <div class="bar-target"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="bar-head">
+                <span>Pouch Battery</span>
+                <span class="mono" style="color:var(--recycle-text);">96.76% recall · 99.58% precision</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="barPouch" style="width:0%;"></div>
+                <div class="bar-target"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="bar-head">
+                <span>Metal Can</span>
+                <span class="mono" style="color:var(--recycle-text);">92.96% recall · 97.06% precision</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="barCan" style="width:0%;background:#1e6b43;"></div>
+                <div class="bar-target"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footnote">Orange marker marks the 80% per-class recall gate target.</div>
+      </section>
+
+      <section class="panel panel-limits" id="limitsPanel">
+        <div>
+          <h2 class="panel-title" style="color:var(--paper);">Where This Model Fails</h2>
+          <p class="panel-sub">Documented benchmark blind spots in ml/INDEPENDENT_EVALUATION.md</p>
+
+          <div class="limit-list">
+            <div class="limit-row">
+              <div class="limit-top">
+                <span class="limit-name">Vape Devices</span>
+                <span class="limit-val mono">15.79%</span>
+              </div>
+              <div class="limit-track">
+                <div class="limit-fill" id="barVape" style="width:0%;"></div>
+              </div>
+              <div class="limit-note mono">3 / 19 holdout boxes matched · 42.86% precision</div>
+            </div>
+
+            <div class="limit-row">
+              <div class="limit-top">
+                <span class="limit-name">Power Banks</span>
+                <span class="limit-val mono">20.00%</span>
+              </div>
+              <div class="bar-track" style="background:#252d26;">
+                <div class="limit-fill" id="barPower" style="width:0%;"></div>
+              </div>
+              <div class="limit-note mono">3 / 15 holdout boxes matched · 75.00% precision</div>
+            </div>
+
+            <div class="limit-row">
+              <div class="limit-top">
+                <span class="limit-name">End-On Cylinder Terminals (CERBEA)</span>
+                <span class="limit-val mono">0 / 42</span>
+              </div>
+              <div class="limit-track">
+                <div class="limit-fill" style="width:0%;"></div>
+              </div>
+              <div class="limit-note mono">0% localization on end-on views · 0 labeled mixed scenes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="policy-note">
+          Live uploads remain restricted to 0° Quarantine or 90° Safe Hold.
+          <span>Automated 180° recycling stays disabled until independent qualification passes.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../lib/scene-helpers.js"></script>
+  <script>
+    (function () {
+      const M = window.PyroGateMotion;
+      const metricsPanel = document.getElementById('metricsPanel');
+      const limitsPanel = document.getElementById('limitsPanel');
+      const kpiRecall = document.getElementById('kpiRecall');
+      const kpiHoldoutP95 = document.getElementById('kpiHoldoutP95');
+      const kpiAdapterP95 = document.getElementById('kpiAdapterP95');
+      const barLi = document.getElementById('barLi');
+      const barPouch = document.getElementById('barPouch');
+      const barCan = document.getElementById('barCan');
+      const barVape = document.getElementById('barVape');
+      const barPower = document.getElementById('barPower');
+
+      window.renderAt = function (t, duration = 38) {
+        const p = M.clamp01(t / Math.max(0.1, duration));
+
+        const leftIn = M.easeOutCubic(M.segmentProgress(p, 0.0, 0.16));
+        const rightIn = M.easeOutCubic(M.segmentProgress(p, 0.35, 0.52));
+
+        metricsPanel.style.opacity = leftIn.toFixed(3);
+        limitsPanel.style.opacity = M.lerp(0.28, 1, rightIn).toFixed(3);
+
+        const kpiAnim = M.easeOutCubic(M.segmentProgress(p, 0.05, 0.35));
+        kpiRecall.textContent = `${(87.78 * kpiAnim).toFixed(2)}%`;
+        kpiHoldoutP95.textContent = `${(22.80 * kpiAnim).toFixed(2)} ms`;
+        kpiAdapterP95.textContent = `${(25.64 * kpiAnim).toFixed(2)} ms`;
+
+        const barAnim = M.easeOutCubic(M.segmentProgress(p, 0.12, 0.45));
+        barLi.style.width = `${(90.14 * barAnim).toFixed(2)}%`;
+        barPouch.style.width = `${(96.76 * barAnim).toFixed(2)}%`;
+        barCan.style.width = `${(92.96 * barAnim).toFixed(2)}%`;
+
+        const limAnim = M.easeOutCubic(M.segmentProgress(p, 0.45, 0.72));
+        barVape.style.width = `${(15.79 * limAnim).toFixed(2)}%`;
+        barPower.style.width = `${(20.00 * limAnim).toFixed(2)}%`;
+      };
+
+      window.renderAt(30, 38);
+    })();
+  </script>
+</body>
+</html>
