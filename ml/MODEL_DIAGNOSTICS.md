@@ -10,7 +10,7 @@
 
 ## Remaining hypotheses
 
-The 3.54:1 pouch-to-cylinder box ratio and narrow source capture conditions may affect generalization. Around 97% of training images have one object. Median box area is 8.33% of the frame in training and 8.11% in validation. E2 preserves the previous LR, augmentations, split and seed to measure the contribution of removing clipping alone. Warmup, cosine, EMA, rebalancing and additional scenes remain independent follow-up hypotheses.
+The 3.54:1 pouch-to-cylinder box ratio and narrow source capture conditions may affect generalization. 98.1% of training images have one object. Median box area is 8.33% of the frame in training and 8.11% in validation. E2 held LR, augmentations, split and seed fixed. Removing clipping recovered 96.66% validation recall versus E0's 0.30% at the same operating point. All 11 E2 validation misses were cylindrical cells. The observed class gap warrants fresh specimen coverage before attributing it to data imbalance. Warmup, cosine, EMA, rebalancing and additional scenes remain independent follow-up hypotheses.
 
 ## Transfer weights
 

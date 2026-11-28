@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- |
 | **Planning Knowledge Base** | `COMPLETED (42/42)` | 100% | All 42 Markdown documents authored and cross-audited in `planning/`. |
 | **Hackathon Compliance & Registration** | `PENDING VERIFICATION` | 20% | Public listings audited; logged-in Devpost Rules/Prizes/Judging tabs pending (`OQ-001..003`). |
-| **AI/ML & Dataset** | `EXPERIMENTAL ONNX VERIFIED` | — | Two-class model trained and integrated. Held-out recall missed the target. Seven-class coverage remains open in `TASK-003`. |
+| **AI/ML & Dataset** | `EXPERIMENTAL ONNX VERIFIED` | — | Unclipped SGD recovered 96.66% validation recall. Fresh independent evaluation and seven-class coverage remain open. |
 | **Backend & Safety FSM** | `V0.1 VERIFIED` | — | Validated single-frame gate and durable event ledger. Streaming and device endpoints pending. |
 | **Frontend & Digital Twin** | `V0.1 VERIFIED` | — | Console, uploads, fixture routing, history, and safe disconnect tested in Edge. |
 | **Wokwi ESP32 Simulation** | `V0.1 BROWSER VERIFIED` | — | ESP32 compiled, circuit linted, eight standalone scenarios exercised. Public project accessible. CLI needs a token. |

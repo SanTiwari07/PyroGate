@@ -1,0 +1,219 @@
+{
+  "best_iou_p10_p50_p90": {
+    "0.05": [
+      0.715634553025503,
+      0.8518573158331421,
+      0.9216127530121315
+    ],
+    "0.55": [
+      0.6995012176093676,
+      0.8511242826405626,
+      0.9216127530121315
+    ]
+  },
+  "highest_score_p10_p50_p90": [
+    0.7154711127281189,
+    0.8200581073760986,
+    0.885659909248352
+  ],
+  "metrics": {
+    "confidence": 0.55,
+    "confusion_labels": [
+      "li_ion_cell",
+      "pouch_battery",
+      "background"
+    ],
+    "confusion_matrix": [
+      [
+        48,
+        0,
+        11
+      ],
+      [
+        0,
+        270,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "hazard_localization_recall": 0.9665653495440729,
+    "images": 329,
+    "iou": 0.5,
+    "latency_p95_ms": 70.02003999659792,
+    "map50": 0.9985050273793556,
+    "map50_95": 0.6152390798135253,
+    "per_class": {
+      "li_ion_cell": {
+        "fn": 11,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.8135593220338984,
+        "tp": 48
+      },
+      "pouch_battery": {
+        "fn": 0,
+        "fp": 1,
+        "precision": 0.996309963099631,
+        "recall": 1.0,
+        "tp": 270
+      }
+    },
+    "split": "val"
+  },
+  "threshold_sweep": [
+    {
+      "class_mismatches": 4,
+      "false_negatives": 0,
+      "false_positives": 26,
+      "localized": 329,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 0,
+          "fp": 11,
+          "precision": 0.8428571428571429,
+          "recall": 1.0,
+          "tp": 59
+        },
+        "pouch_battery": {
+          "fn": 0,
+          "fp": 15,
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "tp": 270
+        }
+      },
+      "precision": 0.9267605633802817,
+      "recall": 1.0,
+      "threshold": 0.05
+    },
+    {
+      "class_mismatches": 4,
+      "false_negatives": 0,
+      "false_positives": 18,
+      "localized": 329,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 0,
+          "fp": 5,
+          "precision": 0.921875,
+          "recall": 1.0,
+          "tp": 59
+        },
+        "pouch_battery": {
+          "fn": 0,
+          "fp": 13,
+          "precision": 0.9540636042402827,
+          "recall": 1.0,
+          "tp": 270
+        }
+      },
+      "precision": 0.9481268011527377,
+      "recall": 1.0,
+      "threshold": 0.1
+    },
+    {
+      "class_mismatches": 4,
+      "false_negatives": 0,
+      "false_positives": 13,
+      "localized": 329,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 0,
+          "fp": 2,
+          "precision": 0.9672131147540983,
+          "recall": 1.0,
+          "tp": 59
+        },
+        "pouch_battery": {
+          "fn": 0,
+          "fp": 11,
+          "precision": 0.9608540925266904,
+          "recall": 1.0,
+          "tp": 270
+        }
+      },
+      "precision": 0.9619883040935673,
+      "recall": 1.0,
+      "threshold": 0.2
+    },
+    {
+      "class_mismatches": 3,
+      "false_negatives": 1,
+      "false_positives": 7,
+      "localized": 328,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 3,
+          "fp": 2,
+          "precision": 0.9655172413793104,
+          "recall": 0.9491525423728814,
+          "tp": 56
+        },
+        "pouch_battery": {
+          "fn": 0,
+          "fp": 7,
+          "precision": 0.9747292418772563,
+          "recall": 1.0,
+          "tp": 270
+        }
+      },
+      "precision": 0.9791044776119403,
+      "recall": 0.9969604863221885,
+      "threshold": 0.3
+    },
+    {
+      "class_mismatches": 3,
+      "false_negatives": 2,
+      "false_positives": 5,
+      "localized": 327,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 5,
+          "fp": 1,
+          "precision": 0.9818181818181818,
+          "recall": 0.9152542372881356,
+          "tp": 54
+        },
+        "pouch_battery": {
+          "fn": 0,
+          "fp": 7,
+          "precision": 0.9747292418772563,
+          "recall": 1.0,
+          "tp": 270
+        }
+      },
+      "precision": 0.9849397590361446,
+      "recall": 0.993920972644377,
+      "threshold": 0.4
+    },
+    {
+      "class_mismatches": 0,
+      "false_negatives": 11,
+      "false_positives": 1,
+      "localized": 318,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 11,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8135593220338984,
+          "tp": 48
+        },
+        "pouch_battery": {
+          "fn": 0,
+          "fp": 1,
+          "precision": 0.996309963099631,
+          "recall": 1.0,
+          "tp": 270
+        }
+      },
+      "precision": 0.9968652037617555,
+      "recall": 0.9665653495440729,
+      "threshold": 0.55
+    }
+  ]
+}

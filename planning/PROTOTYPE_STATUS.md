@@ -21,6 +21,11 @@
 - The export and checkpoints are local. The two-class model remains experimental and below the hazard-recall target. The seven-class release still needs verified vape, powerbank, and recyclable data. No prerelease was published. Resume the existing standalone run and review validation before using a fresh holdout for release evaluation. [ML commands](../ml/README.md)
 - Verified live ONNX requests through FastAPI and the browser. A validation upload produced two real boxes and an uncertain quarantine at 0°, and a second upload held at 90° with no detections. The console displayed measured inference time. An out-of-scope prismatic image held at 90° despite two low-confidence pouch predictions. Such misclassifications remain possible. Regression passed 37 backend tests, five baseline browser cases, two live-inference browser cases, and the frontend build. The one-command launcher started both services on alternate ports with and without an ONNX model.
 
+### Experimental detector recovery
+
+- Controlled diagnostics identified excessive gradient clipping as a training bottleneck. Data, preprocessing, and deterministic evaluation checks passed. E1 recovered its checkpoint and reached 96% localization recall on its own 24 training images.
+- E2 trained for eight epochs from random initialization with unchanged LR and unclipped SGD. At confidence 0.55 and IoU 0.50, the verified ONNX export reached 96.66% recall on the 13-specimen validation split, up from E0's 0.30% validation recall. It had 11 misses, one false positive, 99.85% mAP50, 61.52% mAP50–95 and 22.83 ms CPU P95. Native and ONNX outputs matched on 12 validation images. FastAPI quarantined real validation uploads from both classes. Historical held-out results remain preserved and the new model remains local and unpublished. [Recovery results](../ml/EXPERIMENT_RESULTS.md)
+
 ## V0.1 release checkpoint
 
 **Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.1` · **Milestone** V0.1 release baseline verified.

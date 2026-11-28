@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "classes": [
+      "li_ion_cell",
+      "pouch_battery"
+    ],
+    "epoch": 8,
+    "git_revision": "eea02c870a52d8f5f4524df196fa3d9daaaef0be",
+    "input_size": 640,
+    "mode": "experimental_battery",
+    "model_version": "pyrogate-battery-alpha-e8-bf988d7f",
+    "onnx_sha256": "bf988d7fb3974c7bb2ca7a13dc064b26bf9696255f8083d5445743e8c2b04853",
+    "output": "decoded-cxcywh-objectness-class-probabilities",
+    "preprocessing": "bgr-float32-0-255-top-left-114",
+    "schema_version": 1,
+    "source": "https://zenodo.org/records/15232653",
+    "source_creators": [
+      "Ximena Carolina Acaro Chacón",
+      "Fabrizio Lo Scudo",
+      "Gregorio Cappuccino",
+      "Carmine Dodaro"
+    ],
+    "source_license": "CC-BY-4.0",
+    "training_plan": {
+      "batch": 8,
+      "gradient_limit": 0.0,
+      "manifest_sha256": "5cac1be2667836dd7bb79de85a114c2425aae10ce96c81292ce6ba058615ab39",
+      "seed": 42,
+      "steps": null
+    }
+  },
+  "parity": {
+    "matched_detections": 13,
+    "max_box_error_px": 9.1552734375E-05,
+    "max_confidence_error": 5.960464477539062E-07,
+    "max_raw_absolute_error": 0.0017852783203125,
+    "validation_images": 12
+  }
+}

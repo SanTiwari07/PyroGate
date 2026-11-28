@@ -73,3 +73,12 @@ $env:PYTHONPATH = (Resolve-Path .tools/yolox).Path
 Choose unused run directories for fresh experiments. The launcher pins the existing YOLOX checkout and appends log output to training.log in the named run. Use -Resume with the same batch, gradient limit and data when extending a run. Use a different run directory to change fixed training settings.
 
 [Model diagnostics](MODEL_DIAGNOSTICS.md) · [Experiment results](EXPERIMENT_RESULTS.md)
+
+The selected E2 candidate can be exported and checked on validation without using the historical holdout. Use the output directory below for the recovered graph.
+
+```powershell
+& $mlPython ml/export_batteries.py .tools/datasets/battery-v1 .tools/battery-e2/best.pth .tools/battery-e2-onnx
+& $mlPython ml/evaluate_batteries.py .tools/datasets/battery-v1 .tools/battery-e2-onnx .tools/battery-e2-onnx/validation-metrics.json --split val
+$env:PYROGATE_MODEL_DIR = (Resolve-Path .tools/battery-e2-onnx).Path
+.\start.ps1 -BackendPort 8180 -FrontendPort 5183
+```

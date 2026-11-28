@@ -8,9 +8,9 @@ Measurements at confidence 0.55 and IoU 0.50 unless stated. Recall, precision, m
 | E0 historical held-out | YOLOX-nano, random | Battery v1, 8 epochs | Constant 0.00125, clip 10 | 3.57% | 0.63% | 0% | 0% | 344 | 34 | 32.86 ms | 3.73 MB | Preserved historical result, 13 held-out specimens |
 | E1 clipped | YOLOX-nano, random | 24 training images, 160 updates | Constant 0.00125, clip 10 | 0% | 0% | 0% | Undefined | 25 | 0 | — | — | Control for the clipping comparison |
 | E1 unclipped | YOLOX-nano, random | Same 24 training images, 480 updates including resume | Constant 0.00125, unclipped | 99.66% | 47.71% | 96% | 96% | 1 | 1 | — | — | Demonstrates learning on the training sample |
-| E2 | YOLOX-nano, random | Battery v1 | Constant 0.00125, unclipped | — | — | — | — | — | — | — | — | Running the matched eight-epoch comparison |
+| E2 ONNX validation | YOLOX-nano, random | Battery v1, 8 epochs | Constant 0.00125, unclipped | 99.85% | 61.52% | 96.66% | 99.69% | 11 | 1 | 22.83 ms | 3.73 MB | Selected for local experimental use by validation mAP50–95 |
 | E3 | YOLOX-nano, pretrained | — | — | — | — | — | — | — | — | — | — | Weight licensing unresolved |
-| E4 | — | — | — | — | — | — | — | — | — | — | — | Pending a specific validation finding |
+| E4 | — | — | — | — | — | — | — | — | — | — | — | Deferred pending independent evidence on cylindrical misses |
 
 A dash indicates an unmeasured or inapplicable result. The E0 validation rerun uses CPU native evaluation. Its COCO figures differ slightly from the original GPU validation (3.12% and 0.52%). The historical held-out report is preserved in [battery-v1-evaluation.json](battery-v1-evaluation.json).
 
@@ -23,3 +23,22 @@ Green shows ground truth and orange shows model predictions. The montage resizes
 ![Train and validation ground truth](evidence/recovery-ground-truth.jpg)
 
 ![E1 training sample examples](evidence/e1-training-predictions.jpg)
+
+## E2 validation and ONNX
+
+The eight-epoch run completed 1,504 optimizer updates. Epoch 8 had the best validation mAP50–95. Removing clipping alone raised native validation mAP50 from the historical 3.12% to 99.85%. At the same 0.55 operating point, the exported candidate matched 318 of 329 validation boxes across 13 specimens. The results use the validation split used for checkpoint selection. The original held-out split was left untouched.
+
+| Class | Boxes | Recall | Precision | Misses | False positives |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cylindrical lithium-ion cell | 59 | 81.36% | 100% | 11 | 0 |
+| Pouch battery | 270 | 100% | 99.63% | 0 | 1 |
+
+At 0.40 the validation model recovered nine additional boxes and produced four additional false positives. At 0.05 it recovered all 329 boxes, with 26 false positives. Keep the deployed threshold and safety rules unchanged. The validation set has no representative unsupported-object or mixed-stream negatives, so it cannot establish the cost of lowering the threshold in operation.
+
+The selected model is pyrogate-battery-alpha-e8-bf988d7f. ONNX opset 17 passed graph checking and matched 13 native retained detections across 12 validation images. The maximum box delta was 0.000092 px and the maximum confidence delta was 0.00000060. CPU P95 includes warmed preprocessing, the two-thread ONNX session and NMS. FastAPI test-client requests with separate real examples of both classes reached model-ready quarantine and returned valid normalized boxes. The 37 backend tests and five evaluation tests passed. [Validation metrics](evidence/e2-validation.json) · [Calibration and localization results](evidence/e2-calibration.json) · [Export metadata and parity](evidence/e2-export.json)
+
+![E2 validation localization successes and misses](evidence/e2-validation-predictions.jpg)
+
+![E2 precision-recall, confidence and localization distributions](evidence/e2-validation-curves.png)
+
+The candidate remains an unpublished two-class experiment. The next release evidence is a fresh rights-verified holdout with independent cylindrical and pouch specimens, varied capture sessions, mixed objects and hard negatives. Avoid choosing further settings on that holdout. Final seven-class coverage still lacks licensed, verified vape, powerbank, PET bottle, metal can and paper/cardboard samples.
