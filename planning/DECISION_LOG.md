@@ -111,3 +111,8 @@ All major architectural choices and resolutions of contradictions found in `Pyro
 
 - Retain random initialization for E2. An upstream license declaration for the exact official YOLOX-Nano checkpoint and derived weights remains unresolved, so E3 is deferred.
 - Preserve the original training plan and historical holdout. E2 starts in a separate run and changes gradient clipping alone. Validation determines checkpoint selection and diagnostic thresholds. ADR-002, the production operating threshold and the battery-only scope remain in force.
+
+## ADR-013 · Independent evidence for the experimental model
+
+- Freeze E2 and evaluate at confidence 0.55 and IoU 0.50. Keep historical RecyBat24 test and fresh external evidence distinct. No model or threshold selection uses either test cohort.
+- Use 80% per supported class as a proposed additional experimental prerelease review gate alongside the canonical aggregate recall and CPU latency targets. Keep ADR-002 and ADR-011 routing and ADR-003 canonical classes.

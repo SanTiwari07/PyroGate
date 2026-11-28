@@ -1,0 +1,13 @@
+{
+  "model_version": "pyrogate-battery-alpha-e8-bf988d7f",
+  "sha256": {
+    ".tools/battery-e2/best.pth": "0844363f33bf92431c3fe5c05994042094cc40efbbbb1af8f279fec75d70ff12",
+    ".tools/battery-e2/latest.pth": "cbe1e3c308ac724cfd76f6e6b3646d636a61081b2910e9cae71b46a9e435813a",
+    ".tools/battery-e2/training.log": "85bfd143d943f2f1e3430f5d6279d160be54954036a2c83fbcbb9ea202c481c5",
+    ".tools/battery-e2-onnx/model.onnx": "bf988d7fb3974c7bb2ca7a13dc064b26bf9696255f8083d5445743e8c2b04853",
+    ".tools/battery-e2-onnx/metadata.json": "ae2ec7b1aa5a8b8f665f73f308a9248c5d60ff827f8f58d0658d3733080f847b",
+    ".tools/battery-e2-onnx/parity.json": "d03d905ae2f5d3ef74c965b900ca0189b89166b6222691c3a6cf7ca83b343432",
+    ".tools/battery-e2-onnx/validation-metrics.json": "5e9bbbcadc90c83178468362afcba724d97137b42ea37a2d7a8004456cd250ac",
+    ".tools/datasets/battery-v1/MANIFEST.json": "5cac1be2667836dd7bb79de85a114c2425aae10ce96c81292ce6ba058615ab39"
+  }
+}
