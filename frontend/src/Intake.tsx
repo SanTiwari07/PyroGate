@@ -68,7 +68,7 @@ export function Intake({ upload, model, online, file, setFile, selection, setSel
     if (input && !busy && online) inspect(input)
   }
   return <>
-    <div className="page-heading"><p className="eyebrow">{upload ? 'Live image inspection' : 'Diagnostic simulation'}</p>
+    <div className="page-heading narrow-heading"><p className="eyebrow">{upload ? 'Live image inspection' : 'Diagnostic simulation'}</p>
       <h1>{upload ? 'Upload an image' : 'Run a test scenario'}</h1>
       <p>{upload ? 'Choose a clear photo of the object you want to inspect.' : 'Choose a preset input to see how the safety policy responds.'}</p>
     </div>

@@ -16,11 +16,6 @@ export function Technology({ path, model, token, onToken }: {
   path: string; model: ModelStatus | null; token: string; onToken: (value: string) => void
 }) {
   return <>
-    <nav className="tech-nav" aria-label="Technology">
-      {[[ '/technology', 'Overview'], ['/technology/models', 'Models'], ['/technology/hardware', 'Hardware'],
-        ['/technology/architecture', 'Architecture'], ['/documentation', 'Documentation']].map(([url, label]) =>
-        <Link key={url} href={url} aria-current={path === url ? 'page' : undefined}>{label}</Link>)}
-    </nav>
     {path === '/technology' && <>
       <div className="page-heading"><p className="eyebrow">Engineering</p><h1>How PyroGate works</h1>
         <p>Explore the detection model, the safety rules, and the controller behind the demonstration.</p></div>

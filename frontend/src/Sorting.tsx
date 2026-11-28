@@ -32,7 +32,7 @@ export function Sorting({ detail, mode, onMode, token, onToken, boot, busy, erro
     && now >= Date.parse(connected.expires_at_utc) + 2500
   const dispatched = executions.length > 0 || Boolean(inspection.command_id)
   return <>
-    <div className="page-heading"><p className="eyebrow">{inspection.source_mode === 'SAMPLE_PRESET' ? 'Diagnostic simulation' : 'Image upload'}</p>
+    <div className={dispatched ? "page-heading" : "page-heading narrow-heading"}><p className="eyebrow">{inspection.source_mode === 'SAMPLE_PRESET' ? 'Diagnostic simulation' : 'Image upload'}</p>
       <h1>Sorting process</h1><p>Permitted route · {decisions[inspection.decision][0]} at {inspection.servo_deg}°</p>
     </div>
     {!dispatched && <section className="panel mode-panel">
