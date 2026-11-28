@@ -1,6 +1,7 @@
 param(
     [ValidateRange(1, 65535)][int]$BackendPort = 8000,
-    [ValidateRange(1, 65535)][int]$FrontendPort = 5173
+    [ValidateRange(1, 65535)][int]$FrontendPort = 5173,
+    [switch]$Offline
 )
 
 $ErrorActionPreference = 'Stop'
@@ -51,15 +52,20 @@ foreach ($port in $BackendPort, $FrontendPort) {
 }
 
 if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
+    if ($Offline) { throw 'The local Python environment is missing. Run .\start.ps1 once with internet access to set it up.' }
     Write-Host 'Creating the Python virtual environment...'
     & python -m venv $venv
     Assert-NativeSuccess 'Virtual environment creation'
 }
 
-Write-Host 'Checking Python dependencies...'
-$requirements = Join-Path $root 'backend\requirements-dev.txt'
-& $python -m pip --disable-pip-version-check install --quiet -r $requirements
-Assert-NativeSuccess 'Python dependency installation'
+if ($Offline) {
+    Write-Host 'Using local Python and frontend dependencies.'
+} else {
+    Write-Host 'Checking Python dependencies...'
+    $requirements = Join-Path $root 'backend\requirements-dev.txt'
+    & $python -m pip --disable-pip-version-check install --quiet -r $requirements
+    Assert-NativeSuccess 'Python dependency installation'
+}
 
 $lockHash = (Get-FileHash -LiteralPath (Join-Path $frontend 'package-lock.json')).Hash
 $lockStamp = Join-Path $frontend 'node_modules\.pyrogate-lock.sha256'
@@ -67,6 +73,7 @@ $vite = Join-Path $frontend 'node_modules\vite\bin\vite.js'
 if (-not (Test-Path -LiteralPath $vite -PathType Leaf) -or
     -not (Test-Path -LiteralPath $lockStamp -PathType Leaf) -or
     (Get-Content -LiteralPath $lockStamp -Raw).Trim() -ne $lockHash) {
+    if ($Offline) { throw 'Frontend dependencies need setup for this lockfile. Run .\start.ps1 once with internet access.' }
     Write-Host 'Installing frontend dependencies...'
     & $npm --prefix $frontend ci --no-audit --no-fund
     Assert-NativeSuccess 'Frontend dependency installation'

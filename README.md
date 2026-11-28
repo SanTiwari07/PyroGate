@@ -39,6 +39,8 @@ Use Python 3.12, Node.js 22 or newer, npm, and PowerShell. From the repository r
 
 The launcher creates or reuses `.venv`, installs dependencies, and starts FastAPI and Vite. Press Ctrl+C to stop both servers. Startup logs are in `.tools/startup/`. Wokwi launches independently using the simulation guide below.
 
+After the initial setup, run `.\start.ps1 -Offline` to start the same local services with the installed dependencies and no package downloads. A local ONNX export is optional.
+
 If a port is occupied, the launcher reports the owner when available. Start another instance on free ports with `.\start.ps1 -BackendPort 8180 -FrontendPort 5183`. Set `$env:PYROGATE_DB_PATH` to a separate database path for independent test runs.
 
 Open the [operator console](http://127.0.0.1:5173) or [FastAPI docs](http://127.0.0.1:8000/docs). Vite proxies API requests to port 8000. For a production-bundle smoke test, run `npm.cmd --prefix frontend run build` then `npm.cmd --prefix frontend run preview`. Optional database and Vite settings are in [the environment example](.env.example).
@@ -49,11 +51,7 @@ Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a compatible local export 
 
 ## Judge demonstration
 
-1. Start locally, open the dashboard and upload a rights-cleared example if an experimental ONNX artifact is installed. Read the detections, inference time and safety decision.
-2. Choose **Virtual Hardware Lab**, start the lab, set its ultrasonic distance to **10 cm**, and run **Clean PET bottle** using **Run fixture in Virtual Lab**. Compare the backend's commanded angle, the virtual servo and the simulated acknowledgement. Send the hazard and blurry fixtures for 0° and 90°. A supported upload can also be sent to the active lab.
-3. Press E-stop, release it, then reset the latch. Disconnect the virtual link, observe the 2.5-second watchdog timeout, reconnect and submit a fresh command. These actions and the inspections are recorded in the local database. End the lab session to switch controllers.
-4. For **Connected Wokwi**, follow the optional HTTPS runbook. Set the simulator sensor to 10 cm, provide the operator token, then use **Inspect and send to Wokwi** with an eligible upload. Check the Wokwi servo and matching ESP32 acknowledgement separately from the Digital Twin.
-5. Open the standalone Wokwi project to show the independently running firmware. Use inert props for demonstrations. Keep the local lab as the offline fallback. [Wokwi runbook](wokwi/PyroGate/README.md) · [Proposed physical bench](planning/PHYSICAL_HARDWARE_DEPLOYMENT.md)
+Start with the [offline-first judge walkthrough](planning/DEMO.md#current-judge-walkthrough). With an authorized local ONNX export, upload a rights-cleared photo and show the actual boxes, confidence, inference time and safety decision. With a missing model, use the named test fixtures for the three routes. In either case the Virtual Hardware Lab runs on loopback, including E-stop, watchdog and acknowledgements. Use **Export CSV** in the event log to download up to 1,000 recent inspection records.
 
 ## Run an inspection
 

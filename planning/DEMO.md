@@ -1,5 +1,13 @@
 # Judge Demonstration Plan & Video Script — PyroGate
 
+## Current judge walkthrough
+
+1. Set up `.\start.ps1` once. For the presentation, run `.\start.ps1 -Offline` and open the local console. Prepare a rights-cleared hazard photo if the authorized experimental ONNX export is installed. The model status in the dashboard confirms inference availability.
+2. Select **Virtual Hardware Lab**, start it and set ultrasonic distance to **10 cm**. Choose **Upload image** and **Inspect and send to Virtual Lab**. Read the detected label, box, confidence, inference time, safety decision and simulated acknowledgement. Open **Evaluation and limitations** for the frozen seven-class model. With a missing model, use **Test scenarios** and identify the input as a named fixture.
+3. Run the **Clean PET bottle**, **Lithium-ion cell** and **Blurry frame** fixtures in the Virtual Lab to demonstrate 180°, 0° and 90°. Photographing a recyclable with the experimental model still leaves the route at quarantine or hold.
+4. Press E-stop, release it and reset the latch. Disconnect the virtual link, wait for the watchdog to return the servo to 90°, then reconnect and send a fresh command. Read the simulated telemetry and acknowledgement alongside the inspection in the event log. Export the recent event log as CSV.
+5. When internet access is available, open the standalone Wokwi project and show the separate ESP32 firmware using serial commands. Optionally use the connected HTTPS runbook to show matching command and ESP32 acknowledgement for a real upload. The local lab covers the control sequence if the external simulator is unavailable. Present the physical bench as a proposed inert-object setup. [Wokwi guide](../wokwi/PyroGate/README.md) · [Physical bench plan](PHYSICAL_HARDWARE_DEPLOYMENT.md)
+
 ## V0.1 demonstration
 
 Start the local dashboard with `.\start.ps1`. Use the labeled PET bottle, lithium-ion cell, ambiguous power bank, and blurry frame fixtures to show all three chute positions and the recorded events.

@@ -2,6 +2,14 @@
 
 All major architectural choices and resolutions of contradictions found in `PyroGate.pdf` are formally recorded here.
 
+## ADR-018 · Source-only demonstration preview
+
+**Date** 2026-11-28 · **Status** Accepted for the V0.4 demonstration milestone.
+
+Advance operator and demonstration reliability independently of the detector release gates. Install dependencies once, then support offline restart with the existing launcher. Use the Virtual Hardware Lab for the offline hardware demonstration and explicit diagnostic fixtures for recycling. Preserve the connected ESP32's transport and device policy.
+
+Allow operators to download up to 1,000 recent inspection events as local audit CSV with the recorded source, decision, hardware context and stored hashes. Keep the SQLite event JSON as the authoritative ledger. Model distribution and V0.2/V0.3 stable qualification remain separate. Live experimental inference continues to quarantine or hold under ADR-015.
+
 ## ADR-017 · Offline Virtual Hardware Lab
 
 **Date** 2026-11-28 · **Status** Accepted for the local demonstration.
