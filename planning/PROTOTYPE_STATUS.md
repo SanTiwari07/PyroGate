@@ -19,6 +19,8 @@
 - Exported pyrogate-battery-alpha-e8-a3acae2a to ONNX (3,728,479 bytes). PyTorch and ONNX matched on 12 validation images and two retained detections. Maximum retained-box difference was 0.00763 px and maximum confidence difference was 0.0000105.
 - Held-out evaluation covered 329 images, 13 specimens, and 344 labeled batteries. At confidence 0.55 and IoU 0.50, hazard localization recall was 0%, with 344 missed boxes and 34 false positives. mAP50 was 3.57% and mAP50–95 was 0.63%. Warmed two-thread CPU P95 was 32.86 ms for preprocessing, inference and NMS. [Metrics and confusion matrix](../ml/battery-v1-evaluation.json)
 - The export and checkpoints are local. The two-class model remains experimental and below the hazard-recall target. The seven-class release still needs verified vape, powerbank, and recyclable data. No prerelease was published. Resume the existing standalone run and review validation before using a fresh holdout for release evaluation. [ML commands](../ml/README.md)
+- Verified live ONNX requests through FastAPI and the browser. A validation upload produced two real boxes and an uncertain quarantine at 0°, and a second upload held at 90° with no detections. The console displayed measured inference time. Regression passed 36 backend tests, five baseline browser cases, two live-inference browser cases, and the frontend build. The one-command launcher started both services on alternate ports with and without an ONNX model.
+
 ## V0.1 release checkpoint
 
 **Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.1` · **Milestone** V0.1 release baseline verified.

@@ -118,3 +118,33 @@ def test_restart_pagination_metrics_and_concurrent_hashes(tmp_path):
             digest = event.pop("sha256_hash")
             assert digest == event_hash(previous, encode(event))
             previous = digest
+
+@pytest.mark.parametrize(("label", "confidence", "expected", "reason"), [
+    (None, 0, "H", "NO_OBJECT_DETECTED"),
+    ("li_ion_cell", 0.4, "Q", "UNCERTAIN_FAIL_SAFE"),
+    ("pouch_battery", 0.6, "Q", "HAZARD:pouch_battery"),
+    ("pet_bottle", 0.99, "H", "DETECTOR_FAILURE"),
+])
+def test_experimental_detector_never_recycles(tmp_path, label, confidence, expected, reason):
+    class Detector:
+        version = "policy-test"
+        mode = "experimental_battery"
+        supported_classes = ("li_ion_cell", "pouch_battery")
+
+        def detect(self, rgb):
+            return [Detection(label=label, conf=confidence)] if label else []
+
+    with TestClient(create_app(tmp_path / "event.sqlite3", Detector())) as client:
+        assert client.get("/healthz").json()["supported_classes"] == list(Detector.supported_classes)
+        result = upload(client, image_bytes()).json()
+        assert (result["cmd"], result["reason"]) == (expected, reason)
+        assert result["model_mode"] == "experimental_battery"
+        assert run(client, "clean")["cmd"] == "R"
+
+
+def test_corrupt_experimental_metadata_stays_on_hold(tmp_path, monkeypatch):
+    (tmp_path / "metadata.json").write_text("broken", encoding="utf-8")
+    monkeypatch.setenv("PYROGATE_MODEL_DIR", str(tmp_path))
+    with TestClient(create_app(tmp_path / "event.sqlite3")) as client:
+        assert client.get("/healthz").status_code == 503
+        assert upload(client, image_bytes()).json()["cmd"] == "H"

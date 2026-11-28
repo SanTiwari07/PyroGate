@@ -13,6 +13,7 @@ export function Intake({ connection, model, event, busy, error, inspect }: Retur
   const [selection, setSelection] = useState('clean')
   const [tab, setTab] = useState<'fixture' | 'upload'>('fixture')
   const [file, setFile] = useState<File | null>(null)
+  const [submittedFile, setSubmittedFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   useEffect(() => {
     if (!file) { setPreview(''); return }
@@ -20,6 +21,7 @@ export function Intake({ connection, model, event, busy, error, inspect }: Retur
     setPreview(url)
     return () => URL.revokeObjectURL(url)
   }, [file])
+  const boxes = file && file === submittedFile && event?.source_mode === 'LIVE_AI_UPLOAD' ? event.detections ?? [] : []
   const [decisionText, tone] = event ? decisions[event.decision] : ['Safe hold', 'hold']
 
   return <section className="panel intake" aria-labelledby="intake-title">
@@ -36,14 +38,31 @@ export function Intake({ connection, model, event, busy, error, inspect }: Retur
         <Icon size={19}/><span><strong>{name}</strong><small>{detail}</small></span>
       </label>)}
     </fieldset> : <div className="upload">
-      {preview && <img className="preview" src={preview} alt="Selected inspection image" />}
+      {preview && <div className="preview-frame">
+        <img className="preview" src={preview} alt="Selected inspection image" />
+        {boxes.length > 0 && <svg className="detection-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {boxes.map(({ bbox }, index) => bbox && <rect key={index} x={bbox[0] * 100} y={bbox[1] * 100}
+            width={(bbox[2] - bbox[0]) * 100} height={(bbox[3] - bbox[1]) * 100} vectorEffect="non-scaling-stroke" />)}
+        </svg>}
+      </div>}
+      {boxes.length > 0 && <ol className="detection-labels" aria-label="Model detections">
+        {boxes.map((box, index) => <li key={index}>{label(box.label)} · {percent(box.conf)}</li>)}
+      </ol>}
       <label className="file-label">Image file<input type="file" accept=".jpg,.jpeg,.png,.webp" disabled={busy}
         onChange={e => setFile(e.target.files?.[0] ?? null)} /></label>
-      <small>JPEG, PNG, or WebP · 5 MiB max. {model ? 'Detector ready.' : 'Image checks are available. Inference requires a model.'}</small>
+      <small>JPEG, PNG, or WebP · 5 MiB max. {model?.onnx_ready ? 'Detector ready.' : 'Image checks are available. Inference requires a model.'}</small>
+      {model?.model_mode === 'experimental_battery' && <p className="model-scope">
+        <strong>Experimental battery detector</strong><br />
+        <span className="mono">{model.model_version}</span><br />
+        {(model.supported_classes ?? []).map(label).join(', ')}. Recycling is disabled for uploads.
+      </p>}
     </div>}
     <button className="primary submit" onClick={() => {
       const input = tab === 'fixture' ? selection : file
-      if (input) void inspect(input)
+      if (input) {
+        setSubmittedFile(typeof input === 'string' ? null : input)
+        void inspect(input)
+      }
     }} disabled={connection !== 'online' || busy || (tab === 'upload' && !file)}>
       {busy ? 'Inspecting…' : tab === 'fixture' ? 'Run test scenario' : 'Inspect image'} <ArrowRight size={17}/>
     </button>
@@ -55,7 +74,9 @@ export function Intake({ connection, model, event, busy, error, inspect }: Retur
       <p>{event ? reason(event.reason) : busy ? 'Waiting for the backend decision.' : 'Awaiting an inspection.'}</p>
       {event && <div className="decision-data">
         <span><small>Object</small>{label(event.top_class)}</span><span><small>Confidence</small>{percent(event.top_conf)}</span>
-        <span><small>Source</small>{source(event)}</span></div>}
+        <span><small>Source</small>{source(event)}</span>
+        {event.inference_ms != null && <span><small>Inference</small>{event.inference_ms} ms</span>}
+      </div>}
     </div>
   </section>
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { APIError, request, validateActuation, type Inspection, type Metrics } from './api'
+import { APIError, request, validateActuation, type Inspection, type Metrics, type ModelStatus } from './api'
 
 export const decisions = {
   DIVERT_QUARANTINE: ['Quarantine', 'quarantine'],
@@ -12,6 +12,7 @@ const reasons: Record<string, string> = {
   BLUR_QUALITY_FAIL: 'Frame sharpness is below the threshold. Rescan the object.',
   MODEL_NOT_READY: 'The detector is unavailable. The chute stays closed.',
   DETECTOR_FAILURE: 'Detector failure. The chute stays closed.',
+  EXPERIMENTAL_HOLD: 'Battery-only mode holds this image for review.',
   NO_OBJECT_DETECTED: 'No object was detected.',
   SUBTHRESHOLD_RECYCLE: 'Confidence is below the recycling threshold.',
   THERMAL_ANOMALY: 'Thermal input reached the quarantine threshold.',
@@ -24,7 +25,7 @@ export const source = (event: Inspection) => event.source_mode === 'SAMPLE_PRESE
 
 export function useInspection() {
   const [connection, setConnection] = useState<'checking' | 'online' | 'offline'>('checking')
-  const [model, setModel] = useState<boolean | null>(null)
+  const [model, setModel] = useState<ModelStatus | null>(null)
   const [event, setEvent] = useState<Inspection | null>(null)
   const [events, setEvents] = useState<Inspection[]>([])
   const [metrics, setMetrics] = useState<Metrics | null>(null)
@@ -57,10 +58,10 @@ export function useInspection() {
     let wasOnline = false
     async function probe() {
       try {
-        const health = await request<{ onnx_ready: boolean; db_ready: boolean }>('/livez')
+        const health = await request<ModelStatus>('/livez')
         if (!health.db_ready) throw new Error('Ledger unavailable')
         if (active) {
-          setModel(health.onnx_ready)
+          setModel(health)
           setConnection('online')
           if (!wasOnline) void refresh()
           wasOnline = true

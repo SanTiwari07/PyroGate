@@ -17,6 +17,7 @@ from starlette.exceptions import HTTPException
 
 from .services.detector import Detector, ModelUnavailable, UnavailableDetector
 from .services.image_quality import MAX_BYTES, decode
+from .services.onnx_detector import OnnxBatteryDetector
 from .services.ledger import Ledger
 from .services.safety_gate import Decision, Detection, Source, evaluate, hold
 from .services.scenarios import SCENARIOS, ScenarioName
@@ -86,7 +87,14 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
 
     @asynccontextmanager
     async def lifespan(_app):
+        nonlocal detector
         ledger.initialize()
+        model_dir = os.getenv("PYROGATE_MODEL_DIR")
+        if isinstance(detector, UnavailableDetector) and model_dir:
+            try:
+                detector = OnnxBatteryDetector(Path(model_dir))
+            except Exception:
+                log.exception("Experimental ONNX model could not be loaded")
         yield
 
     app = FastAPI(title="PyroGate", version="0.1.0", lifespan=lifespan)
@@ -122,6 +130,8 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
         return JSONResponse({
             "status": "ok" if db_ready and onnx_ready else "degraded",
             "onnx_ready": onnx_ready, "db_ready": db_ready, "model_version": detector.version,
+            "model_mode": getattr(detector, "mode", None),
+            "supported_classes": getattr(detector, "supported_classes", ()),
             "policy_version": POLICY_VERSION, "timestamp_utc": timestamp(),
         }, 200 if ready else 503)
 
@@ -133,12 +143,14 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
     def liveness():
         return probe(require_model=False)
 
-    def record(start, source: Source, blur, thermal, simulated, detections, outcome, scenario=None):
+    def record(start, source: Source, blur, thermal, simulated, detections, outcome, scenario=None, inference_ms=None):
         top = outcome.detection
         return ledger.append({
             "event_id": str(uuid4()), "created_at_utc": timestamp(),
             "source_mode": source, "scenario": scenario,
             "model_version": detector.version if scenario is None else None,
+            "model_mode": getattr(detector, "mode", None) if scenario is None else None,
+            "inference_ms": inference_ms,
             "policy_version": POLICY_VERSION,
             "decision": outcome.decision, "safety_state": outcome.decision,
             "servo_deg": outcome.servo_deg, "cmd": outcome.cmd, "reason": outcome.reason,
@@ -187,6 +199,7 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
             raise APIError(422, "INVALID_IMAGE_FORMAT", "Use a valid single JPEG, PNG, or WebP up to 4096 px per edge.") from exc
 
         detections = []
+        inference_ms = None
         preliminary = evaluate([], blur, thermal_delta_c)
         if preliminary.reason != "NO_OBJECT_DETECTED":
             outcome = preliminary
@@ -194,20 +207,29 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
             outcome = hold("MODEL_NOT_READY")
         else:
             try:
+                inference_start = perf_counter()
                 raw_detections = detector.detect(rgb)
+                inference_ms = round((perf_counter() - inference_start) * 1000, 2)
                 if not isinstance(raw_detections, list):
                     raise ValueError("Detector must return a list")
                 # Revalidate field values even when an adapter returns Detection instances.
                 validated = [d.model_dump() if isinstance(d, Detection) else d for d in raw_detections]
                 detections = DETECTIONS.validate_python(validated, strict=True)
+                supported = getattr(detector, "supported_classes", None)
+                if supported is not None and any(d.label not in supported for d in detections):
+                    raise ValueError("Detector reported a class outside its metadata")
                 outcome = evaluate(detections, blur, thermal_delta_c)
+                if getattr(detector, "mode", None) == "experimental_battery" and outcome.decision == "ALLOW_RECYCLE":
+                    outcome = hold("EXPERIMENTAL_HOLD", outcome.detection)
             except ModelUnavailable:
                 outcome = hold("MODEL_NOT_READY")
             except Exception:
                 log.exception("Detector returned invalid data or failed")
                 detections = []
+                inference_ms = None
                 outcome = hold("DETECTOR_FAILURE")
-        return record(start, source_mode, blur, thermal_delta_c, is_simulated_thermal, detections, outcome)
+        return record(start, source_mode, blur, thermal_delta_c, is_simulated_thermal, detections, outcome,
+                      inference_ms=inference_ms)
 
     @app.get("/api/v1/events")
     def events(limit: Annotated[int, Query(ge=1, le=100)] = 20,

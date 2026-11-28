@@ -181,3 +181,9 @@
 - Both inspection responses include `safety_state`, `top_class`, and `top_conf`. `command_seq` is null while the device broker is deferred. History returns the same event records.
 - Metrics expose `total_scanned`, `quarantined_count`, `recycled_count`, `rescan_hold_count`, `test_events`, and `upload_events`. All counts come from the local ledger. Purity, modeled savings, and latency percentiles remain deferred.
 - The local profile exposes API-001 through API-004 plus the two local additions above. Review, exports, device endpoints, and deployment rate limits are deferred.
+
+## 6. Experimental battery model profile
+
+- Set PYROGATE_MODEL_DIR to a directory containing the verified ONNX graph and versioned metadata. The local API loads it once at startup after checking its hash, class order and tensor contract. The service stays up on model-load failure and model readiness returns 503.
+- Health and liveness report model_mode and supported_classes. Still-image inspection events add model_mode and inference_ms. Inference time includes preprocessing, model execution and postprocessing, and is null when the detector did not return a valid result. Upload boxes use normalized [x1, y1, x2, y2] in the EXIF-oriented image coordinate system.
+- The experimental model can quarantine a hazard or uncertain result and holds when the model is unavailable or returns no qualifying detection. A battery-only upload cannot authorize recycling. Named fixtures remain separately labeled and retain their deterministic routes.

@@ -1,5 +1,13 @@
 export type Decision = 'DIVERT_QUARANTINE' | 'ALLOW_RECYCLE' | 'RESCAN_HOLD'
 
+export interface ModelStatus {
+  onnx_ready: boolean
+  db_ready: boolean
+  model_version?: string | null
+  model_mode?: string | null
+  supported_classes?: string[]
+}
+
 export interface Inspection {
   event_id: string
   created_at_utc: string
@@ -11,6 +19,9 @@ export interface Inspection {
   reason: string
   top_class: string | null
   top_conf: number | null
+  model_mode?: string | null
+  inference_ms?: number | null
+  detections?: { label: string; conf: number; bbox?: [number, number, number, number] }[]
 }
 
 export interface Metrics {
@@ -44,6 +55,7 @@ export function validateActuation(event: Inspection) {
   const mapping = { DIVERT_QUARANTINE: [0, 'Q'], RESCAN_HOLD: [90, 'H'], ALLOW_RECYCLE: [180, 'R'] }
   const expected = mapping[event?.decision]
   if (!Array.isArray(expected) || event.safety_state !== event.decision || !event.event_id ||
+      (event.model_mode === 'experimental_battery' && event.decision === 'ALLOW_RECYCLE') ||
       event.servo_deg !== expected[0] || event.cmd !== expected[1] || typeof event.reason !== 'string') {
     throw new APIError('The API returned an invalid actuator response. The flap remains closed.')
   }

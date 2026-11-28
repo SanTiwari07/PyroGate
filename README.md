@@ -1,4 +1,4 @@
-# PyroGate V0.1
+# PyroGate
 
 **Team** — Sanskar Tiwari, Kanishka Salgude, and Shambhavi Patil.
 
@@ -13,7 +13,7 @@ The operator console supports labeled test scenarios and image uploads. FastAPI 
 | `backend/` | FastAPI, OpenCV quality check, detector interface, deterministic policy, SQLite ledger, and pytest |
 | `frontend/` | React 19, TypeScript, Vite, Tailwind CSS, SVG twin, and Playwright tests |
 | `wokwi/PyroGate/` | Arduino ESP32 C++ firmware, Wokwi circuit, standalone scenario, and browser evidence |
-| `ml/` | Detector integration notes |
+| `ml/` | Dataset preparation, experimental training, evaluation, and ONNX export |
 | `planning/` | Engineering contracts, backlog, and verification checkpoint |
 
 [Desktop console](docs/screenshots/console-desktop.png) · [Mobile console](docs/screenshots/console-mobile.png)
@@ -28,7 +28,13 @@ Use Python 3.12, Node.js 22 or newer, npm, and PowerShell. From the repository r
 
 The launcher creates or reuses `.venv`, installs dependencies, and starts FastAPI and Vite. Press Ctrl+C to stop both servers. Startup logs are in `.tools/startup/`. Wokwi launches independently using the simulation guide below.
 
+If a port is occupied, the launcher reports the owner when available. Start another instance on free ports with `.\start.ps1 -BackendPort 8180 -FrontendPort 5183`. Set `$env:PYROGATE_DB_PATH` to a separate database path for independent test runs.
+
 Open the [operator console](http://127.0.0.1:5173) or [FastAPI docs](http://127.0.0.1:8000/docs). Vite proxies API requests to port 8000. For a production-bundle smoke test, run `npm.cmd --prefix frontend run build` then `npm.cmd --prefix frontend run preview`. Optional database and Vite settings are in [the environment example](.env.example).
+
+## Experimental battery detector
+
+Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a verified export directory containing `model.onnx` and `metadata.json`, then run `.\start.ps1`. The console reports the model version, classes, bounding boxes, confidence, and measured inference time. Battery-only upload decisions can quarantine or hold. Test scenarios continue to demonstrate all three routes separately. [Training and export instructions](ml/README.md)
 
 ## Run an inspection
 

@@ -34,7 +34,7 @@ function App() {
         <div><div className="eyebrow">Recycling intake control</div><h1>Operator console</h1></div>
         <div className="intro-status">
           <span className="pill neutral"><FlaskConical size={14}/> Prototype mode</span>
-          <span className="pill neutral"><Cpu size={14}/> {model === true ? 'Model ready' : model === false ? 'Model unavailable' : 'Model status unknown'}</span>
+          <span className="pill neutral"><Cpu size={14}/> {model?.onnx_ready ? 'Model ready' : model ? 'Model unavailable' : 'Model status unknown'}</span>
         </div>
       </section>
       {offline && <div className="notice" role="alert"><WifiOff size={17}/> Backend disconnected. Chute held at 90°. The console reconnects automatically.</div>}
@@ -77,7 +77,7 @@ function App() {
       </section>
     </main>
     <footer className="wrap footer">
-      <div><span>PyroGate v0.1 · Educational prototype</span>
+      <div><span>PyroGate · Educational prototype</span>
         <p>Team · Sanskar Tiwari, Kanishka Salgude, and Shambhavi Patil</p></div>
       <a href="/docs" target="_blank" rel="noreferrer">API documentation <ArrowRight size={14}/></a>
     </footer>
