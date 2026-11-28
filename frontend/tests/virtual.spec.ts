@@ -80,11 +80,19 @@ test('opens a safe standalone lab and exercises presence, watchdog and link reco
   expect((await command('clean')).status()).toBe(409)
 })
 
-test('dispatches a genuine seven-class ONNX upload after analysis and preserves the receipt', async ({ page, request }) => {
+test('dispatches a genuine seven-class ONNX upload after analysis and preserves the receipt', async ({ page, request }, testInfo) => {
   const image = process.env.PYROGATE_E2E_SEVEN_CLASS_IMAGE
   test.skip(!image, 'Provide a rights-cleared hazard image and compatible seven-class ONNX export.')
+  const origin = new URL(testInfo.project.use.baseURL!).origin
+  await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort())
+  const health = await request.get('/healthz')
+  expect(health.ok()).toBe(true)
+  expect(await health.json()).toMatchObject({ onnx_ready: true, model_version: 'pyrogate-seven-e3-7445578a' })
   await start(page, 'image')
+  await expect(page.getByRole('status')).toHaveText('Local detector ready · pyrogate-seven-e3-7445578a')
   await page.getByLabel('Image file').setInputFiles(image!)
+  await expect(page.getByAltText('Selected inspection image')).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('upload.png'), fullPage: true })
   const submitted = page.waitForResponse(response => response.url().endsWith('/api/v1/inspect'))
   await page.getByRole('button', { name: 'Inspect image' }).click()
   const response = await submitted
@@ -96,7 +104,10 @@ test('dispatches a genuine seven-class ONNX upload after analysis and preserves 
   expect(event.source_mode).toBe('LIVE_AI_UPLOAD')
   expect(event.command_id).toBeUndefined()
   expect(event.cmd).toBe('Q')
+  await expect(page.getByText('Measured inference · ' + event.inference_ms + ' ms')).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Model detections' }).getByRole('listitem')).toHaveCount(event.detections.length)
   await expect(page.locator('.detection-overlay rect')).toHaveCount(event.detections.length)
+  await page.screenshot({ path: testInfo.outputPath('analysis.png'), fullPage: true })
   for (const width of [1920, 1440, 1280, 1024, 768, 390, 375]) {
     await page.setViewportSize({ width, height: 900 })
     const imageBounds = await page.getByAltText('Inspected image with detected regions').boundingBox()
@@ -106,17 +117,25 @@ test('dispatches a genuine seven-class ONNX upload after analysis and preserves 
   }
   await page.reload()
   await expect(page.locator('.detection-overlay rect')).toHaveCount(event.detections.length)
-  await toSorting(page)
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.getByRole('link', { name: 'See safety decision' }).click()
+  await expect(page.getByTestId('decision')).toContainText('0°')
+  await page.screenshot({ path: testInfo.outputPath('decision.png'), fullPage: true })
+  await page.getByRole('link', { name: 'View sorting process' }).click()
   await page.getByLabel('Hardware mode').selectOption('virtual')
   await page.getByRole('button', { name: 'Run sorting process' }).click()
   const lab = page.getByRole('region', { name: 'Virtual Hardware Lab' })
   await expect(lab.getByTestId('virtual-servo')).toHaveText('0°')
+  await expect(page.getByText('Acknowledged · target reported')).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('sorting.png'), fullPage: true })
   await page.getByRole('link', { name: 'View inspection report' }).click()
   await expect(page.getByText('Acknowledged · target reported')).toBeVisible()
   const record = await (await request.get('/api/v1/events/' + event.event_id)).json()
   expect(record.inspection.sha256_hash).toBe(event.sha256_hash)
   const execution = record.executions[0]
   expect(execution.hardware_mode).toBe('LOCAL_VIRTUAL_LAB')
+  expect(execution.event_id).toBe(event.event_id)
   expect(execution.receipt).toMatchObject({ result: 'ACCEPTED', servo_deg: 0, command_id: execution.command_id })
+  await page.screenshot({ path: testInfo.outputPath('report.png'), fullPage: true })
   await closeLab(page)
 })

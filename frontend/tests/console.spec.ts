@@ -47,6 +47,8 @@ test('handles a missing model, invalid payload, and narrow layouts', async ({ pa
   test.skip(health.onnx_ready, 'Use the fixture-only backend for the missing-model case.')
   await page.setViewportSize({ width: 375, height: 812 })
   await start(page, 'image')
+  await expect(page.getByRole('status')).toContainText('restart with an authorized model')
+  await expect(page.getByRole('link', { name: 'Run a diagnostic scenario' })).toBeVisible()
   const png = await page.evaluate(() => {
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = 64

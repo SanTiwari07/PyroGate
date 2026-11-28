@@ -65,7 +65,7 @@ export function Technology({ path, model, token, onToken }: {
     </>}
     {path === '/documentation' && <>
       <div className="page-heading"><h1>Documentation</h1><p>Run the prototype locally and explore the technical contracts.</p></div>
-      <section className="panel prose"><h2>Local startup</h2><p>Run <code>.\start.ps1</code> from the repository root. After dependency setup, use <code>.\start.ps1 -Offline</code> for loopback-only operation. Set <code>PYROGATE_MODEL_DIR</code> before startup to load an authorized local graph.</p>
+      <section className="panel prose"><h2>Local startup</h2><p>Run <code>.\start.ps1</code> to load the verified local export automatically. After dependency setup, use <code>.\start.ps1 -Offline</code>. To select another authorized export, use <code>-ModelDir</code>.</p>
         <div className="actions"><a className="secondary" href="/docs" target="_blank" rel="noreferrer">FastAPI reference</a>
           <a className="secondary" href={repo + '/blob/main/README.md'}>Repository guide</a>
           <a className="secondary" href={repo + '/blob/main/planning/DEMO.md'}>Demonstration guide</a></div></section>

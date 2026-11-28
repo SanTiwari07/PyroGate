@@ -39,7 +39,7 @@ export function GetStarted({ model }: { model: ModelStatus | null }) {
     <div className="choice-grid">
       <Link href="/inspect/upload" className="choice"><ImageUp size={26}/><h2>Upload an image</h2>
         <p>Use the experimental detector to check a photo for visible hazards.</p>
-        <span>{model?.onnx_ready ? 'Local detector ready' : model ? model.model_status_reason ?? 'Local detector unavailable' : 'Checking local detector'}</span><ArrowRight size={19}/></Link>
+        <span>{model?.onnx_ready ? 'Local detector ready · ' + model.model_version : model ? 'Local detector unavailable' : 'Checking local detector'}</span><ArrowRight size={19}/></Link>
       <Link href="/inspect/scenario" className="choice"><FlaskConical size={26}/><h2>Run a test scenario</h2>
         <p>Try a preset battery, clean bottle, or blurry image.</p>
         <span>Diagnostic fixtures</span><ArrowRight size={19}/></Link>
@@ -74,7 +74,8 @@ export function Intake({ upload, model, online, file, setFile, selection, setSel
     </div>
     <form className="panel input-panel" onSubmit={submit}>
       {upload ? <>
-        {model && !model.onnx_ready && <p className="notice" role="status">{model.model_status_reason ?? 'The local detector is unavailable.'} Valid images can demonstrate safe hold. <Link href="/inspect/scenario">Run a diagnostic scenario</Link></p>}
+        {model?.onnx_ready && <p className="muted" role="status">Local detector ready · {model.model_version}</p>}
+        {model && !model.onnx_ready && <p className="notice" role="status">{model.model_status_reason ?? 'The local detector is unavailable.'} Check the launcher output and restart with an authorized model. Valid images can demonstrate safe hold. <Link href="/inspect/scenario">Run a diagnostic scenario</Link></p>}
         <div className={'dropzone' + (dragging ? ' dragging' : '')} onDragOver={event => { event.preventDefault(); setDragging(true) }}
           onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); choose(event.dataTransfer.files[0]) }}>
           {file ? <InspectionImage file={file}/> : <ImageUp size={32}/>}
