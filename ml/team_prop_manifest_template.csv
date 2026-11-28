@@ -1,0 +1,4 @@
+object_id,canonical_class,capture_session,rights_owner,image_filename,orientation,background,lighting,bbox_xywh,annotation_review_status
+prop-pet-001,pet_bottle,team-sess-01,PyroGate Team (CC0),sample_pet_001.jpg,side,matte_gray_tray,indoor_diffused,"[120, 80, 240, 95]",pending_review
+prop-can-001,metal_can,team-sess-01,PyroGate Team (CC0),sample_can_001.jpg,oblique,cardboard_chute,overhead_led,"[210, 140, 110, 145]",pending_review
+prop-cell-inert-001,li_ion_cell,team-sess-02,PyroGate Team (CC0),sample_inert_cyl_001.jpg,side,corrugated_cardboard,window_daylight,"[180, 160, 140, 45]",pending_review
