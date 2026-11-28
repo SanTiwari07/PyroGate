@@ -1,0 +1,13 @@
+{
+  "checkpoint_sha256": "a340f12797943c5edef87ccdb78606cc7e54eccb4e0cc9914d039071ebbe7a69",
+  "confidence": 0.55,
+  "frozen_at": "2026-11-28 before first test inference",
+  "iou": 0.5,
+  "manifest_sha256": "82fd471e17ac9fbb48bef640cac36d3bf59d2a67fb0383239322d13f461270fd",
+  "model_version": "pyrogate-seven-e3-7445578a",
+  "onnx_sha256": "7445578a73c5abd83ebf86b677d5e6ccdc2e3dac5b3b666bd1e50447dba45729",
+  "routing_profile": "ADR-002 with experimental quarantine-or-hold restriction",
+  "scope": "Internal grouped holdout. PET material identity and physical independence remain unresolved.",
+  "test_annotation_sha256": "9e8cbccd97d46b9411b6ba9288864ed2b3a56362d32b888efa430a524c83e986",
+  "validation_selection": "Run 2 epoch 3 ties the best available minimum hazard recall (1/20), has the best macro hazard recall among the checkpoints with that minimum, and limits can-only quarantine to 9/54 versus 10/54 for Run 1 e45 and 11/54 for Run 2 e8. Run 1 e40 quarantined 7/54 but detected zero vape boxes. No candidate satisfies the release criteria."
+}

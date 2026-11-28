@@ -1,0 +1,1537 @@
+{
+  "epochs": [
+    {
+      "boxes": 833,
+      "confidence": 0.55,
+      "confusion_labels": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard",
+        "background"
+      ],
+      "confusion_matrix": [
+        [
+          50,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          24
+        ],
+        [
+          0,
+          220,
+          1,
+          4,
+          0,
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          12
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          194,
+          3,
+          5,
+          76
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          1,
+          36,
+          1,
+          12
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          1,
+          79,
+          69
+        ],
+        [
+          6,
+          4,
+          10,
+          8,
+          24,
+          10,
+          27,
+          0
+        ]
+      ],
+      "epoch": 1,
+      "epoch_seconds": 144.8,
+      "false_negatives": 218,
+      "false_positives": 89,
+      "hazard_boxes": 344,
+      "hazard_localization_precision": 0.8735795454545454,
+      "hazard_localization_recall": 0.7382953181272509,
+      "hazard_recall_any_hazard": 0.8255813953488372,
+      "hazard_recall_exact_class": 0.8081395348837209,
+      "images": 794,
+      "iou": 0.5,
+      "latency_p50_ms": 13.20709998253733,
+      "latency_p95_ms": 15.543879981851203,
+      "map50": 0.5717371992635011,
+      "map50_95": 0.38106865022834835,
+      "mean_loss": 2.2121985585209454,
+      "metal_can_fp_hazard_rate": 0.1111111111111111,
+      "metal_can_only_images": 54,
+      "negative_fp_rate": 0.1568627450980392,
+      "negative_images": 51,
+      "peak_cuda_mb": 4087.4,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 26,
+          "fp": 8,
+          "precision": 0.8620689655172413,
+          "recall": 0.6578947368421053,
+          "tp": 50
+        },
+        "metal_can": {
+          "fn": 18,
+          "fp": 15,
+          "precision": 0.7058823529411765,
+          "recall": 0.6666666666666666,
+          "tp": 36
+        },
+        "paper_cardboard": {
+          "fn": 76,
+          "fp": 37,
+          "precision": 0.6810344827586207,
+          "recall": 0.5096774193548387,
+          "tp": 79
+        },
+        "pet_bottle": {
+          "fn": 86,
+          "fp": 28,
+          "precision": 0.8738738738738738,
+          "recall": 0.6928571428571428,
+          "tp": 194
+        },
+        "pouch_battery": {
+          "fn": 13,
+          "fp": 6,
+          "precision": 0.9734513274336283,
+          "recall": 0.944206008583691,
+          "tp": 220
+        },
+        "powerbank": {
+          "fn": 13,
+          "fp": 16,
+          "precision": 0.1111111111111111,
+          "recall": 0.13333333333333333,
+          "tp": 2
+        },
+        "vape_device": {
+          "fn": 20,
+          "fp": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "split": "val",
+      "steps": 293,
+      "train_seconds": 118.0,
+      "val_seconds": 26.9
+    },
+    {
+      "boxes": 833,
+      "confidence": 0.55,
+      "confusion_labels": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard",
+        "background"
+      ],
+      "confusion_matrix": [
+        [
+          48,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          24
+        ],
+        [
+          0,
+          213,
+          0,
+          6,
+          0,
+          0,
+          0,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          12
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          216,
+          0,
+          1,
+          63
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          8,
+          23,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18,
+          0,
+          48,
+          89
+        ],
+        [
+          3,
+          6,
+          1,
+          4,
+          49,
+          2,
+          5,
+          0
+        ]
+      ],
+      "epoch": 2,
+      "epoch_seconds": 110.9,
+      "false_negatives": 240,
+      "false_positives": 70,
+      "hazard_boxes": 344,
+      "hazard_localization_precision": 0.8944193061840121,
+      "hazard_localization_recall": 0.7118847539015606,
+      "hazard_recall_any_hazard": 0.8052325581395349,
+      "hazard_recall_exact_class": 0.7848837209302325,
+      "images": 794,
+      "iou": 0.5,
+      "latency_p50_ms": 12.677599996095523,
+      "latency_p95_ms": 14.647825027350335,
+      "map50": 0.5382128156009688,
+      "map50_95": 0.3713635584205579,
+      "mean_loss": 2.549159180995954,
+      "metal_can_fp_hazard_rate": 0.07407407407407407,
+      "metal_can_only_images": 54,
+      "negative_fp_rate": 0.13725490196078433,
+      "negative_images": 51,
+      "peak_cuda_mb": 4087.4,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 28,
+          "fp": 3,
+          "precision": 0.9411764705882353,
+          "recall": 0.631578947368421,
+          "tp": 48
+        },
+        "metal_can": {
+          "fn": 31,
+          "fp": 2,
+          "precision": 0.92,
+          "recall": 0.42592592592592593,
+          "tp": 23
+        },
+        "paper_cardboard": {
+          "fn": 105,
+          "fp": 4,
+          "precision": 0.9259259259259259,
+          "recall": 0.3225806451612903,
+          "tp": 50
+        },
+        "pet_bottle": {
+          "fn": 64,
+          "fp": 79,
+          "precision": 0.7322033898305085,
+          "recall": 0.7714285714285715,
+          "tp": 216
+        },
+        "pouch_battery": {
+          "fn": 20,
+          "fp": 7,
+          "precision": 0.9681818181818181,
+          "recall": 0.9141630901287554,
+          "tp": 213
+        },
+        "powerbank": {
+          "fn": 12,
+          "fp": 13,
+          "precision": 0.1875,
+          "recall": 0.2,
+          "tp": 3
+        },
+        "vape_device": {
+          "fn": 20,
+          "fp": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "split": "val",
+      "steps": 293,
+      "train_seconds": 98.3,
+      "val_seconds": 12.6
+    },
+    {
+      "boxes": 833,
+      "confidence": 0.55,
+      "confusion_labels": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard",
+        "background"
+      ],
+      "confusion_matrix": [
+        [
+          49,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ],
+        [
+          0,
+          225,
+          1,
+          0,
+          0,
+          0,
+          1,
+          6
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          201,
+          2,
+          1,
+          76
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          41,
+          0,
+          11
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          10,
+          0,
+          59,
+          85
+        ],
+        [
+          5,
+          6,
+          1,
+          4,
+          15,
+          2,
+          10,
+          0
+        ]
+      ],
+      "epoch": 3,
+      "epoch_seconds": 111.3,
+      "false_negatives": 234,
+      "false_positives": 43,
+      "hazard_boxes": 344,
+      "hazard_localization_precision": 0.9330218068535826,
+      "hazard_localization_recall": 0.7190876350540216,
+      "hazard_recall_any_hazard": 0.8255813953488372,
+      "hazard_recall_exact_class": 0.8226744186046512,
+      "images": 794,
+      "iou": 0.5,
+      "latency_p50_ms": 12.440749967936426,
+      "latency_p95_ms": 13.80982502887491,
+      "map50": 0.6351727313192315,
+      "map50_95": 0.41937924764610024,
+      "mean_loss": 2.3865909075981113,
+      "metal_can_fp_hazard_rate": 0.037037037037037035,
+      "metal_can_only_images": 54,
+      "negative_fp_rate": 0.11764705882352941,
+      "negative_images": 51,
+      "peak_cuda_mb": 4087.4,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 27,
+          "fp": 7,
+          "precision": 0.875,
+          "recall": 0.6447368421052632,
+          "tp": 49
+        },
+        "metal_can": {
+          "fn": 13,
+          "fp": 4,
+          "precision": 0.9111111111111111,
+          "recall": 0.7592592592592593,
+          "tp": 41
+        },
+        "paper_cardboard": {
+          "fn": 95,
+          "fp": 11,
+          "precision": 0.8450704225352113,
+          "recall": 0.3870967741935484,
+          "tp": 60
+        },
+        "pet_bottle": {
+          "fn": 79,
+          "fp": 25,
+          "precision": 0.8893805309734514,
+          "recall": 0.7178571428571429,
+          "tp": 201
+        },
+        "pouch_battery": {
+          "fn": 8,
+          "fp": 8,
+          "precision": 0.9656652360515021,
+          "recall": 0.9656652360515021,
+          "tp": 225
+        },
+        "powerbank": {
+          "fn": 11,
+          "fp": 4,
+          "precision": 0.5,
+          "recall": 0.26666666666666666,
+          "tp": 4
+        },
+        "vape_device": {
+          "fn": 19,
+          "fp": 2,
+          "precision": 0.3333333333333333,
+          "recall": 0.05,
+          "tp": 1
+        }
+      },
+      "split": "val",
+      "steps": 293,
+      "train_seconds": 99.1,
+      "val_seconds": 12.2
+    },
+    {
+      "boxes": 833,
+      "confidence": 0.55,
+      "confusion_labels": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard",
+        "background"
+      ],
+      "confusion_matrix": [
+        [
+          49,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          0,
+          226,
+          1,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          12
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          200,
+          0,
+          4,
+          74
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          37,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          78,
+          75
+        ],
+        [
+          5,
+          10,
+          2,
+          4,
+          10,
+          4,
+          19,
+          0
+        ]
+      ],
+      "epoch": 4,
+      "epoch_seconds": 108.2,
+      "false_negatives": 227,
+      "false_positives": 54,
+      "hazard_boxes": 344,
+      "hazard_localization_precision": 0.9181818181818182,
+      "hazard_localization_recall": 0.7274909963985594,
+      "hazard_recall_any_hazard": 0.8313953488372093,
+      "hazard_recall_exact_class": 0.8284883720930233,
+      "images": 794,
+      "iou": 0.5,
+      "latency_p50_ms": 12.485350016504526,
+      "latency_p95_ms": 13.893865011050366,
+      "map50": 0.6241282988001443,
+      "map50_95": 0.41220476836753045,
+      "mean_loss": 2.3732952221261763,
+      "metal_can_fp_hazard_rate": 0.05555555555555555,
+      "metal_can_only_images": 54,
+      "negative_fp_rate": 0.11764705882352941,
+      "negative_images": 51,
+      "peak_cuda_mb": 4087.4,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 27,
+          "fp": 7,
+          "precision": 0.875,
+          "recall": 0.6447368421052632,
+          "tp": 49
+        },
+        "metal_can": {
+          "fn": 17,
+          "fp": 4,
+          "precision": 0.9024390243902439,
+          "recall": 0.6851851851851852,
+          "tp": 37
+        },
+        "paper_cardboard": {
+          "fn": 77,
+          "fp": 24,
+          "precision": 0.7647058823529411,
+          "recall": 0.5032258064516129,
+          "tp": 78
+        },
+        "pet_bottle": {
+          "fn": 80,
+          "fp": 12,
+          "precision": 0.9433962264150944,
+          "recall": 0.7142857142857143,
+          "tp": 200
+        },
+        "pouch_battery": {
+          "fn": 7,
+          "fp": 10,
+          "precision": 0.9576271186440678,
+          "recall": 0.9699570815450643,
+          "tp": 226
+        },
+        "powerbank": {
+          "fn": 12,
+          "fp": 5,
+          "precision": 0.375,
+          "recall": 0.2,
+          "tp": 3
+        },
+        "vape_device": {
+          "fn": 19,
+          "fp": 4,
+          "precision": 0.2,
+          "recall": 0.05,
+          "tp": 1
+        }
+      },
+      "split": "val",
+      "steps": 293,
+      "train_seconds": 95.9,
+      "val_seconds": 12.3
+    },
+    {
+      "boxes": 833,
+      "confidence": 0.55,
+      "confusion_labels": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard",
+        "background"
+      ],
+      "confusion_matrix": [
+        [
+          47,
+          2,
+          0,
+          0,
+          2,
+          1,
+          0,
+          24
+        ],
+        [
+          0,
+          216,
+          0,
+          6,
+          0,
+          0,
+          2,
+          9
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          17
+        ],
+        [
+          0,
+          1,
+          0,
+          5,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          212,
+          1,
+          7,
+          59
+        ],
+        [
+          2,
+          3,
+          2,
+          0,
+          2,
+          35,
+          0,
+          10
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          7,
+          0,
+          82,
+          64
+        ],
+        [
+          5,
+          7,
+          1,
+          4,
+          34,
+          6,
+          25,
+          0
+        ]
+      ],
+      "epoch": 5,
+      "epoch_seconds": 109.8,
+      "false_negatives": 192,
+      "false_positives": 82,
+      "hazard_boxes": 344,
+      "hazard_localization_precision": 0.8865836791147994,
+      "hazard_localization_recall": 0.7695078031212484,
+      "hazard_recall_any_hazard": 0.8284883720930233,
+      "hazard_recall_exact_class": 0.8023255813953488,
+      "images": 794,
+      "iou": 0.5,
+      "latency_p50_ms": 13.71390002896078,
+      "latency_p95_ms": 18.772839981829744,
+      "map50": 0.6280638531969044,
+      "map50_95": 0.41270848808739236,
+      "mean_loss": 2.2663922301738335,
+      "metal_can_fp_hazard_rate": 0.16666666666666666,
+      "metal_can_only_images": 54,
+      "negative_fp_rate": 0.21568627450980393,
+      "negative_images": 51,
+      "peak_cuda_mb": 4087.4,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 28,
+          "fp": 8,
+          "precision": 0.8571428571428571,
+          "recall": 0.631578947368421,
+          "tp": 48
+        },
+        "metal_can": {
+          "fn": 18,
+          "fp": 7,
+          "precision": 0.8372093023255814,
+          "recall": 0.6666666666666666,
+          "tp": 36
+        },
+        "paper_cardboard": {
+          "fn": 73,
+          "fp": 34,
+          "precision": 0.7068965517241379,
+          "recall": 0.5290322580645161,
+          "tp": 82
+        },
+        "pet_bottle": {
+          "fn": 65,
+          "fp": 42,
+          "precision": 0.8365758754863813,
+          "recall": 0.7678571428571429,
+          "tp": 215
+        },
+        "pouch_battery": {
+          "fn": 17,
+          "fp": 15,
+          "precision": 0.935064935064935,
+          "recall": 0.927038626609442,
+          "tp": 216
+        },
+        "powerbank": {
+          "fn": 10,
+          "fp": 10,
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "tp": 5
+        },
+        "vape_device": {
+          "fn": 18,
+          "fp": 3,
+          "precision": 0.4,
+          "recall": 0.1,
+          "tp": 2
+        }
+      },
+      "split": "val",
+      "steps": 293,
+      "train_seconds": 96.1,
+      "val_seconds": 13.7
+    },
+    {
+      "boxes": 833,
+      "confidence": 0.55,
+      "confusion_labels": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard",
+        "background"
+      ],
+      "confusion_matrix": [
+        [
+          46,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          0,
+          227,
+          1,
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0,
+          0,
+          1,
+          10
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          209,
+          2,
+          5,
+          63
+        ],
+        [
+          3,
+          0,
+          1,
+          0,
+          2,
+          35,
+          1,
+          12
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          10,
+          2,
+          77,
+          64
+        ],
+        [
+          3,
+          15,
+          2,
+          6,
+          27,
+          5,
+          17,
+          0
+        ]
+      ],
+      "epoch": 6,
+      "epoch_seconds": 110.4,
+      "false_negatives": 200,
+      "false_positives": 75,
+      "hazard_boxes": 344,
+      "hazard_localization_precision": 0.8940677966101694,
+      "hazard_localization_recall": 0.7599039615846338,
+      "hazard_recall_any_hazard": 0.8284883720930233,
+      "hazard_recall_exact_class": 0.811046511627907,
+      "images": 794,
+      "iou": 0.5,
+      "latency_p50_ms": 12.926049996167421,
+      "latency_p95_ms": 15.53808498720172,
+      "map50": 0.5959951973938744,
+      "map50_95": 0.4080600586289466,
+      "mean_loss": 2.1258253119504493,
+      "metal_can_fp_hazard_rate": 0.1111111111111111,
+      "metal_can_only_images": 54,
+      "negative_fp_rate": 0.23529411764705882,
+      "negative_images": 51,
+      "peak_cuda_mb": 4087.4,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 29,
+          "fp": 6,
+          "precision": 0.8867924528301887,
+          "recall": 0.618421052631579,
+          "tp": 47
+        },
+        "metal_can": {
+          "fn": 18,
+          "fp": 8,
+          "precision": 0.8181818181818182,
+          "recall": 0.6666666666666666,
+          "tp": 36
+        },
+        "paper_cardboard": {
+          "fn": 77,
+          "fp": 24,
+          "precision": 0.7647058823529411,
+          "recall": 0.5032258064516129,
+          "tp": 78
+        },
+        "pet_bottle": {
+          "fn": 71,
+          "fp": 39,
+          "precision": 0.842741935483871,
+          "recall": 0.7464285714285714,
+          "tp": 209
+        },
+        "pouch_battery": {
+          "fn": 6,
+          "fp": 20,
+          "precision": 0.9190283400809717,
+          "recall": 0.9742489270386266,
+          "tp": 227
+        },
+        "powerbank": {
+          "fn": 12,
+          "fp": 6,
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "tp": 3
+        },
+        "vape_device": {
+          "fn": 20,
+          "fp": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "split": "val",
+      "steps": 293,
+      "train_seconds": 97.6,
+      "val_seconds": 12.8
+    },
+    {
+      "boxes": 833,
+      "confidence": 0.55,
+      "confusion_labels": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard",
+        "background"
+      ],
+      "confusion_matrix": [
+        [
+          49,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0,
+          22
+        ],
+        [
+          0,
+          227,
+          1,
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          12
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          212,
+          1,
+          3,
+          63
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          2,
+          38,
+          0,
+          9
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          8,
+          0,
+          78,
+          68
+        ],
+        [
+          3,
+          13,
+          5,
+          5,
+          29,
+          7,
+          17,
+          0
+        ]
+      ],
+      "epoch": 7,
+      "epoch_seconds": 115.2,
+      "false_negatives": 197,
+      "false_positives": 79,
+      "hazard_boxes": 344,
+      "hazard_localization_precision": 0.8895104895104895,
+      "hazard_localization_recall": 0.7635054021608644,
+      "hazard_recall_any_hazard": 0.8401162790697675,
+      "hazard_recall_exact_class": 0.8284883720930233,
+      "images": 794,
+      "iou": 0.5,
+      "latency_p50_ms": 13.074899994535372,
+      "latency_p95_ms": 16.228030007914636,
+      "map50": 0.6167460542225718,
+      "map50_95": 0.4163514305351529,
+      "mean_loss": 2.157443385889099,
+      "metal_can_fp_hazard_rate": 0.12962962962962962,
+      "metal_can_only_images": 54,
+      "negative_fp_rate": 0.13725490196078433,
+      "negative_images": 51,
+      "peak_cuda_mb": 4087.4,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 27,
+          "fp": 6,
+          "precision": 0.8909090909090909,
+          "recall": 0.6447368421052632,
+          "tp": 49
+        },
+        "metal_can": {
+          "fn": 16,
+          "fp": 9,
+          "precision": 0.8085106382978723,
+          "recall": 0.7037037037037037,
+          "tp": 38
+        },
+        "paper_cardboard": {
+          "fn": 77,
+          "fp": 21,
+          "precision": 0.7878787878787878,
+          "recall": 0.5032258064516129,
+          "tp": 78
+        },
+        "pet_bottle": {
+          "fn": 68,
+          "fp": 39,
+          "precision": 0.8446215139442231,
+          "recall": 0.7571428571428571,
+          "tp": 212
+        },
+        "pouch_battery": {
+          "fn": 6,
+          "fp": 18,
+          "precision": 0.926530612244898,
+          "recall": 0.9742489270386266,
+          "tp": 227
+        },
+        "powerbank": {
+          "fn": 12,
+          "fp": 7,
+          "precision": 0.3,
+          "recall": 0.2,
+          "tp": 3
+        },
+        "vape_device": {
+          "fn": 20,
+          "fp": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        }
+      },
+      "split": "val",
+      "steps": 293,
+      "train_seconds": 102.2,
+      "val_seconds": 13.0
+    },
+    {
+      "boxes": 833,
+      "confidence": 0.55,
+      "confusion_labels": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard",
+        "background"
+      ],
+      "confusion_matrix": [
+        [
+          50,
+          3,
+          0,
+          0,
+          1,
+          0,
+          0,
+          22
+        ],
+        [
+          0,
+          227,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          17
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0,
+          0,
+          0,
+          11
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          209,
+          2,
+          3,
+          64
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          3,
+          37,
+          0,
+          10
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          10,
+          1,
+          76,
+          67
+        ],
+        [
+          4,
+          12,
+          2,
+          5,
+          33,
+          7,
+          15,
+          0
+        ]
+      ],
+      "epoch": 8,
+      "epoch_seconds": 109.9,
+      "false_negatives": 195,
+      "false_positives": 78,
+      "hazard_boxes": 344,
+      "hazard_localization_precision": 0.8910614525139665,
+      "hazard_localization_recall": 0.765906362545018,
+      "hazard_recall_any_hazard": 0.8546511627906976,
+      "hazard_recall_exact_class": 0.8343023255813954,
+      "images": 794,
+      "iou": 0.5,
+      "latency_p50_ms": 13.104749988997355,
+      "latency_p95_ms": 15.336829997249877,
+      "map50": 0.6115508230856967,
+      "map50_95": 0.41888594337544466,
+      "mean_loss": 2.069339248507503,
+      "metal_can_fp_hazard_rate": 0.09259259259259259,
+      "metal_can_only_images": 54,
+      "negative_fp_rate": 0.17647058823529413,
+      "negative_images": 51,
+      "peak_cuda_mb": 4087.4,
+      "per_class": {
+        "li_ion_cell": {
+          "fn": 26,
+          "fp": 8,
+          "precision": 0.8620689655172413,
+          "recall": 0.6578947368421053,
+          "tp": 50
+        },
+        "metal_can": {
+          "fn": 16,
+          "fp": 9,
+          "precision": 0.8085106382978723,
+          "recall": 0.7037037037037037,
+          "tp": 38
+        },
+        "paper_cardboard": {
+          "fn": 79,
+          "fp": 18,
+          "precision": 0.8085106382978723,
+          "recall": 0.49032258064516127,
+          "tp": 76
+        },
+        "pet_bottle": {
+          "fn": 71,
+          "fp": 47,
+          "precision": 0.81640625,
+          "recall": 0.7464285714285714,
+          "tp": 209
+        },
+        "pouch_battery": {
+          "fn": 6,
+          "fp": 18,
+          "precision": 0.926530612244898,
+          "recall": 0.9742489270386266,
+          "tp": 227
+        },
+        "powerbank": {
+          "fn": 12,
+          "fp": 8,
+          "precision": 0.2727272727272727,
+          "recall": 0.2,
+          "tp": 3
+        },
+        "vape_device": {
+          "fn": 19,
+          "fp": 4,
+          "precision": 0.2,
+          "recall": 0.05,
+          "tp": 1
+        }
+      },
+      "split": "val",
+      "steps": 293,
+      "train_seconds": 97.0,
+      "val_seconds": 12.9
+    }
+  ],
+  "files": {
+    "best.pth": "a340f12797943c5edef87ccdb78606cc7e54eccb4e0cc9914d039071ebbe7a69",
+    "latest.pth": "e4922ad552f244516e8d9b1b183b07fe9601c5dffd28447e8fe445f28e2548d6",
+    "training-plan.json": "9143ea323be5a950a72a711b13b28b2689c3de8942ded5399d6649b806bf9860",
+    "training.log": "003c91be79962d0c50267d482c4f6268301885c7dd2c30ee69394f411b1b046e"
+  },
+  "parity": {
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "matched_detections": 16,
+    "max_box_error_px": 0.0003662109375,
+    "max_confidence_error": 1.0132789611816406e-06,
+    "max_raw_absolute_error": 0.001617431640625,
+    "output_shape": [
+      1,
+      8400,
+      12
+    ],
+    "validation_images": 14
+  },
+  "process_exit_code": 0,
+  "selection_export": {
+    "checkpoint_sha256": "a340f12797943c5edef87ccdb78606cc7e54eccb4e0cc9914d039071ebbe7a69",
+    "classes": [
+      "li_ion_cell",
+      "pouch_battery",
+      "vape_device",
+      "powerbank",
+      "pet_bottle",
+      "metal_can",
+      "paper_cardboard"
+    ],
+    "epoch": 3,
+    "git_revision": "6bfee817bd48e5210ef9305a1d0bd4da1fd07090",
+    "hazard_classes": [
+      "li_ion_cell",
+      "pouch_battery",
+      "vape_device",
+      "powerbank"
+    ],
+    "input_size": 640,
+    "mode": "seven_class",
+    "model_version": "pyrogate-seven-e3-7445578a",
+    "onnx_sha256": "7445578a73c5abd83ebf86b677d5e6ccdc2e3dac5b3b666bd1e50447dba45729",
+    "output": "decoded-cxcywh-objectness-class-probabilities",
+    "preprocessing": "bgr-float32-0-255-top-left-114",
+    "recyclable_classes": [
+      "pet_bottle",
+      "metal_can",
+      "paper_cardboard"
+    ],
+    "schema_version": 1,
+    "training_plan": {
+      "base_lr": 0.0008749999999999999,
+      "batch": 16,
+      "checkpoint_selection": "validation safety rank at 0.55",
+      "classes": [
+        "li_ion_cell",
+        "pouch_battery",
+        "vape_device",
+        "powerbank",
+        "pet_bottle",
+        "metal_can",
+        "paper_cardboard"
+      ],
+      "epochs": 10,
+      "gradient_limit": 0.0,
+      "initial_epoch": 45,
+      "initial_sha256": "ebf358ef3a0fdab824fa7ba4b9c5770600a2bdcf490327ab2654b88f4b107543",
+      "manifest_sha256": "82fd471e17ac9fbb48bef640cac36d3bf59d2a67fb0383239322d13f461270fd",
+      "optimizer": "SGD",
+      "patience": 5,
+      "sampling": {
+        "expected_boxes_per_100_draws": {
+          "li_ion_cell": 13.9,
+          "metal_can": 14.76,
+          "paper_cardboard": 21.26,
+          "pet_bottle": 32.99,
+          "pouch_battery": 25.62,
+          "powerbank": 7.95,
+          "vape_device": 9.51
+        },
+        "expected_scenes_per_100_draws": {
+          "negative": 7.17,
+          "positive_real": 75.89,
+          "synthetic": 16.94
+        },
+        "negative_weight": 1.15,
+        "real_class_boost": {
+          "li_ion_cell": 1.8,
+          "paper_cardboard": 1.6,
+          "powerbank": 3.0,
+          "vape_device": 3.0
+        },
+        "real_session_bonus": "Divide the extra weight by sqrt(session image count)",
+        "synthetic_weight": 0.65
+      },
+      "seed": 42,
+      "steps": null,
+      "val_start": 1,
+      "warmup_epochs": 1.0
+    }
+  },
+  "training_plan": {
+    "base_lr": 0.0008749999999999999,
+    "batch": 16,
+    "checkpoint_selection": "validation safety rank at 0.55",
+    "classes": [
+      "li_ion_cell",
+      "pouch_battery",
+      "vape_device",
+      "powerbank",
+      "pet_bottle",
+      "metal_can",
+      "paper_cardboard"
+    ],
+    "epochs": 10,
+    "gradient_limit": 0.0,
+    "initial_epoch": 45,
+    "initial_sha256": "ebf358ef3a0fdab824fa7ba4b9c5770600a2bdcf490327ab2654b88f4b107543",
+    "manifest_sha256": "82fd471e17ac9fbb48bef640cac36d3bf59d2a67fb0383239322d13f461270fd",
+    "optimizer": "SGD",
+    "patience": 5,
+    "sampling": {
+      "expected_boxes_per_100_draws": {
+        "li_ion_cell": 13.9,
+        "metal_can": 14.76,
+        "paper_cardboard": 21.26,
+        "pet_bottle": 32.99,
+        "pouch_battery": 25.62,
+        "powerbank": 7.95,
+        "vape_device": 9.51
+      },
+      "expected_scenes_per_100_draws": {
+        "negative": 7.17,
+        "positive_real": 75.89,
+        "synthetic": 16.94
+      },
+      "negative_weight": 1.15,
+      "real_class_boost": {
+        "li_ion_cell": 1.8,
+        "paper_cardboard": 1.6,
+        "powerbank": 3.0,
+        "vape_device": 3.0
+      },
+      "real_session_bonus": "Divide the extra weight by sqrt(session image count)",
+      "synthetic_weight": 0.65
+    },
+    "seed": 42,
+    "steps": null,
+    "val_start": 1,
+    "warmup_epochs": 1.0
+  }
+}
