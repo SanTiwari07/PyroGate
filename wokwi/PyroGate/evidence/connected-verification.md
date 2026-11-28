@@ -1,13 +1,20 @@
 # Connected Wokwi verification · 2026-11-28
 
-**Base** `bda9850` · **Broker** `204c044` · **Console** `74d1c53` · **Firmware** `b04e17b`
+**Base** `6a3e9f5` · **Firmware fixes** `sketch/connected_transport.h`, `sketch/sketch.ino`
 
-## Live boundary
+## Live verification results
 
-- A temporary Cloudflare HTTPS tunnel reached the loopback relay and local FastAPI. A correctly authenticated poll with an unregistered boot returned 409. An anonymous poll returned 401. Public command submission returned 405 and public status returned 404. The local operator console showed **Disconnected**, empty reported fields, and a disabled fixture submission button.
-- The locally compiled connected ELF booted in the public PyroGate circuit with **Upload Firmware and Start Simulation…**. The simulator displayed **WiFi Error: Connection to IoT Gateway wss://netwi.wokwi.com/ failed**. Wokwi's public ESP32 NTP reference example reported the same gateway failure. A direct host WebSocket connection attempt also failed to open within seven seconds. Neither browser run demonstrated a successful gateway connection. [Wokwi reference example](https://wokwi.com/projects/321525495180034642)
-- The CLI run returned **Missing WOKWI_CLI_TOKEN environment variable**. Circuit lint succeeded with one informational note about the ESP32 DevKitC v4 part.
-- FastAPI received zero reports from the ESP32. Connected command delivery, connected actuator motion, acknowledgements, live telemetry rendering, and interruption of an already established gateway link remain unverified.
+- **Gateway resolution:** Wokwi's public gateway (`wss://netwi.wokwi.com/?u=anonymous&p=481904698586963969`, `WiFi proxy netwi-1.2.3`) connected successfully in browser runs (`WIFIOK` ~2.9–3.4s, `NTPOK` ~5.4–6.9s).
+- **Firmware transport fix:** Earlier failures were caused by Core-0 `IDLE0` task-watchdog starvation during the emulated mbedTLS handshake, a 100% CPU busy-loop in `loop()`, 2s/1.2s timeouts shorter than the ~7–11s initial TLS handshake over the proxy, and lack of HTTP/1.1 keep-alive reuse (`516 ms` on reused requests vs ~11s per fresh handshake). Moving `device-https` to Core 1, adding a 5 ms loop yield, enabling `http.setReuse(true)`, setting 15s timeouts, and pinning the tunnel's issuing intermediate CA (`Amazon RSA 2048 S22` for `*.app.lhr.life`, or `WE1` for `*.trycloudflare.com`) resolved live HTTPS communication.
+- **Verified live session (`https://e460f8b418729c.app.lhr.life` -> loopback relay `8874` -> FastAPI `8180` -> Vite `5183`):**
+  - Operator console transitioned to **Connected** and displayed **Reported distance: 10.1 cm** after setting Wokwi's virtual HC-SR04 slider to `10 cm`.
+  - **Recycle (`clean`):** ESP32 executed `ALLOW_RECYCLE` (`180°`, Wokwi servo SVG `rotate(178)`), returned `ACCEPTED`, console displayed `180°` and `accepted`, and returned safely to `RESCAN_HOLD` (`90°`) on dwell expiry.
+  - **Quarantine (`hazard`):** ESP32 executed `DIVERT_QUARANTINE` (`0°`, Wokwi servo SVG `rotate(0)`, red LED + buzzer + OLED), returned `ACCEPTED`, console displayed `0°` and `accepted`.
+  - **Hold (`blur`):** ESP32 executed `RESCAN_HOLD` (`90°`, Wokwi servo SVG `rotate(87)`), returned `ACCEPTED`, console displayed `90°` and `accepted`.
+  - **Virtual E-stop & recovery:** Pressing `E-STOP` latched `EMERGENCY_STOP` (`90°`). A subsequent `clean` command returned `ESTOP_ACTIVE_REJECTED` at `90°`. Sending `X` in Wokwi Serial Monitor cleared the latch to `IDLE` (`90°`), and a fresh `clean` actuated `ALLOW_RECYCLE` (`180°`, `ACCEPTED`).
+  - **Disconnect & reconnect recovery:** Stopping the loopback relay triggered `WATCHDOG_TIMEOUT` (`COMM_FAULT_SAFE`, `90°`) and flipped the console to **Disconnected**. Restarting the relay recovered the ESP32 to `IDLE` (`90°`), reconnected the console, and accepted a fresh `hazard` (`0°`, `ACCEPTED`) command.
+- **Evidence screenshots:** [Connected console during 180° recycle](connected-console-recycle.png) · [Connected Wokwi during 0° quarantine](connected-wokwi-quarantine.png).
+- **Standalone & CLI limits:** Public project `481904698586963969` remains untouched as the standalone simulator. `wokwi-cli` simulation execution still requires `WOKWI_CLI_TOKEN`; `wokwi-cli lint` passes without a token.
 
 ## Browser observations
 

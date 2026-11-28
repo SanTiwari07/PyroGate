@@ -14,7 +14,7 @@ namespace connected {
 using namespace pyrogate;
 
 constexpr char DEVICE_ID[] = "wokwi-esp32-01";
-constexpr uint32_t POLL_MS = 500, TELEMETRY_MS = 1000;
+constexpr uint32_t POLL_MS = 200, TELEMETRY_MS = 1500;
 
 struct Ack {
   char id[33]{};
@@ -52,10 +52,7 @@ inline bool equal(JsonVariantConst value, const char* expected) {
   return actual && strcmp(actual, expected) == 0;
 }
 
-inline int exchange(WiFiClientSecure& socket, const String& route, const String* body, String* response) {
-  HTTPClient http;
-  http.setConnectTimeout(1200);
-  http.setTimeout(1200);
+inline int exchange(HTTPClient& http, WiFiClientSecure& socket, const String& route, const String* body, String* response) {
   if (!http.begin(socket, String(PYROGATE_BACKEND_URL) + route)) return 0;
   http.addHeader("X-Device-Token", PYROGATE_DEVICE_TOKEN);
   if (body) http.addHeader("Content-Type", "application/json");
@@ -63,7 +60,12 @@ inline int exchange(WiFiClientSecure& socket, const String& route, const String*
   if (response && status == 200 && http.getSize() > 0 && http.getSize() <= 1024) {
     *response = http.getString();
   }
-  http.end();
+  if (status <= 0) {
+    http.end();
+    socket.stop();
+  } else {
+    http.end();
+  }
   return status;
 }
 
@@ -136,7 +138,11 @@ inline String telemetry(const Snapshot& snapshot, uint32_t sampleSequence) {
 inline void run(void*) {
   WiFiClientSecure socket;
   socket.setCACert(PYROGATE_ROOT_CA);
-  socket.setHandshakeTimeout(2);
+  socket.setHandshakeTimeout(15);
+  HTTPClient http;
+  http.setReuse(true);
+  http.setConnectTimeout(15000);
+  http.setTimeout(15000);
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
   WiFi.begin("Wokwi-GUEST", "", 6);
@@ -158,7 +164,7 @@ inline void run(void*) {
           snapshot.ack.sequence != reportedAck || snapshot.state != reportedState) {
         lastTelemetry = now;
         const String body = telemetry(snapshot, ++sampleSequence);
-        ready = exchange(socket, "/api/v1/device/telemetry", &body, nullptr) == 200;
+        ready = exchange(http, socket, "/api/v1/device/telemetry", &body, nullptr) == 200;
         reportedAck = snapshot.ack.sequence;
         reportedState = snapshot.state;
       }
@@ -168,7 +174,7 @@ inline void run(void*) {
         const String route = String("/api/v1/device/command?device_id=") + DEVICE_ID +
                              "&boot_id=" + bootId + "&last_seq=" + String(snapshot.lastSequence);
         String response;
-        int status = exchange(socket, route, nullptr, &response);
+        int status = exchange(http, socket, route, nullptr, &response);
         delivery.received = millis();
         if (status == 200) {
           decodePoll(response, delivery);
@@ -179,6 +185,8 @@ inline void run(void*) {
       }
     } else {
       ready = false;
+      http.end();
+      socket.stop();
     }
     vTaskDelay(pdMS_TO_TICKS(ready ? 30 : 250));
   }
@@ -191,7 +199,7 @@ inline void begin() {
   }
   snapshotQueue = xQueueCreate(1, sizeof(Snapshot));
   deliveryQueue = xQueueCreate(2, sizeof(Delivery));
-  if (snapshotQueue && deliveryQueue) xTaskCreatePinnedToCore(run, "device-https", 12288, nullptr, 1, nullptr, 0);
+  if (snapshotQueue && deliveryQueue) xTaskCreatePinnedToCore(run, "device-https", 12288, nullptr, 1, nullptr, 1);
 }
 }
 #endif

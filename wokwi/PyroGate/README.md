@@ -67,13 +67,9 @@ Connected mode uses outbound HTTPS from `Wokwi-GUEST` to a device-only relay. Th
    .\.venv\Scripts\python.exe -m uvicorn app.device_ingress:app --app-dir backend --host 127.0.0.1 --port 8874 --no-access-log
    ```
 
-3. Start a temporary HTTPS tunnel in a third PowerShell. Point the tunnel at the relay port, 8874. Cloudflare Quick Tunnel is free for development and requires no account or domain. Use its assigned HTTPS URL; it changes when restarted. [Quick Tunnel instructions](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+3. Start a temporary HTTPS tunnel in a third PowerShell pointing at the relay port `8874`. Either an SSH `localhost.run` tunnel (`ssh -R 80:127.0.0.1:8874 nokey@localhost.run`, zero account required) or a Cloudflare Quick Tunnel (`cloudflared tunnel --protocol http2 --url http://127.0.0.1:8874`) provides a temporary HTTPS URL. Use the assigned HTTPS URL; it changes when restarted.
 
-   ```powershell
-   cloudflared tunnel --url http://127.0.0.1:8874
-   ```
-
-4. Copy `connected_secrets.example.h` to `sketch/connected_secrets.h`. Set the assigned HTTPS URL without a trailing slash, the temporary device token, and the PEM of the root CA that validates the hostname's current TLS certificate chain. The observed Quick Tunnel chain used Google Trust Services WE1 under GTS Root R4. Obtain the root from the issuer and confirm the served chain. Keep the header and both build artifacts local. [Google Trust Services roots](https://pki.goog/repository/)
+4. Copy `connected_secrets.example.h` to `sketch/connected_secrets.h`. Set the assigned HTTPS URL without a trailing slash, the temporary device token, and the PEM of the issuing CA for the tunnel's current TLS certificate chain (for example `Amazon RSA 2048 S22` from `http://crt.r2s22.amazontrust.com/r2s22.cer` for `*.app.lhr.life`, or Google Trust Services `WE1` from `http://i.pki.goog/we1.crt` for `*.trycloudflare.com` so Wokwi's emulated mbedTLS CPU completes verification within the proxy handshake window). Keep the header and both build artifacts local.
 
    ```powershell
    Copy-Item .\wokwi\PyroGate\connected_secrets.example.h .\wokwi\PyroGate\sketch\connected_secrets.h

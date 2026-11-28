@@ -1,8 +1,8 @@
 # Project Progress Dashboard — PyroGate
 
 **Last Updated:** 2026-11-28  
-**Current Phase:** Consolidated repository baseline (`main`)  
-**Current Milestone:** V0.1 (`v0.1.0`) published; V0.2 AI dataset/validation incomplete; V0.3 connected Wokwi live gateway unverified. [Evidence](../wokwi/PyroGate/evidence/connected-verification.md)
+**Current Phase:** V0.2 dataset acquisition & V0.3 live hardware verified (`main`)  
+**Current Milestone:** V0.1 (`v0.1.0`) published; V0.3 live Connected Wokwi fixture routes verified; V0.2 seven-class dataset/model and Phase D integration in progress. [Evidence](../wokwi/PyroGate/evidence/connected-verification.md)
 
 ---
 

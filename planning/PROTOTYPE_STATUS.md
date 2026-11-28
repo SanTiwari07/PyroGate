@@ -6,7 +6,7 @@
 
 - **V0.1 (`v0.1.0`)**: Published functional prototype. Verified backend, frontend, SQLite WAL ledger, browser Digital Twin, `.\start.ps1`, and standalone Wokwi simulation.
 - **V0.2**: AI implementation available (YOLOX-nano training/ONNX export, frozen two-class E2 baseline, seven-class dataset importer), but seven-class dataset acquisition, training, and independent model validation remain incomplete. E2 remains unpublished and gated after failing external CERBEA terminal localization (0/42) and RealWaste packaging negative controls (20/20 quarantined).
-- **V0.3**: Connected hardware implementation available (authenticated broker, HTTPS ingress, connected ESP32 transport, dashboard telemetry panel), but actual Wokwi communication remains unverified (`wss://netwi.wokwi.com/` failure).
+- **V0.3**: Connected hardware implementation and live Wokwi fixture communication verified (180° recycle, 0° quarantine, 90° hold, E-stop latch/rejection, Serial `X` recovery, relay disconnect/reconnect). Integration with seven-class AI inference remains pending before `v0.3.0`. [Live evidence](../wokwi/PyroGate/evidence/connected-verification.md)
 
 ## V0.3 hardware development
 

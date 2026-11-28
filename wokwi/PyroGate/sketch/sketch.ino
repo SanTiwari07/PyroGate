@@ -298,4 +298,5 @@ void loop() {
     else display.println("Distance: --");
     display.display();
   }
+  delay(5);
 }
