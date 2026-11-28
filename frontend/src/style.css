@@ -111,6 +111,24 @@ td:first-child, td:nth-child(2) { white-space: nowrap; }
 .device-data { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin: 0; }
 .device-data dt, .device-form label { font-size: .77rem; font-weight: 750; }
 .device-data dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.hardware-modes { display: grid; gap: 8px; margin-top: 20px; }
+.hardware-modes .switch { width: fit-content; max-width: 100%; flex-wrap: wrap; }
+.virtual-workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.virtual-controls { display: grid; align-content: start; gap: 16px; }
+.virtual-oled { display: grid; gap: 7px; padding: 13px 16px; margin-top: 16px; border-radius: 12px; background: #172219; color: #d3f6cd; font-family: monospace; }
+.virtual-oled span { display: flex; align-items: center; gap: 7px; font-size: .78rem; }
+.virtual-indicators, .virtual-buttons { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 10px; }
+.virtual-buttons button { padding: 8px 11px; background: #f1f4ee; border: 1px solid #b4bdb0; border-radius: 9px; font-size: .82rem; }
+.virtual-buttons button:disabled { opacity: .55; cursor: default; }
+.virtual-buttons .stop-button { background: #fbe4e1; border-color: #d28a81; color: #8a2920; font-weight: 700; }
+.virtual-led { width: 9px; height: 9px; border-radius: 50%; background: #aeb8ad; }
+.virtual-led.red[data-active=true] { background: #c33125; }
+.virtual-led.green[data-active=true] { background: #35834c; }
+.virtual-led.yellow[data-active=true] { background: #a26b05; }
+.virtual-log { background: #edf1ec; border-radius: 12px; padding: 12px; }
+.virtual-log ol { font: .78rem/1.7 monospace; max-height: 126px; overflow: auto; }
+.virtual-log time { color: #4e5f4e; }
+@media (max-width: 760px) { .virtual-workspace { grid-template-columns: minmax(0, 1fr); } }
 .device-form { display: grid; align-content: start; gap: 10px; }
 .device-form h3 { font-size: 1rem; margin: 0; }
 .device-form label { display: grid; gap: 3px; }

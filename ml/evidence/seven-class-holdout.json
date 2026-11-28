@@ -1,0 +1,226 @@
+{
+  "all_class_localization_precision": 0.9681335356600911,
+  "all_class_localization_recall": 0.740139211136891,
+  "boxes": 862,
+  "confidence": 0.55,
+  "confusion_labels": [
+    "li_ion_cell",
+    "pouch_battery",
+    "vape_device",
+    "powerbank",
+    "pet_bottle",
+    "metal_can",
+    "paper_cardboard",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      64,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+    ],
+    [
+      0,
+      239,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      16
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      12
+    ],
+    [
+      4,
+      0,
+      1,
+      0,
+      187,
+      0,
+      0,
+      92
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      5
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      9,
+      0,
+      60,
+      84
+    ],
+    [
+      1,
+      0,
+      3,
+      0,
+      8,
+      2,
+      7,
+      0
+    ]
+  ],
+  "cpu_threads": 2,
+  "experimental_policy_routes": {
+    "hazard": {
+      "DIVERT_QUARANTINE": 315,
+      "RESCAN_HOLD": 26
+    },
+    "metal_can_only": {
+      "DIVERT_QUARANTINE": 4,
+      "RESCAN_HOLD": 67
+    },
+    "negative": {
+      "DIVERT_QUARANTINE": 8,
+      "RESCAN_HOLD": 43
+    },
+    "other_recyclables": {
+      "DIVERT_QUARANTINE": 72,
+      "RESCAN_HOLD": 261
+    }
+  },
+  "false_negatives": 224,
+  "false_positives": 21,
+  "frozen": {
+    "confidence": 0.55,
+    "manifest_sha256": "82fd471e17ac9fbb48bef640cac36d3bf59d2a67fb0383239322d13f461270fd",
+    "onnx_sha256": "7445578a73c5abd83ebf86b677d5e6ccdc2e3dac5b3b666bd1e50447dba45729"
+  },
+  "hazard_box_counts": {
+    "exact_class": 309,
+    "hazard_boxes": 352,
+    "localized": 309
+  },
+  "hazard_boxes": 352,
+  "hazard_one_to_one_class_aware_recall": 0.8778409090909091,
+  "hazard_one_to_one_localization_recall": 0.8778409090909091,
+  "hazard_recall_any_hazard": 0.8835227272727273,
+  "hazard_recall_exact_class": 0.8835227272727273,
+  "images": 796,
+  "iou": 0.5,
+  "latency_p50_ms": 20.862750010564923,
+  "latency_p95_ms": 22.79990001989063,
+  "manifest_session_bootstrap_95": {
+    "hazard_class_aware_recall": [
+      0.7646816418875242,
+      0.9314559208712434
+    ],
+    "hazard_localization_recall": [
+      0.7646816418875242,
+      0.9314559208712434
+    ],
+    "metal_can_policy_quarantine": [
+      0.0,
+      0.18461538461538463
+    ],
+    "negative_policy_quarantine": [
+      0.06,
+      0.26
+    ]
+  },
+  "manifest_session_ids": 246,
+  "manifest_specimen_ids": 411,
+  "map50": 0.6885933429735006,
+  "map50_95": 0.4817712981420807,
+  "metal_can_fp_hazard_rate": 0.0,
+  "metal_can_only_images": 71,
+  "model_bytes": 3732379,
+  "model_version": "pyrogate-seven-e3-7445578a",
+  "negative_fp_rate": 0.058823529411764705,
+  "negative_images": 51,
+  "per_class": {
+    "li_ion_cell": {
+      "fn": 7,
+      "fp": 5,
+      "precision": 0.927536231884058,
+      "recall": 0.9014084507042254,
+      "tp": 64
+    },
+    "metal_can": {
+      "fn": 5,
+      "fp": 2,
+      "precision": 0.9705882352941176,
+      "recall": 0.9295774647887324,
+      "tp": 66
+    },
+    "paper_cardboard": {
+      "fn": 95,
+      "fp": 7,
+      "precision": 0.8955223880597015,
+      "recall": 0.3870967741935484,
+      "tp": 60
+    },
+    "pet_bottle": {
+      "fn": 97,
+      "fp": 17,
+      "precision": 0.9166666666666666,
+      "recall": 0.6584507042253521,
+      "tp": 187
+    },
+    "pouch_battery": {
+      "fn": 8,
+      "fp": 1,
+      "precision": 0.9958333333333333,
+      "recall": 0.9676113360323887,
+      "tp": 239
+    },
+    "powerbank": {
+      "fn": 12,
+      "fp": 1,
+      "precision": 0.75,
+      "recall": 0.2,
+      "tp": 3
+    },
+    "vape_device": {
+      "fn": 16,
+      "fp": 4,
+      "precision": 0.42857142857142855,
+      "recall": 0.15789473684210525,
+      "tp": 3
+    }
+  },
+  "source_distribution": {
+    "bangladesh-recyclable-bag-negative-v1": 51,
+    "bangladesh-recyclable-bottle-v1": 56,
+    "bangladesh-recyclable-paper-v1": 107,
+    "drinking-waste-cc0-mit-v1": 241,
+    "recybat24-v3-trainval": 302,
+    "web-hazards-commons-v1": 39
+  },
+  "split": "test"
+}

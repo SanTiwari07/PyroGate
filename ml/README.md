@@ -28,6 +28,31 @@ $env:PYTHONPATH = (Resolve-Path .tools/yolox).Path
 
 Connect an ONNX model after verifying dataset provenance, seven-class metadata, tensor parity, and held-out hazard recall and latency. [Dataset status](../planning/DATASET.md)
 
+## Seven-class local experiment
+
+Use the grouped source manifests and separate train, validation and test directories described in the source audit. The Run 1 manifest was `.tools/datasets/seven-class-train-mix/MANIFEST.json` after the training-only composite supplement. The original partitions and frozen six E2 reservations are inputs to this reproduction. Obtain the same authorized copies and preserve the exact annotation and image digests. Keep development decisions on training and validation, keep test examples reserved, and generate composites exclusively from training images. [Source audit](SEVEN_CLASS_DATA_READINESS.md)
+
+```powershell
+$mlPython = '.\.venv-ml\Scripts\python.exe'
+$env:PYTHONPATH = (Resolve-Path .tools/yolox).Path
+& $mlPython ml/train_seven_class.py .tools/datasets/seven-class-train-mix .tools/seven-class-run-fresh --epochs 45 --batch 16
+& $mlPython ml/diagnose_seven_class.py .tools/datasets/seven-class-train-mix .tools/seven-class-run1/latest.pth .tools/seven-class-run1-validation-review
+& $mlPython ml/train_seven_class.py .tools/datasets/seven-class-train-mix .tools/seven-class-run2-new --initialize .tools/seven-class-run1/latest.pth --balanced --epochs 10 --batch 16 --lr-scale 0.35 --warmup-epochs 1 --val-start 1 --patience 5
+```
+
+Use fresh directories for new runs. To resume the balanced run, repeat its training flags with `--resume` and omit `--initialize`. The checkpoint preserves the model, optimizer and training plan. The exact artifact digests identify the original runs, since CUDA training can differ across hardware and environments.
+
+```powershell
+& $mlPython ml/export_seven_class.py .tools/datasets/seven-class-train-mix .tools/seven-class-run2-balanced/best.pth .tools/seven-class-export-recheck
+# The evaluator also imports the application safety gate via its existing dependency environment.
+$env:PYTHONPATH = (Resolve-Path .tools/yolox).Path + ';' + (Resolve-Path .venv/Lib/site-packages).Path
+& $mlPython ml/evaluate_seven_class.py .tools/datasets/seven-class-train-mix .tools/seven-class-export-recheck .tools/seven-class-validation-recheck.json
+```
+
+The evaluator defaults to validation. The internal holdout uses the graph and manifest in [the frozen registration](evidence/seven-class-test-registration.json) and the included operating threshold. The original evaluation used `--split test --registration ml/evidence/seven-class-test-registration.json` with the selected export. Preserve its results and obtain a fresh representative holdout before any renewed evaluation claim after model or data changes.
+
+The local experimental graph needs the existing export dependencies and an authorized model artifact. Published source does not include the data or weights. Set `PYROGATE_MODEL_DIR` to the local graph and metadata directory before running the launcher. Diagnostic fixtures and the offline lab work without a model.
+
 ## Experimental training
 
 Run from the repository root in the pinned Windows environment above.

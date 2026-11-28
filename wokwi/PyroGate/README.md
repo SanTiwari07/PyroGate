@@ -81,12 +81,18 @@ Connected mode uses outbound HTTPS from `Wokwi-GUEST` to a device-only relay. Th
 6. Wait for **Connected** in the dashboard. Set the virtual ultrasonic distance to 10 cm, then confirm it appears under **Reported distance**. Enter the operator token and send **Clean PET bottle**, **Lithium-ion cell**, then **Blurry frame** one at a time. Observe the simulated servo and the matching acknowledgement and reported output of 180°, 0° and 90°. Each route has a two-second lease from issuance. Recycle also requires currently valid object presence. Allow each result to arrive before sending the next fixture.
 7. Press the virtual E-stop, then try the clean fixture and check for a rejection at 90°. Release the button and send `X` in Serial Monitor to reset. Stop the relay to verify the controller watchdog and disconnected indicator. Restart it and check that any route requires a fresh fixture. Stop the tunnel and launcher when done, and use fresh tokens for the next run.
 
+For live image verification, start the API with the compatible experimental ONNX directory in `PYROGATE_MODEL_DIR`. With Connected Wokwi running, enter the operator token, select a rights-cleared image under **Upload image**, and use **Inspect and send to Wokwi**. Observe the model result in the inspection panel and compare the event ID, commanded angle, ESP32-reported angle and acknowledgement in the connected panel. Live image commands use quarantine or hold. Named diagnostic fixtures demonstrate recycling.
+
 ### Connectivity and verification limits
 
 - The free Wokwi public gateway supports outgoing HTTPS and monitors traffic. It cannot reach the host's localhost. The paid private browser gateway permits local connectivity. Wokwi for VS Code documents a bundled private gateway and RFC2217 for its licensed extension. Browser Web Serial is independent of the public simulator. MQTT would still require a reachable, authenticated broker and is unnecessary for the poll-based contract. [ESP32 networking](https://docs.wokwi.com/guides/esp32-wifi) · [Wokwi pricing](https://wokwi.com/pricing) · [VS Code configuration](https://docs.wokwi.com/vscode/project-config)
 - Use only ephemeral simulator tokens and inert fixtures. The reported servo angle is the firmware output. The circuit has no independent angle feedback.
 - Wokwi CLI simulation requires a `WOKWI_CLI_TOKEN` from the CI dashboard and uses plan-based simulation minutes. Circuit lint works without a token. [CLI usage](https://docs.wokwi.com/wokwi-ci/cli-usage) · [CI limits](https://docs.wokwi.com/wokwi-ci/getting-started)
-- The connected browser run booted, held at 90° on timeout, and exercised E-stop and local reset. Wokwi reported `Connection to IoT Gateway wss://netwi.wokwi.com/ failed` before a device handshake reached the relay. [Connected run evidence](evidence/connected-verification.md)
+- The connected runbook records the successful fixture verification, along with the earlier gateway failure scenario. [Connected run evidence](evidence/connected-verification.md)
+
+### Local offline fallback
+
+Select **Virtual Hardware Lab** and start a session to run a backend-owned behavioral controller on loopback. The simulated sensor, E-stop, latch reset and watchdog live in the lab panel. Its acknowledgement is labeled local simulation and uses a distinct controller boot ID. The standalone Wokwi link launches the independent ESP32 firmware. Connected Wokwi reports telemetry from the simulated ESP32 over HTTPS. [Bench hardware plan](../../planning/PHYSICAL_HARDWARE_DEPLOYMENT.md)
 
 ## CLI verification
 

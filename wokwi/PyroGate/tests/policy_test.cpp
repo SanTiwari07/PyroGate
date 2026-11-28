@@ -8,6 +8,13 @@ using pyrogate::outputs;
 using pyrogate::State;
 
 int main() {
+  assert(pyrogate::allowsConnectedSource("SAMPLE_PRESET", 'R'));
+  assert(pyrogate::allowsConnectedSource("LIVE_AI_UPLOAD", 'Q'));
+  assert(pyrogate::allowsConnectedSource("LIVE_AI_UPLOAD", 'H'));
+  assert(!pyrogate::allowsConnectedSource("LIVE_AI_UPLOAD", 'R'));
+  assert(!pyrogate::allowsConnectedSource("LIVE_AI_UPLOAD", 'X'));
+  assert(!pyrogate::allowsConnectedSource("LIVE_AI_WEBCAM", 'Q'));
+  assert(!pyrogate::allowsConnectedSource(nullptr, 'Q'));
   Controller gate;
   gate.begin(100);
   assert(outputs(gate.state).angle == 90);

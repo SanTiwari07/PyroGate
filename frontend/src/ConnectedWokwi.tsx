@@ -8,7 +8,10 @@ interface DeviceStatus {
   connection: 'connected' | 'disconnected' | 'unavailable'
   last_heartbeat_at_utc: string | null
   last_telemetry_at_utc: string | null
-  command: { seq: number; safety_state: Decision; delivery: 'pending' | 'delivered' | 'expired' } | null
+  command: {
+    seq: number; safety_state: Decision; delivery: 'pending' | 'delivered' | 'expired';
+    event_id?: string; command_id?: string; servo_deg?: number; decision_source?: 'SAMPLE_PRESET' | 'LIVE_AI_UPLOAD'
+  } | null
   acknowledgement: { seq: number; result: string; received_at_utc: string } | null
   telemetry: {
     safety_state: string
@@ -23,10 +26,11 @@ function DeviceTime({ value }: { value?: string | null }) {
   return value ? <time dateTime={value} title={value}>{new Date(value).toLocaleTimeString()}</time> : '—'
 }
 
-export function ConnectedWokwi({ onRecorded }: { onRecorded: () => Promise<void> }) {
+export function ConnectedWokwi({ onRecorded, token, setToken }: {
+  onRecorded: () => Promise<void>; token: string; setToken: (value: string) => void
+}) {
   const [status, setStatus] = useState<DeviceStatus | null>(null)
   const [scenario, setScenario] = useState('clean')
-  const [token, setToken] = useState('')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -91,6 +95,10 @@ export function ConnectedWokwi({ onRecorded }: { onRecorded: () => Promise<void>
           <div><dt>Last heartbeat</dt><dd><DeviceTime value={status?.last_heartbeat_at_utc}/></dd></div>
           <div><dt>Last telemetry</dt><dd><DeviceTime value={status?.last_telemetry_at_utc}/></dd></div>
           <div><dt>Current command</dt><dd>{command ? decisions[command.safety_state][0] + ' · ' + command.delivery : '—'}</dd></div>
+          {command?.decision_source && <div><dt>Decision source</dt><dd>{command.decision_source === 'LIVE_AI_UPLOAD' ? 'Live image upload' : 'Diagnostic fixture'}</dd></div>}
+          {command?.servo_deg != null && <div><dt>Backend commanded angle</dt><dd>{command.servo_deg}°</dd></div>}
+          {command?.event_id && <div><dt>Inspection</dt><dd className="mono">{command.event_id}</dd></div>}
+          {command?.command_id && <div><dt>Command identifier</dt><dd className="mono">{command.command_id}</dd></div>}
           <div><dt>Command acknowledgement</dt><dd data-testid="device-ack">
             {ack ? <>{label(ack.result).toLowerCase()} · <DeviceTime value={ack.received_at_utc}/></> : '—'}
           </dd></div>

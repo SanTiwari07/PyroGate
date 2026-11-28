@@ -70,3 +70,14 @@ The epoch-45 validation sweep found 11 vape boxes with a matching same-class pre
 Initialize from epoch 45 for its stronger minority hazard and aggregate validation recall at the same can hazard-prediction rate. Use a fresh SGD optimizer, base LR 0.000875, one warm-up epoch, a ten-epoch bound and patience of five. Sample with replacement for one training-set length per epoch. Use the highest class bonus in a mixed real scene and reduce the bonus by the recorded session size. Keep synthetic and negative scenes in the training pool. The plan records expected exposures and the parent checkpoint hash.
 
 At confidence 0.55, rank balanced checkpoints by whether they meet both the baseline aggregate hazard and can false-prediction limits, then their lowest hazard-class recall, macro hazard recall, can false-prediction rate and mAP50–95. Compare the selected balanced checkpoint with both saved Run 1 checkpoints. Inspect class precision and actual quarantine rates, and retain the experimental restriction if any critical gate fails. Continue to use the canonical deterministic gate. Register one checkpoint and graph before any test inference.
+
+Run 2 exited with code 0 after eight epochs and early stopping. Epoch 3 was selected. Its real-image sampler increased minority exposure without excluding negative or common-class scenes. Expected exposure per 100 samples was 9.51 vape, 7.95 powerbank, 13.90 cylindrical, 21.26 paper/cardboard, 25.62 pouch, 14.76 metal can and 32.99 bottle boxes. The mean need not total 100 because images can contain several objects. [Run 2 plan, epochs and hashes](evidence/seven-class-run2.json)
+
+| Candidate | One-to-one hazard localization | Vape recall | Powerbank recall | Policy can-only quarantine | Policy negative quarantine | mAP50 / mAP50–95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Run 1 epoch 40 | 82.27% | 0/20 | 3/15 | 7/54 | 12/51 | 62.97% / 42.32% |
+| Run 1 epoch 45 | 83.72% | 1/20 | 3/15 | 10/54 | 10/51 | 60.15% / 40.60% |
+| Run 2 epoch 3 | 81.69% | 1/20 | 4/15 | 9/54 | 9/51 | 63.49% / 41.92% |
+| Run 2 epoch 8 | 84.01% | 1/20 | 3/15 | 11/54 | 9/51 | 61.16% / 41.92% |
+
+The selected checkpoint increased powerbank recall from 20.00% to 26.67% with 50.00% precision and detected one vape with 33.33% precision. Pouch recall was 96.57%, cylindrical 64.47%, paper/cardboard 38.71%, metal can 75.93% and bottle 71.79%. Compared with Run 1 epoch 45, it traded some cylindrical, pouch and paper recall for the powerbank improvement. Its 16.67% validation can quarantine rate exceeded the 15% target. Validation error panels showed oversized vape boxes over hands and background, overlapping low-confidence boxes around powerbank cables, a reflective cylindrical item labeled pouch, and small paper details missed in a larger scene. These are illustrative observations from validation. Synthetic training mixes and source-specific backgrounds constrain conclusions about real mixed scenes.

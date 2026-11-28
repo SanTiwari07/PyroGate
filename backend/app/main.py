@@ -4,6 +4,7 @@ import sqlite3
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Lock
 from time import perf_counter
 from typing import Annotated
 from uuid import uuid4
@@ -22,6 +23,7 @@ from .services.onnx_detector import OnnxBatteryDetector
 from .services.ledger import Ledger
 from .services.safety_gate import Decision, Detection, Source, evaluate, hold
 from .services.scenarios import SCENARIOS, ScenarioName
+from .services.virtual_lab import VirtualInput, VirtualLab
 
 POLICY_VERSION = "fsm-v1.0"
 DETECTIONS = TypeAdapter(list[Detection])
@@ -93,6 +95,8 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
     ledger = Ledger(Path(db_path or os.getenv("PYROGATE_DB_PATH") or default_path).resolve())
     detector = detector if detector is not None else UnavailableDetector()
     broker = DeviceBroker()
+    virtual = VirtualLab(ledger.append_virtual_event)
+    dispatch_lock = Lock()
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -155,7 +159,7 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
         return probe(require_model=False)
 
     def record(start, source: Source, blur, thermal, simulated, detections, outcome, scenario=None,
-               inference_ms=None, command_seq=None):
+               inference_ms=None, command_seq=None, hardware=None):
         top = outcome.detection
         return ledger.append({
             "event_id": str(uuid4()), "created_at_utc": timestamp(),
@@ -171,19 +175,53 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
             "latency_ms": round((perf_counter() - start) * 1000, 2),
             "detections": [d.model_dump(mode="json", exclude_none=True) for d in detections],
             "command_seq": command_seq,
+            **(hardware or {}),
         })
 
-    def fixture(scenario: ScenarioName, connected=False):
+    def fixture(scenario: ScenarioName, connected=False, lab_boot=None):
         start = perf_counter()
         blur, values = SCENARIOS[scenario]
         detections = [Detection(label=label, conf=conf) for label, conf in values]
         outcome = evaluate(detections, blur)
 
-        def record_fixture(seq=None):
+        def record_fixture(seq=None, hardware=None):
             return record(start, "SAMPLE_PRESET", blur, 0.0, False, detections,
-                          outcome, scenario, command_seq=seq)
+                          outcome, scenario, command_seq=seq, hardware=hardware)
 
-        return broker.enqueue(outcome, record_fixture) if connected else record_fixture()
+        if connected:
+            with dispatch_lock:
+                require_wokwi_mode()
+                return broker.enqueue(outcome, record_fixture)
+        if lab_boot:
+            return virtual.dispatch(lab_boot, outcome, record_fixture, source="SAMPLE_PRESET")
+        return record_fixture()
+
+    def require_wokwi_mode():
+        if virtual.active():
+            raise HTTPException(409, "Close the Virtual Hardware Lab before dispatching to Connected Wokwi.")
+
+    @app.post("/api/v1/virtual/session")
+    def open_virtual():
+        with dispatch_lock:
+            broker.park()
+            return virtual.start()
+
+    @app.delete("/api/v1/virtual/session/{boot_id}")
+    def close_virtual(boot_id: str):
+        with dispatch_lock:
+            virtual.close(boot_id)
+            return {"closed": True}
+
+    @app.post("/api/v1/virtual/session/{boot_id}/control")
+    def control_virtual(boot_id: str, request: VirtualInput):
+        with dispatch_lock:
+            if request.action == "connect":
+                broker.park()
+            return virtual.control(boot_id, request)
+
+    @app.post("/api/v1/virtual/session/{boot_id}/scenarios")
+    def run_virtual_scenario(boot_id: str, request: ScenarioRequest):
+        return fixture(request.scenario, lab_boot=boot_id)
 
     @app.post("/api/v1/scenarios")
     def run_scenario(request: ScenarioRequest):
@@ -208,6 +246,9 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
         thermal_delta_c: Annotated[float, Form(ge=-20, le=200, allow_inf_nan=False)] = 0.0,
         is_simulated_thermal: Annotated[bool, Form()] = False,
         device_id: Annotated[str, Form(pattern=r"^[a-zA-Z0-9_-]{1,64}$")] = "wokwi-esp32-01",
+        send_to_wokwi: Annotated[bool, Form()] = False,
+        virtual_session: Annotated[str | None, Form(pattern=r"^[0-9a-f]{32}$")] = None,
+        token: Annotated[str | None, Header(alias="X-Operator-Token", max_length=128)] = None,
     ):
         start = perf_counter()
         if source_mode == "SAMPLE_PRESET":
@@ -218,6 +259,21 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
             raise APIError(422, "STREAM_UNSUPPORTED", "Camera and stream inspection are deferred.")
         if thermal_delta_c != 0 and not is_simulated_thermal:
             raise APIError(422, "THERMAL_SOURCE_REQUIRED", "Label nonzero thermal input as simulated.")
+        upload_session = None
+        virtual_started = None
+        if send_to_wokwi and virtual_session:
+            raise APIError(422, "MULTIPLE_CONTROLLERS", "Select one controller for this inspection.")
+        if send_to_wokwi:
+            broker.authorize(token, operator=True)
+            if device_id != DEVICE_ID:
+                raise APIError(422, "INVALID_DEVICE", "Use the configured Wokwi device identifier.")
+            with dispatch_lock:
+                require_wokwi_mode()
+                upload_session = broker.begin_upload()
+        if virtual_session:
+            virtual_started = virtual.begin_upload(virtual_session)
+        if (send_to_wokwi or virtual_session) and (thermal_delta_c or is_simulated_thermal):
+            raise APIError(422, "THERMAL_DISPATCH_UNSUPPORTED", "Use actual image observations for controller dispatch.")
         raw = image.file.read(MAX_BYTES + 1)
         if not raw:
             raise APIError(400, "EMPTY_FILE", "Select a non-empty image.")
@@ -260,8 +316,21 @@ def create_app(db_path: Path | None = None, detector: Detector | None = None) ->
                 detections = []
                 inference_ms = None
                 outcome = hold("DETECTOR_FAILURE")
-        return record(start, source_mode, blur, thermal_delta_c, is_simulated_thermal, detections, outcome,
-                      inference_ms=inference_ms)
+        def record_upload(seq=None, hardware=None):
+            return record(start, source_mode, blur, thermal_delta_c, is_simulated_thermal, detections, outcome,
+                          inference_ms=inference_ms, command_seq=seq, hardware=hardware)
+
+        if upload_session is not None or virtual_session:
+            if outcome.cmd == "Q" and (
+                inference_ms is None or getattr(detector, "mode", None) not in {"seven_class", "experimental_battery"}
+            ):
+                raise APIError(409, "LIVE_MODEL_REQUIRED", "Use a compatible ONNX detector for live controller routing.")
+            if virtual_session:
+                return virtual.dispatch(virtual_session, outcome, record_upload, source="LIVE_AI_UPLOAD", started=virtual_started)
+            with dispatch_lock:
+                require_wokwi_mode()
+                return broker.enqueue(outcome, record_upload, source="LIVE_AI_UPLOAD", upload=upload_session)
+        return record_upload()
 
     @app.get("/api/v1/events")
     def events(limit: Annotated[int, Query(ge=1, le=100)] = 20,

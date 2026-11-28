@@ -9,7 +9,9 @@ const scenarios = [
   { id: 'blur', name: 'Blurry frame', detail: 'Image quality failure', Icon: Focus },
 ]
 
-export function Intake({ connection, model, event, busy, error, inspect }: ReturnType<typeof useInspection>) {
+export function Intake({ connection, model, event, busy, error, inspect, wokwiToken, virtualBoot }: (
+  ReturnType<typeof useInspection> & { wokwiToken?: string; virtualBoot?: string }
+)) {
   const [selection, setSelection] = useState('clean')
   const [tab, setTab] = useState<'fixture' | 'upload'>('fixture')
   const [file, setFile] = useState<File | null>(null)
@@ -71,6 +73,17 @@ export function Intake({ connection, model, event, busy, error, inspect }: Retur
     }} disabled={connection !== 'online' || busy || (tab === 'upload' && !file)}>
       {busy ? 'Inspecting…' : tab === 'fixture' ? 'Run test scenario' : 'Inspect image'} <ArrowRight size={17}/>
     </button>
+    {(tab === 'upload' && wokwiToken || virtualBoot) && <button className="primary submit"
+      disabled={connection !== 'online' || busy || (tab === 'upload' && !file)}
+      onClick={() => {
+        const input = tab === 'fixture' ? selection : file
+        if (!input) return
+        setSubmittedFile(typeof input === 'string' ? null : input)
+        void inspect(input, { wokwiToken, virtualBoot })
+      }}>
+      {virtualBoot ? (tab === 'fixture' ? 'Run fixture in Virtual Lab' : 'Inspect and send to Virtual Lab') :
+        'Inspect and send to Wokwi'} <ArrowRight size={17}/>
+    </button>}
     {error && <p className="error" role="alert">{error}</p>}
     <div className={'decision ' + tone} aria-live="polite" data-testid="decision">
       <div className="decision-top"><span className="eyebrow"><Shield size={14}/> Safety decision</span>

@@ -2,6 +2,18 @@
 
 All major architectural choices and resolutions of contradictions found in `PyroGate.pdf` are formally recorded here.
 
+## ADR-017 · Offline Virtual Hardware Lab
+
+**Date** 2026-11-28 · **Status** Accepted for the local demonstration.
+
+Use a backend-owned controller with a distinct boot, device ID and telemetry source. Mirror the connected firmware's command lease, state mapping, sensor bounds, watchdog, E-stop and reset, and compare deterministic traces against the native C++ controller. Browser controls provide distance and simulated connectivity. Inspection decisions and simulated acknowledgements share the inspection hash chain. Store virtual controller transitions in a separate local table. Opening or reconnecting a virtual session parks the Wokwi command slot, and an outstanding delivered Wokwi lease must expire before the lab takes over.
+
+## ADR-016 · Trusted connected image dispatch
+
+**Date** 2026-11-28 · **Status** Accepted for experimental Wokwi verification.
+
+Extend ADR-014 with opt-in operator-authenticated image dispatch. Resolve the command from a new inspection and immutable safety outcome within the current Wokwi boot. The uploader may request delivery but the backend assigns the command source and fields. The public relay keeps its device-only allowlist. Backend and firmware independently restrict experimental uploads to quarantine or hold. Standalone serial and diagnostic fixture routes retain their original contract.
+
 ## ADR-015 · Experimental seven-class model
 
 **Date** 2026-11-28 · **Status** Accepted for local experimental use.

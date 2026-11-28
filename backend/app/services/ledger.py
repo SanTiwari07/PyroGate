@@ -41,6 +41,14 @@ class Ledger:
                     sha256_hash TEXT NOT NULL UNIQUE
                 );
                 CREATE INDEX IF NOT EXISTS events_decision ON inspection_events(decision);
+                CREATE TABLE IF NOT EXISTS virtual_controller_events (
+                    id INTEGER PRIMARY KEY,
+                    boot_id TEXT NOT NULL,
+                    created_at_utc TEXT NOT NULL,
+                    source_mode TEXT NOT NULL CHECK(source_mode = 'LOCAL_VIRTUAL_LAB'),
+                    elapsed_ms INTEGER NOT NULL,
+                    event TEXT NOT NULL
+                );
             """)
 
     def ready(self) -> bool:
@@ -81,6 +89,11 @@ class Ledger:
             {**json.loads(payload), "prev_hash": previous, "sha256_hash": digest}
             for payload, previous, digest in rows
         ]}
+
+    def append_virtual_event(self, boot_id, timestamp, elapsed_ms, event):
+        with self.connect() as db, db:
+            db.execute("INSERT INTO virtual_controller_events (boot_id, created_at_utc, source_mode, elapsed_ms, event)"
+                       " VALUES (?, ?, 'LOCAL_VIRTUAL_LAB', ?, ?)", (boot_id, timestamp, elapsed_ms, event))
 
     def metrics(self) -> dict:
         with self.connect() as db:

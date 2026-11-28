@@ -98,7 +98,7 @@ inline void decodePoll(const String& response, Delivery& delivery) {
       !doc["expired"].is<bool>() || doc["expired"].as<bool>() ||
       !doc["issued_at_utc"].is<const char*>() || !doc["expires_at_utc"].is<const char*>() ||
       !doc["event_id"].is<const char*>() || !doc["reason"].is<const char*>() ||
-      !equal(doc["decision_source"], "SAMPLE_PRESET")) {
+      !allowsConnectedSource(doc["decision_source"].as<const char*>(), code.c_str()[0])) {
     delivery.malformed = true;
     return;
   }

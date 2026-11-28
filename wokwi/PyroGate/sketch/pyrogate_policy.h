@@ -1,10 +1,16 @@
 #pragma once
 
 #include <stdint.h>
+#include <string.h>
 
 namespace pyrogate {
 constexpr uint32_t WATCHDOG_MS = 2500;
 constexpr uint32_t COMMAND_TTL_MS = 2000;
+
+inline bool allowsConnectedSource(const char* source, char code) {
+  return source && (strcmp(source, "SAMPLE_PRESET") == 0 ||
+                    (strcmp(source, "LIVE_AI_UPLOAD") == 0 && (code == 'Q' || code == 'H')));
+}
 
 enum class State { Idle, Recycle, Quarantine, Hold, CommFault, Estop, SensorFault };
 

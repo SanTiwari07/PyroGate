@@ -159,3 +159,7 @@ Each row in `inspection_events` stores `sha256_hash = SHA256(prev_hash + "|" + c
 - **Schema Initialization & Migrations:** Versioned SQL scripts in `backend/app/db/migrations/` (`001_initial.sql`) executed idempotently at FastAPI startup with a `schema_migrations` table.
 - **Bounded Storage Retention:** Cap stored thumbnail frames in `FRAME_DIR` (e.g., max 500 latest frames, oldest non-quarantined frames pruned automatically) so free-tier container disks never fill up during judge testing.
 - **Backup:** Daily or pre-demo `sqlite3` `.backup` snapshot command documented in `DEPLOYMENT.md`.
+
+## 7. Implemented Virtual Lab records
+
+Inspection payloads add the optional `hardware_mode`, `controller_boot_id` and `command_id`. Local Virtual Lab events also retain `controller_result` for the simulated acknowledgement. These keys are included in the hash chain only on the applicable records. The connected ESP32 acknowledges through its volatile authenticated status channel. The local `virtual_controller_events` table stores boot ID, UTC timestamp, fixed source `LOCAL_VIRTUAL_LAB`, elapsed milliseconds and the serial event text. It preserves controller transitions separately from the inspection chain. Starting a new lab boot clears live controller state and retains historical SQLite rows.

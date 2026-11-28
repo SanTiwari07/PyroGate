@@ -21,7 +21,11 @@ export const label = (value?: string | null) => value?.replaceAll('_', ' ') ?? '
 export const reason = (code: string) => code.startsWith('HAZARD:')
   ? 'Battery hazard identified: ' + label(code.split(':')[1]) + '.' : reasons[code] || code
 export const percent = (conf?: number | null) => conf == null ? '—' : (conf * 100).toFixed(1) + '%'
-export const source = (event: Inspection) => event.source_mode === 'SAMPLE_PRESET' ? 'Test fixture' : 'Image upload'
+export const source = (event: Inspection) => {
+  const input = event.source_mode === 'SAMPLE_PRESET' ? 'Test fixture' : 'Image upload'
+  return event.hardware_mode === 'LOCAL_VIRTUAL_LAB' ? input + ' · Virtual Lab' :
+    event.hardware_mode === 'WOKWI_SIMULATION' ? input + ' · Wokwi' : input
+}
 
 export function useInspection() {
   const [connection, setConnection] = useState<'checking' | 'online' | 'offline'>('checking')
@@ -81,7 +85,7 @@ export function useInspection() {
     return () => { active = false; clearTimeout(timer) }
   }, [refresh])
 
-  async function inspect(input: string | File) {
+  async function inspect(input: string | File, target?: { wokwiToken?: string; virtualBoot?: string }) {
     if (connection !== 'online' || inFlight.current) return
     inFlight.current = true
     const current = ++version.current
@@ -91,13 +95,18 @@ export function useInspection() {
     try {
       let result: Inspection
       if (typeof input === 'string') {
-        result = await request<Inspection>('/api/v1/scenarios', {
+        const path = target?.virtualBoot ? '/api/v1/virtual/session/' + target.virtualBoot + '/scenarios' : '/api/v1/scenarios'
+        result = await request<Inspection>(path, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario: input }),
         })
       } else {
         const data = new FormData()
         data.append('image', input)
-        result = await request<Inspection>('/api/v1/inspect', { method: 'POST', body: data })
+        if (target?.wokwiToken) data.append('send_to_wokwi', 'true')
+        if (target?.virtualBoot) data.append('virtual_session', target.virtualBoot)
+        result = await request<Inspection>('/api/v1/inspect', {
+          method: 'POST', body: data, headers: target?.wokwiToken ? { 'X-Operator-Token': target.wokwiToken } : undefined,
+        })
       }
       const decision = validateActuation(result)
       if (current === version.current) setEvent(decision)

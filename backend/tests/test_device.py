@@ -4,6 +4,9 @@ from fastapi.testclient import TestClient
 from app import device_ingress
 from app.main import create_app
 from app.services import device
+from app.services.safety_gate import Detection
+from app.services.yolox import CANONICAL_CLASSES
+from test_api import image_bytes
 
 BASE = "/api/v1/device"
 DEVICE = {"device_id": device.DEVICE_ID}
@@ -126,3 +129,58 @@ def test_tunnel_ingress_is_device_only(monkeypatch):
     assert requests == []
     assert poll(client).status_code == 204
     assert requests[0][0] == "GET"
+
+
+def test_live_upload_dispatch_is_authorized_and_bound_to_its_inspection(demo):
+    def upload(image, auth=None, **data):
+        return demo.post("/api/v1/inspect", files={"image": ("upload.png", image, "image/png")},
+                         data={"send_to_wokwi": "true", **data}, headers=auth)
+
+    assert upload(image_bytes()).status_code == 401
+    assert report(demo).status_code == 200
+    assert upload(image_bytes(), OPERATOR_AUTH, device_id="unregistered").status_code == 422
+    assert upload(image_bytes(), OPERATOR_AUTH, thermal_delta_c="20", is_simulated_thermal="true").status_code == 422
+    assert upload(b"invalid image", OPERATOR_AUTH).status_code == 422
+    assert poll(demo).json()["has_new_command"] is False
+    result = upload(image_bytes(), OPERATOR_AUTH, cmd="R", servo_deg="180", event_id="supplied").json()
+    command = poll(demo).json()
+    assert (result["reason"], command["cmd"], command["servo_deg"]) == ("MODEL_NOT_READY", "H", 90)
+    assert command["decision_source"] == "LIVE_AI_UPLOAD"
+    assert command["event_id"] == result["event_id"]
+    assert command["seq"] == result["command_seq"]
+
+
+def test_live_hazard_dispatch_ack_and_estop(monkeypatch, tmp_path):
+    class DemoDetector:
+        version = "unit-test"
+        mode = "seven_class"
+        supported_classes = CANONICAL_CLASSES
+
+        def detect(self, _rgb):
+            return [Detection(label="metal_can", conf=.99), Detection(label="vape_device", conf=.60)]
+
+    monkeypatch.setenv("PYROGATE_DEVICE_TOKEN", DEVICE_AUTH["X-Device-Token"])
+    monkeypatch.setenv("PYROGATE_OPERATOR_TOKEN", OPERATOR_AUTH["X-Operator-Token"])
+    with TestClient(create_app(tmp_path / "live.sqlite", DemoDetector())) as client:
+        def submit():
+            return client.post("/api/v1/inspect", headers=OPERATOR_AUTH,
+                               files={"image": ("upload.png", image_bytes(), "image/png")},
+                               data={"send_to_wokwi": "true"})
+
+        assert report(client).status_code == 200
+        event = submit().json()
+        assert event["reason"] == "HAZARD:vape_device"
+        assert event["inference_ms"] is not None
+        command = poll(client).json()
+        assert (command["event_id"], command["seq"]) == (event["event_id"], event["command_seq"])
+        assert command["decision_source"] == "LIVE_AI_UPLOAD"
+        assert (command["cmd"], command["servo_deg"]) == ("Q", 0)
+        ack = {"seq": command["seq"], "command_id": command["command_id"], "result": "ACCEPTED"}
+        assert report(client, sample_seq=2, last_cmd_seq=command["seq"], servo_deg=0,
+                      safety_state="DIVERT_QUARANTINE", acknowledgement=ack).status_code == 200
+        assert client.get(BASE + "/status").json()["acknowledgement"]["command_id"] == command["command_id"]
+        assert submit().status_code == 200
+        assert report(client, sample_seq=3, last_cmd_seq=command["seq"],
+                      safety_state="EMERGENCY_STOP", estop_active=True).status_code == 200
+        assert poll(client).json()["has_new_command"] is False
+        assert submit().status_code == 409

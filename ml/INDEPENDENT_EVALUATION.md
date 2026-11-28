@@ -55,3 +55,25 @@ The error montage uses RecyBat24 v3 by Acaro Chacón, Lo Scudo, Cappuccino, and 
 ### Regression evidence
 
 The unchanged application passed 37 backend tests, five baseline browser tests, two live E2 browser tests, a production build, five metric tests and six intake tests. The live browser verified normalized boxes, score display, measured inference time, quarantine and hold, and SQLite records with the E2 version. A deliberately truncated copy of the model failed checksum loading, left readiness at HTTP 503, and held a real image at 90°. All frozen artifact hashes still match.
+## Seven-class model · frozen internal holdout
+
+Run 2 epoch 3 was frozen using validation at confidence 0.55 and IoU 0.50. The ONNX graph and test manifest were checked before the single test inference run. The holdout contains 796 real photographs, 862 boxes, 51 negative photos, 411 manifest specimen IDs and 246 manifest session IDs. Some IDs are filename or visual proxies. RecyBat24 contributed 302 photos, Commons 39, Drinking Waste 241, Bangladesh paper 107, bottle 56, and bag negatives 51. Physical specimen independence, representative operating conditions and PET material identity remain unresolved. [Frozen registration](evidence/seven-class-test-registration.json) · [Provenance audit](SEVEN_CLASS_DATA_READINESS.md#4-release-provenance-audit)
+
+| Class | Recall | Precision | Matched / false positive / missed boxes |
+| --- | ---: | ---: | ---: |
+| Lithium-ion cell | 90.14% | 92.75% | 64 / 5 / 7 |
+| Pouch battery | 96.76% | 99.58% | 239 / 1 / 8 |
+| Vape device | 15.79% | 42.86% | 3 / 4 / 16 |
+| Powerbank | 20.00% | 75.00% | 3 / 1 / 12 |
+| Bottle labeled PET | 65.85% | 91.67% | 187 / 17 / 97 |
+| Metal can | 92.96% | 97.06% | 66 / 2 / 5 |
+| Paper/cardboard | 38.71% | 89.55% | 60 / 7 / 95 |
+
+- One-to-one hazard localization and class-aware recall both reached 87.78% (309/352). The conditional 95% bootstrap interval across recorded session groups was 76.47–93.15%. Vape was the lowest-recall hazard. Both vape and powerbank fell far below the proposed per-hazard 80% target.
+- mAP50 was 68.86% and mAP50–95 was 48.18%. The class-agnostic matching counted 21 unmatched predictions and 224 unmatched ground-truth boxes. The linked report includes the full matrix and per-class counts.
+- The actual policy quarantined 4/71 can-only photos (5.63%, recorded-session interval 0–18.46%) and 8/51 negative photos (15.69%, interval 6–26%). The hazard-prediction-only can rate at 0.55 was 0/71, which omits uncertainty quarantines.
+- The policy quarantined 315/341 hazard-containing photos and held 26. The holdout contains zero labeled hazard-plus-recyclable scenes. Genuine mixed-scene generalization remains unmeasured.
+- A 3,732,379-byte graph ran on the Intel Core i7-13650HX with two ONNX Runtime CPU threads and five warm-up calls. P50 was 20.86 ms and P95 was 22.80 ms for preprocessing, graph execution and NMS. File decoding and the image-quality check were outside this model timing.
+- ONNX and PyTorch agreed on 14 validation photos and 16 retained detections. Maximum raw tensor difference was 0.00162, retained confidence difference was 0.00000102, and retained box difference was 0.00037 px. The graph takes `[1, 3, 640, 640]` and returns `[1, 8400, 12]`.
+
+The recorded-session intervals describe this internal grouped holdout and inherit its uncertain grouping. Keep the seven-class model restricted to local quarantine-or-hold experiments. A new external cohort requires independently logged physical specimens and sessions, material-confirmed bottles, mixed scenes, diverse vape and powerbank examples, rights-verified annotations and hard negatives. [Full holdout metrics](evidence/seven-class-holdout.json)

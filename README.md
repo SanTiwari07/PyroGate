@@ -4,7 +4,7 @@
 
 PyroGate is an educational recycling-intake prototype for the Arbiter Hacks V1 Rethinking Waste track. Lithium-ion cells and battery-containing products can be damaged during recycling and ignite. PyroGate tests a workflow that holds or diverts an incoming object before it reaches ordinary recycling.
 
-The operator console supports labeled test scenarios and image uploads. FastAPI validates the input, applies the deterministic safety gate, and commits the decision to a local SQLite audit ledger. The SVG chute animates the backend command. A second, standalone Wokwi ESP32 simulation demonstrates the embedded sensor and actuator controls.
+The operator console supports labeled test scenarios and image uploads. FastAPI validates the input, applies the deterministic safety gate, and commits the decision to a local SQLite audit ledger. The Digital Twin displays the backend decision. The Virtual Hardware Lab runs a local behavioral controller. Wokwi runs the ESP32 firmware in a separate simulator.
 
 [Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) · Open the shared project and press **Start the simulation**. The ESP32 circuit runs independently of the dashboard.
 
@@ -13,8 +13,9 @@ The operator console supports labeled test scenarios and image uploads. FastAPI 
 The repository history is consolidated on `main`, while each milestone remains tracked against its acceptance criteria:
 
 - **V0.1 — Published functional prototype (`v0.1.0`):** Complete and verified with labeled fixtures, FastAPI safety gate, SQLite ledger, browser Digital Twin, one-command startup (`.\start.ps1`), and standalone Wokwi ESP32 simulation.
-- **V0.2 — Experimental AI pipeline (incomplete):** Includes YOLOX-nano training/export scripts, ONNX inference integration, the frozen experimental two-class E2 model (`pyrogate-battery-alpha-e8-bf988d7f`), and the seven-class COCO importer. Dataset acquisition, seven-class training, and independent model validation remain incomplete. E2 measured 89.24% localization recall on the historical RecyBat24 test (50.67% cylindrical class recall), 0% localization across 42 independent CERBEA terminal-view cylinders, and 20/20 false quarantines on RealWaste negative packaging controls; it failed the prerelease gate.
-- **V0.3 — Connected hardware implementation (live Wokwi routes verified; AI integration pending):** Includes the authenticated fixture command broker, device-only HTTPS ingress, opt-in connected ESP32 transport, and **Connected Wokwi** dashboard panel. Live Wokwi gateway communication (`wss://netwi.wokwi.com/?u=anonymous&p=481904698586963969`) is now verified end-to-end across 180° recycle, 0° quarantine, 90° hold, virtual E-stop latch/rejection, Serial `X` recovery, and relay disconnect/reconnect recovery. Integration with real seven-class AI inference remains pending before tagging `v0.3.0`. See [the connected run evidence](wokwi/PyroGate/evidence/connected-verification.md) and [the Wokwi guide](wokwi/PyroGate/README.md#connected-wokwi-development).
+- **V0.2 — Experimental seven-class AI.** Local YOLOX-nano training and ONNX inference support the seven canonical labels. Minority hazard accuracy, PET material provenance and distribution rights remain release gates. The historical battery-only E2 experiment stays available as a separate local profile. [Experiments](ml/EXPERIMENT_RESULTS.md) · [Provenance](ml/SEVEN_CLASS_DATA_READINESS.md)
+- **V0.3 — Connected Wokwi.** The ESP32 has verified fixture routing at 180°, 0° and 90°, including E-stop, watchdog and recovery. The operator can dispatch trusted live inspection quarantine and hold commands for evaluation. [Connected evidence](wokwi/PyroGate/evidence/connected-verification.md)
+- **Virtual Hardware Lab.** Run the local controller with adjustable ultrasonic distance, a servo schematic, I/O status, simulated acknowledgements, E-stop, watchdog and recovery. The lab uses the local backend and SQLite after setup.
 
 Releases `v0.2.0` and `v0.3.0` will not be tagged until their respective acceptance criteria genuinely pass.
 
@@ -42,9 +43,17 @@ If a port is occupied, the launcher reports the owner when available. Start anot
 
 Open the [operator console](http://127.0.0.1:5173) or [FastAPI docs](http://127.0.0.1:8000/docs). Vite proxies API requests to port 8000. For a production-bundle smoke test, run `npm.cmd --prefix frontend run build` then `npm.cmd --prefix frontend run preview`. Optional database and Vite settings are in [the environment example](.env.example).
 
-## Experimental battery detector
+## Experimental ONNX detectors
 
-Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a verified export directory containing `model.onnx` and `metadata.json`, then run `.\start.ps1`. The console reports the model version, classes, bounding boxes, confidence, and measured inference time. Battery-only upload decisions can quarantine or hold. Test scenarios continue to demonstrate all three routes separately. [Training and export instructions](ml/README.md)
+Set `$env:PYROGATE_MODEL_DIR` to the absolute path of a compatible local export directory containing `model.onnx` and `metadata.json`, then run `.\start.ps1`. The console reports model version, detections, boxes, confidence, and measured inference time. Both experimental model profiles can quarantine or hold. Diagnostic fixtures exercise all three routes. [Training and export instructions](ml/README.md)
+
+## Judge demonstration
+
+1. Start locally, open the dashboard and upload a rights-cleared example if an experimental ONNX artifact is installed. Read the detections, inference time and safety decision.
+2. Choose **Virtual Hardware Lab**, start the lab, set its ultrasonic distance to **10 cm**, and run **Clean PET bottle** using **Run fixture in Virtual Lab**. Compare the backend's commanded angle, the virtual servo and the simulated acknowledgement. Send the hazard and blurry fixtures for 0° and 90°. A supported upload can also be sent to the active lab.
+3. Press E-stop, release it, then reset the latch. Disconnect the virtual link, observe the 2.5-second watchdog timeout, reconnect and submit a fresh command. These actions and the inspections are recorded in the local database. End the lab session to switch controllers.
+4. For **Connected Wokwi**, follow the optional HTTPS runbook. Set the simulator sensor to 10 cm, provide the operator token, then use **Inspect and send to Wokwi** with an eligible upload. Check the Wokwi servo and matching ESP32 acknowledgement separately from the Digital Twin.
+5. Open the standalone Wokwi project to show the independently running firmware. Use inert props for demonstrations. Keep the local lab as the offline fallback. [Wokwi runbook](wokwi/PyroGate/README.md) · [Proposed physical bench](planning/PHYSICAL_HARDWARE_DEPLOYMENT.md)
 
 ## Run an inspection
 
@@ -72,6 +81,6 @@ The [Wokwi guide](wokwi/PyroGate/README.md) covers eight manual scenarios, local
 
 ## Prototype limits
 
-V0.1 demonstrates sorting decisions through labeled fixtures (`v0.1.0`). When no verified ONNX model is loaded, sharp image uploads hold at 90° and record `MODEL_NOT_READY`. When the experimental two-class E2 model is loaded, it may quarantine or hold only and cannot authorize recycling; it remains gated due to 0% CERBEA external terminal localization and 20/20 RealWaste packaging false-positive quarantine. Connected Wokwi mode has verified live ESP32-to-backend communication, 180°/0°/90° fixture actuation, E-stop latch/reset, and disconnect recovery over a temporary HTTPS tunnel, while real AI-to-Wokwi command routing remains pending. The local audit ledger chains events with SHA-256 and has no external anchor. This prototype supports inert demonstrations and requires separate verification before any physical or production safety use.
+Without an available ONNX model, sharp uploads hold at 90° and record `MODEL_NOT_READY`. The experimental models remain restricted to quarantine and hold. Virtual Lab telemetry comes from the local behavioral controller. Connected Wokwi telemetry reports simulated ESP32 firmware output. The inspection ledger chains events with SHA-256 and has no external anchor. The project is an educational demonstration for inert objects.
 
 See the [prototype checkpoint](planning/PROTOTYPE_STATUS.md), [API contract](planning/API_SPECIFICATION.md), [safety policy](planning/SAFETY_AND_SECURITY.md), and [architecture decisions](planning/DECISION_LOG.md).

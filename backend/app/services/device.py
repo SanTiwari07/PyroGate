@@ -24,6 +24,7 @@ State = Literal[
 ]
 DeviceToken = Annotated[str | None, Header(alias="X-Device-Token", max_length=128)]
 ANGLES = {"ALLOW_RECYCLE": 180, "DIVERT_QUARANTINE": 0}
+DecisionSource = Literal["SAMPLE_PRESET", "LIVE_AI_UPLOAD"]
 
 
 class DevicePayload(BaseModel):
@@ -86,6 +87,7 @@ class DeviceBroker:
         self.acknowledgement = None
         self.seq = 0
         self.retired_boots = set()
+        self.mode_generation = 0
 
     @property
     def enabled(self):
@@ -106,22 +108,47 @@ class DeviceBroker:
         self.heartbeat = now
         self.heartbeat_at = utc(datetime.now(timezone.utc))
 
-    def enqueue(self, outcome: Outcome, record):
+    def begin_upload(self):
         with self.lock:
             now = monotonic()
             if not self.connected(now):
-                raise HTTPException(409, "Wait for authenticated Wokwi telemetry before sending a fixture.")
+                raise HTTPException(409, "Wait for authenticated Wokwi telemetry before sending an inspection.")
+            return self.boot_id, now, self.mode_generation
+
+    def park(self):
+        with self.lock:
+            if (self.command and self.served and monotonic() - self.issued < TTL_MS / 1000):
+                raise HTTPException(409, "Wait for the current Wokwi command lease to end before switching modes.")
+            self.command = self.acknowledgement = None
+            self.mode_generation += 1
+
+    def enqueue(self, outcome: Outcome, record, *, source: DecisionSource = "SAMPLE_PRESET", upload=None):
+        with self.lock:
+            now = monotonic()
+            if not self.connected(now):
+                raise HTTPException(409, "Wait for authenticated Wokwi telemetry before sending a command.")
+            if source == "LIVE_AI_UPLOAD":
+                if (upload is None or upload[0] != self.boot_id or upload[2] != self.mode_generation
+                        or now - upload[1] >= TTL_MS / 1000 or self.issued > upload[1]):
+                    raise HTTPException(409, "The inspection no longer matches the current Wokwi session. Inspect again.")
+                if self.telemetry.estop_active:
+                    raise HTTPException(409, "Release and reset the Wokwi emergency stop before sending an inspection.")
+                if outcome.cmd == "R":
+                    raise HTTPException(409, "Experimental image inspections cannot command recycling.")
             self.seq = max(self.seq + 1, self.telemetry.last_cmd_seq + 1, time_ns() // 1_000_000)
             if self.seq > MAX_SEQ:
                 raise HTTPException(409, "Simulator sequence exhausted. Restart the demo.")
-            event = record(self.seq)
+            command_id = uuid4().hex
+            event = record(self.seq, {
+                "hardware_mode": SOURCE_MODE, "controller_boot_id": self.boot_id, "command_id": command_id,
+            })
             stamp = datetime.now(timezone.utc)
             self.command = dict(
-                device_id=DEVICE_ID, boot_id=self.boot_id, command_id=uuid4().hex,
+                device_id=DEVICE_ID, boot_id=self.boot_id, command_id=command_id,
                 seq=self.seq, cmd=outcome.cmd, safety_state=outcome.decision,
                 servo_deg=outcome.servo_deg, reason=outcome.reason, ttl_ms=TTL_MS,
                 issued_at_utc=utc(stamp), expires_at_utc=utc(stamp + timedelta(milliseconds=TTL_MS)),
-                decision_source="SAMPLE_PRESET", event_id=event["event_id"],
+                decision_source=source, event_id=event["event_id"],
             )
             self.issued = monotonic()
             self.served = False
@@ -157,6 +184,9 @@ class DeviceBroker:
             self.telemetry_at = utc(datetime.now(timezone.utc))
             self.telemetry_received = monotonic()
             self.note_heartbeat(self.telemetry_received)
+            if (sample.estop_active and self.command and not self.served
+                    and self.command["decision_source"] == "LIVE_AI_UPLOAD"):
+                self.command = None
             ack = sample.acknowledgement
             if (ack and self.command and self.served and ack.seq == self.seq
                     and ack.command_id == self.command["command_id"]

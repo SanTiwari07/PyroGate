@@ -21,6 +21,7 @@ export interface Inspection {
   top_conf: number | null
   model_mode?: string | null
   inference_ms?: number | null
+  hardware_mode?: 'LOCAL_VIRTUAL_LAB' | 'WOKWI_SIMULATION'
   detections?: { label: string; conf: number; bbox?: [number, number, number, number] }[]
 }
 
