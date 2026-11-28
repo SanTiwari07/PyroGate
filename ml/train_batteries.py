@@ -24,13 +24,17 @@ def main():
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--patience", type=int, default=8)
     parser.add_argument("--steps", type=int, help="Maximum training steps per epoch for a smoke test.")
+    parser.add_argument("--gradient-limit", type=float, default=10.0, help="Maximum gradient norm. Use 0 for upstream-style unclipped SGD.")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
-    if min(args.epochs, args.batch, args.patience, args.steps or 1) < 1:
+    if min(args.epochs, args.batch, args.patience, args.steps if args.steps is not None else 1) < 1:
         parser.error("epochs, batch, patience, and steps must be positive")
+    if not math.isfinite(args.gradient_limit) or args.gradient_limit < 0:
+        parser.error("Gradient limit must be finite and nonnegative")
+    max_norm = args.gradient_limit or float("inf")
     if not torch.cuda.is_available():
         parser.error("This training configuration requires CUDA")
-    validate(args.dataset)
+    validate(args.dataset, splits=("train", "val"))
     manifest = sha256(args.dataset / "MANIFEST.json")
     args.run.mkdir(parents=True, exist_ok=True)
     latest = args.run / "latest.pth"
@@ -50,11 +54,13 @@ def main():
         parser.error("Batch size exceeds the training data")
     latest_epoch, best_ap, stale = 0, -1.0, 0
     training_plan = {"batch": args.batch, "steps": args.steps, "seed": SEED, "manifest_sha256": manifest}
+    if args.gradient_limit != 10.0:
+        training_plan["gradient_limit"] = args.gradient_limit
     code_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if args.resume:
         checkpoint = torch.load(latest, map_location="cuda", weights_only=True)
         if checkpoint["plan"] != training_plan:
-            parser.error("Resume requires the same dataset, batch size and step limit")
+            parser.error("Resume requires the same dataset, batch size, step limit and gradient limit")
         model.load_state_dict(checkpoint["model"], strict=True)
         optimizer.load_state_dict(checkpoint["optimizer"])
         latest_epoch, best_ap, stale = checkpoint["epoch"], checkpoint["best_ap"], checkpoint["stale"]
@@ -83,11 +89,11 @@ def main():
                 raise RuntimeError(f"Non-finite loss at epoch {epoch + 1}, batch {batch + 1}")
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
-            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 10, error_if_nonfinite=True)
+            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm, error_if_nonfinite=True)
             optimizer.step()
             losses.append(value)
             if batch == 0 or (batch + 1) % 50 == 0:
-                print(f"epoch={epoch + 1} step={batch + 1} loss={value:.4f} grad_norm={float(norm):.4f}", flush=True)
+                print(f"epoch={epoch + 1} step={batch + 1} loss={value:.4f} grad_norm={float(norm):.4f} lr={optimizer.param_groups[0]['lr']:.6f}", flush=True)
 
         metrics = evaluate(args.dataset, "val", native_predictor(model, "cuda"))
         improved = metrics["map50_95"] > best_ap
