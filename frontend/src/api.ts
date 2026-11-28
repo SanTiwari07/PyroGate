@@ -1,0 +1,51 @@
+export type Decision = 'DIVERT_QUARANTINE' | 'ALLOW_RECYCLE' | 'RESCAN_HOLD'
+
+export interface Inspection {
+  event_id: string
+  created_at_utc: string
+  source_mode: 'SAMPLE_PRESET' | 'LIVE_AI_UPLOAD' | 'LIVE_AI_WEBCAM'
+  decision: Decision
+  safety_state: Decision
+  servo_deg: 0 | 90 | 180
+  cmd: 'Q' | 'H' | 'R'
+  reason: string
+  top_class: string | null
+  top_conf: number | null
+}
+
+export interface Metrics {
+  total_scanned: number
+  recycled_count: number
+  quarantined_count: number
+  rescan_hold_count: number
+  test_events: number
+  upload_events: number
+}
+
+export class APIError extends Error {
+  constructor(message: string, readonly connectionFailure = false) { super(message) }
+}
+
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch(path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(2500) })
+  } catch {
+    throw new APIError('Backend connection interrupted. Try again when it reconnects.', true)
+  }
+  if (!response.ok) {
+    const body = await response.json().catch(() => null)
+    throw new APIError(body?.error?.message || 'Backend unavailable. Start or reconnect the local API.', response.status >= 500)
+  }
+  return response.json()
+}
+
+export function validateActuation(event: Inspection) {
+  const mapping = { DIVERT_QUARANTINE: [0, 'Q'], RESCAN_HOLD: [90, 'H'], ALLOW_RECYCLE: [180, 'R'] }
+  const expected = mapping[event?.decision]
+  if (!Array.isArray(expected) || event.safety_state !== event.decision || !event.event_id ||
+      event.servo_deg !== expected[0] || event.cmd !== expected[1] || typeof event.reason !== 'string') {
+    throw new APIError('The API returned an invalid actuator response. The flap remains closed.')
+  }
+  return event
+}

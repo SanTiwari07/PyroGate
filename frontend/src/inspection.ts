@@ -1,0 +1,119 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { APIError, request, validateActuation, type Inspection, type Metrics } from './api'
+
+export const decisions = {
+  DIVERT_QUARANTINE: ['Quarantine', 'quarantine'],
+  ALLOW_RECYCLE: ['Recycle permitted', 'recycle'],
+  RESCAN_HOLD: ['Safe hold', 'hold'],
+}
+const reasons: Record<string, string> = {
+  VERIFIED_CLEAN: 'An allowed recyclable met the confidence threshold.',
+  UNCERTAIN_FAIL_SAFE: 'An uncertain detection requires quarantine.',
+  BLUR_QUALITY_FAIL: 'Frame sharpness is below the threshold. Rescan the object.',
+  MODEL_NOT_READY: 'The detector is unavailable. The chute stays closed.',
+  DETECTOR_FAILURE: 'Detector failure. The chute stays closed.',
+  NO_OBJECT_DETECTED: 'No object was detected.',
+  SUBTHRESHOLD_RECYCLE: 'Confidence is below the recycling threshold.',
+  THERMAL_ANOMALY: 'Thermal input reached the quarantine threshold.',
+}
+export const label = (value?: string | null) => value?.replaceAll('_', ' ') ?? '—'
+export const reason = (code: string) => code.startsWith('HAZARD:')
+  ? 'Battery hazard identified: ' + label(code.split(':')[1]) + '.' : reasons[code] || code
+export const percent = (conf?: number | null) => conf == null ? '—' : (conf * 100).toFixed(1) + '%'
+export const source = (event: Inspection) => event.source_mode === 'SAMPLE_PRESET' ? 'Test fixture' : 'Image upload'
+
+export function useInspection() {
+  const [connection, setConnection] = useState<'checking' | 'online' | 'offline'>('checking')
+  const [model, setModel] = useState<boolean | null>(null)
+  const [event, setEvent] = useState<Inspection | null>(null)
+  const [events, setEvents] = useState<Inspection[]>([])
+  const [metrics, setMetrics] = useState<Metrics | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [historyError, setHistoryError] = useState(false)
+  const version = useRef(0)
+  const snapshot = useRef(0)
+  const inFlight = useRef(false)
+
+  const refresh = useCallback(async () => {
+    const current = ++snapshot.current
+    try {
+      const [recent, totals] = await Promise.all([
+        request<{ items: Inspection[] }>('/api/v1/events?limit=10'), request<Metrics>('/api/v1/metrics'),
+      ])
+      if (current === snapshot.current) {
+        setEvents(recent.items)
+        setMetrics(totals)
+        setHistoryError(false)
+      }
+    } catch {
+      if (current === snapshot.current) setHistoryError(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    let timer: ReturnType<typeof setTimeout>
+    let wasOnline = false
+    async function probe() {
+      try {
+        const health = await request<{ onnx_ready: boolean; db_ready: boolean }>('/livez')
+        if (!health.db_ready) throw new Error('Ledger unavailable')
+        if (active) {
+          setModel(health.onnx_ready)
+          setConnection('online')
+          if (!wasOnline) void refresh()
+          wasOnline = true
+        }
+      } catch {
+        if (active) {
+          wasOnline = false
+          ++version.current
+          setEvent(null)
+          setModel(null)
+          setConnection('offline')
+        }
+      }
+      if (active) timer = setTimeout(probe, 1000)
+    }
+    void probe()
+    return () => { active = false; clearTimeout(timer) }
+  }, [refresh])
+
+  async function inspect(input: string | File) {
+    if (connection !== 'online' || inFlight.current) return
+    inFlight.current = true
+    const current = ++version.current
+    setEvent(null)
+    setError('')
+    setBusy(true)
+    try {
+      let result: Inspection
+      if (typeof input === 'string') {
+        result = await request<Inspection>('/api/v1/scenarios', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario: input }),
+        })
+      } else {
+        const data = new FormData()
+        data.append('image', input)
+        result = await request<Inspection>('/api/v1/inspect', { method: 'POST', body: data })
+      }
+      const decision = validateActuation(result)
+      if (current === version.current) setEvent(decision)
+      void refresh()
+    } catch (failure) {
+      if (current === version.current) {
+        setError(failure instanceof Error ? failure.message : 'Inspection failed. Try again.')
+        if (failure instanceof APIError && failure.connectionFailure) {
+          setConnection('offline')
+          setModel(null)
+        }
+      }
+    } finally {
+      setBusy(false)
+      inFlight.current = false
+    }
+  }
+
+  return { connection, model, event: connection === 'online' ? event : null, events, metrics, busy, error, historyError, inspect }
+}
