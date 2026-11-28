@@ -65,3 +65,13 @@ Fixture recycling, quarantine and hold reverified at 180°, 0° and 90°. The Wo
 A separate trial observed the connected ESP32 reject an expired recycle command at 90°. Wokwi's ordinary Restart control booted the public standalone firmware. Connected boot replacement was covered by backend tests, and the live connected reupload check remained incomplete after a temporary-header collision in the test harness. Native and API tests covered duplicate, stale, expired and malformed command cases.
 
 Initial runs hit temporary tunnel setup failures and a browser Serial Monitor selector mismatch. The final rerun used a working tunnel and verified the recovery sequence above. Circuit lint returned only the existing DevKitC informational note. Wokwi CLI simulation was unexecuted because no CI token was available.
+
+## Connected ESP32 reboot · 2026-11-28
+
+**Passed in browser Wokwi.** The existing HTTPS transport used certificate verification, temporary credentials and the device-only Cloudflare relay. The harness compiled an isolated connected ELF, stopped the simulation and reuploaded the same ELF in the existing project.
+
+1. Boot `226da57d2f9fd2a56b19e3fb5a20b2d7` registered and reported object presence at approximately 10 cm. The ESP32 moved to 180° and acknowledged recycle command `01d037283ba348908896dd59029a5ef6`, sequence `1795872903910`.
+2. After reupload, boot `5571f9e8361ed68429f902f34b165b5f` registered with telemetry sequence 1, command sequence 0, a 90° watchdog-safe hold and an empty command and acknowledgement slot. The previous recycle lease had expired 17 seconds before that report. An authenticated poll with the old boot received HTTP 409. A poll with the new boot received HTTP 200 and `has_new_command: false`.
+3. The ESP32 accepted a fresh hold fixture at 90°. Command `293a0f4fd04545148985c24a02ef2f48` and sequence `1795872923302` matched the acknowledgement. The dashboard showed the matching command ID, accepted acknowledgement and telemetry timestamp from the new boot. Both diagnostic fixture events matched SQLite records and their hash chain verified.
+
+The first attempt also observed a new boot at 90° and confirmed no recycle replay. The ESP32 serial monitor showed an accepted 0° quarantine command after the restart. The browser harness missed the brief 0° telemetry before the lease returned the servo to 90°, so that attempt failed its observation assertion. The rerun used a fresh hold fixture and passed all reboot assertions with exit code 0. The connected build, nine focused backend tests and native controller tests passed. [Reboot evidence](connected-reboot.json)

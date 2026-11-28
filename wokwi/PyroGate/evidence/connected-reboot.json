@@ -1,0 +1,117 @@
+{
+  "source_revision": "f783966e903e5568f164aa75f96a95d31f3c2907",
+  "source_mode": "WOKWI_SIMULATION",
+  "restart_method": "Stop simulation and reupload the connected ELF in the same browser project",
+  "transport": "Wokwi-GUEST and certificate-verified HTTPS through device-only ingress",
+  "browser_exit_code": 0,
+  "initial": {
+    "telemetry": {
+      "device_id": "wokwi-esp32-01",
+      "source_mode": "WOKWI_SIMULATION",
+      "boot_id": "226da57d2f9fd2a56b19e3fb5a20b2d7",
+      "sample_seq": 4,
+      "distance_cm": 10.13793,
+      "servo_deg": 180,
+      "safety_state": "ALLOW_RECYCLE",
+      "estop_active": false,
+      "watchdog_ok": true,
+      "last_cmd_seq": 1795872903910,
+      "acknowledgement": {
+        "command_id": "01d037283ba348908896dd59029a5ef6",
+        "seq": 1795872903910,
+        "result": "ACCEPTED"
+      }
+    },
+    "command": {
+      "device_id": "wokwi-esp32-01",
+      "boot_id": "226da57d2f9fd2a56b19e3fb5a20b2d7",
+      "command_id": "01d037283ba348908896dd59029a5ef6",
+      "seq": 1795872903910,
+      "cmd": "R",
+      "safety_state": "ALLOW_RECYCLE",
+      "servo_deg": 180,
+      "reason": "VERIFIED_CLEAN",
+      "ttl_ms": 2000,
+      "issued_at_utc": "2026-11-28T13:35:03.914Z",
+      "expires_at_utc": "2026-11-28T13:35:05.914Z",
+      "decision_source": "SAMPLE_PRESET",
+      "event_id": "79ee6151-e381-4ac0-b8e2-5053840e9a13",
+      "delivery": "delivered"
+    },
+    "acknowledgement": {
+      "command_id": "01d037283ba348908896dd59029a5ef6",
+      "seq": 1795872903910,
+      "result": "ACCEPTED",
+      "received_at_utc": "2026-11-28T13:35:04.854Z"
+    }
+  },
+  "recovery": {
+    "last_telemetry_at_utc": "2026-11-28T13:35:22.976Z",
+    "telemetry": {
+      "device_id": "wokwi-esp32-01",
+      "source_mode": "WOKWI_SIMULATION",
+      "boot_id": "5571f9e8361ed68429f902f34b165b5f",
+      "sample_seq": 1,
+      "distance_cm": 10.13793,
+      "servo_deg": 90,
+      "safety_state": "COMM_FAULT_SAFE",
+      "estop_active": false,
+      "watchdog_ok": false,
+      "last_cmd_seq": 0,
+      "acknowledgement": null
+    },
+    "command": null,
+    "acknowledgement": null
+  },
+  "poll_after_reboot": {
+    "retired_boot_http_status": 409,
+    "new_boot_http_status": 200,
+    "new_boot_has_new_command": false
+  },
+  "after_fresh_fixture": {
+    "fresh_command": {
+      "device_id": "wokwi-esp32-01",
+      "boot_id": "5571f9e8361ed68429f902f34b165b5f",
+      "command_id": "293a0f4fd04545148985c24a02ef2f48",
+      "seq": 1795872923302,
+      "cmd": "H",
+      "safety_state": "RESCAN_HOLD",
+      "servo_deg": 90,
+      "reason": "BLUR_QUALITY_FAIL",
+      "ttl_ms": 2000,
+      "issued_at_utc": "2026-11-28T13:35:23.307Z",
+      "expires_at_utc": "2026-11-28T13:35:25.307Z",
+      "decision_source": "SAMPLE_PRESET",
+      "event_id": "41b911df-8024-4c71-8c56-592e21cc579a",
+      "delivery": "delivered"
+    },
+    "fresh_ack": {
+      "command_id": "293a0f4fd04545148985c24a02ef2f48",
+      "seq": 1795872923302,
+      "result": "ACCEPTED",
+      "received_at_utc": "2026-11-28T13:35:24.054Z"
+    },
+    "fresh_telemetry": {
+      "device_id": "wokwi-esp32-01",
+      "source_mode": "WOKWI_SIMULATION",
+      "boot_id": "5571f9e8361ed68429f902f34b165b5f",
+      "sample_seq": 2,
+      "distance_cm": 10.15517,
+      "servo_deg": 90,
+      "safety_state": "RESCAN_HOLD",
+      "estop_active": false,
+      "watchdog_ok": true,
+      "last_cmd_seq": 1795872923302,
+      "acknowledgement": {
+        "command_id": "293a0f4fd04545148985c24a02ef2f48",
+        "seq": 1795872923302,
+        "result": "ACCEPTED"
+      }
+    },
+    "dashboard_telemetry_utc": "2026-11-28T13:35:24.054Z"
+  },
+  "sqlite": {
+    "matching_events": 2,
+    "valid_hash_chain": true
+  }
+}
