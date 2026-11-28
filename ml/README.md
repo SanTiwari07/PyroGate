@@ -53,6 +53,8 @@ The evaluator defaults to validation. The internal holdout uses the graph and ma
 
 The local experimental graph needs the existing export dependencies and an authorized model artifact. Published source does not include the data or weights. Set `PYROGATE_MODEL_DIR` to the local graph and metadata directory before running the launcher. Diagnostic fixtures and the offline lab work without a model.
 
+For a release candidate, reproduce only from an authorized source pool with documented image and annotation grants. The historical commands above identify the baseline workflow. Use the reviewed importer and a new versioned manifest for a successor. A checkpoint from an unresolved training lineage carries those unresolved obligations into a fine-tune. Prepare a fresh external reservation before training or inspecting successor predictions. [Intake](DATA_ACQUISITION.md#release-intake-handoff--2026-11-28) · [Distribution review](SEVEN_CLASS_DATA_READINESS.md#5-release-qualification-follow-up--2026-11-28)
+
 ## Experimental training
 
 Run from the repository root in the pinned Windows environment above.

@@ -81,3 +81,9 @@ Run 2 exited with code 0 after eight epochs and early stopping. Epoch 3 was sele
 | Run 2 epoch 8 | 84.01% | 1/20 | 3/15 | 11/54 | 9/51 | 61.16% / 41.92% |
 
 The selected checkpoint increased powerbank recall from 20.00% to 26.67% with 50.00% precision and detected one vape with 33.33% precision. Pouch recall was 96.57%, cylindrical 64.47%, paper/cardboard 38.71%, metal can 75.93% and bottle 71.79%. Compared with Run 1 epoch 45, it traded some cylindrical, pouch and paper recall for the powerbank improvement. Its 16.67% validation can quarantine rate exceeded the 15% target. Validation error panels showed oversized vape boxes over hands and background, overlapping low-confidence boxes around powerbank cables, a reflective cylindrical item labeled pouch, and small paper details missed in a larger scene. These are illustrative observations from validation. Synthetic training mixes and source-specific backgrounds constrain conclusions about real mixed scenes.
+
+## Release follow-up · 2026-11-28
+
+Run 1's 48 registered files and Run 2's registered checkpoints, plan and training log matched their SHA-256 records. The selected Run 2 epoch 3 checkpoint, ONNX graph, training manifest and holdout annotations matched the frozen registration. A full ONNX graph check passed. No holdout inference was rerun. [Run 1](evidence/seven-class-run1.json) · [Run 2](evidence/seven-class-run2.json) · [Freeze](evidence/seven-class-test-registration.json)
+
+Run 3 was deferred. The bounded source review admitted zero new photos and established zero new independent specimens. Training again on the existing pool would repeat the minority-coverage limitations in Run 2. A successor experiment needs reviewed acquisition and a reserved independent final cohort. Use validation for checkpoint selection at the recorded operating threshold. [Acquisition handoff](DATA_ACQUISITION.md#release-intake-handoff--2026-11-28)

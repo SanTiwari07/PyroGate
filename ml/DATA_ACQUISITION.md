@@ -1,6 +1,6 @@
 # Seven-class acquisition handoff
 
-The five missing classes are still gated for training. Keep supported battery-only coverage and external evaluation read-only. The existing [Roboflow acquisition audit](../planning/DATASET.md#7-v02-acquisition-audit--2026-11-28) records the two versioned COCO download commands. No authorized API key is present in this workspace. Set the key in a local PowerShell session with `$env:ROBOFLOW_API_KEY = Read-Host -MaskInput 'Roboflow API key'`, run only after confirming workspace download access, then clear it with `Remove-Item Env:ROBOFLOW_API_KEY`. Save the exports outside Git.
+Release-qualified additions are still needed for the seven-class pool. Preserve the historical evaluation reservations. The authorized COCO export commands and required source records are in [Required inputs for the next intake](#required-inputs-for-the-next-intake).
 
 | Class | Verified source evidence | Required intake |
 | --- | --- | --- |
@@ -90,3 +90,12 @@ try {
 ```
 
 After writing reviewed `source.json` and COCO files, run the [intake validation command](#preparing-the-next-pool) with `--profile seven` for full canonical labels or `--profile battery` for verified two-class sources. Pass the frozen E2 reservations plus any new test reservations. Review the composition and capture blocks before producing the grouped split.
+
+### Release intake handoff · 2026-11-28
+
+No Roboflow key or authorized exports were available. Both versioned catalogs display CC BY 4.0. The published descriptions of the additional e-waste candidates checked during this pass lack dedicated vape and powerbank classes. No source was admitted. [Battery and Vape v1](https://universe.roboflow.com/david-workspace/battery-and-vape/dataset/1) · [Electronic Waste v5](https://universe.roboflow.com/electronic-waste/electronic-waste-dataset/dataset/5) · [Custom Bangladeshi E-Waste](https://data.mendeley.com/datasets/77383kmdnw/1) · [MMEWaste](https://zenodo.org/records/17239217)
+
+1. Have a team member with download access use the COCO commands above and retain the original files and export version. Request the original photographer and image URL or archive path, the original-image and annotation grants, model redistribution terms, and the mapping from exported images to parent originals, physical items and capture sessions. Hold any unresolved records for review.
+2. Build the training intake around new vape and powerbank products, capture sessions, views and scales. Aim for 150–300 useful real photos per weak hazard class and for paper/cardboard, plus broader cylindrical views and roughly 100 real mixed photographs where feasible. Record unique specimens and sessions alongside image counts. Review all boxes and negative labels. Use only existing licensed research photography for genuine battery scenes when available and label team-collected inert prop scenes separately.
+3. Collect a separate final cohort before predictions, including material-confirmed PET with evidence tied to each physical item. Aim for at least 50 independent specimens per weak hazard class where practical. Reserve the cohort and the historical holdout against training and validation. Keep camera bursts and all views sharing a physical item or capture session together. [Evaluation intake and freeze protocol](INDEPENDENT_EVALUATION.md#fresh-external-cohort--release-protocol)
+4. Run the existing importer into a new versioned directory. Screen exact hashes and perceptual near-duplicates against every preserved reservation, then review source aliases, re-encodes and crops. Record parent IDs for any new synthetic derivatives and use training parents only. [Source provenance and PET disposition](SEVEN_CLASS_DATA_READINESS.md#5-release-qualification-follow-up--2026-11-28)
