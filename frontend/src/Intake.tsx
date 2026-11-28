@@ -33,13 +33,13 @@ export function InspectionImage({ file, event }: { file: File | null; event?: In
   </div>
 }
 
-export function GetStarted({ model }: { model: ModelStatus | null }) {
+export function GetStarted({ model }: { model: ModelStatus | null | undefined }) {
   return <section className="page-body">
     <div className="page-heading"><h1>Choose how to inspect</h1></div>
     <div className="choice-grid">
       <Link href="/inspect/upload" className="choice"><ImageUp size={26}/><h2>Upload an image</h2>
         <p>Use the experimental detector to check a photo for visible hazards.</p>
-        <span>{model?.onnx_ready ? 'Local detector ready · ' + model.model_version : model ? 'Local detector unavailable' : 'Checking local detector'}</span><ArrowRight size={19}/></Link>
+        <span>{model?.onnx_ready ? 'Local detector ready · ' + model.model_version : model ? 'Local detector unavailable' : model === null ? 'Backend disconnected' : 'Checking local detector'}</span><ArrowRight size={19}/></Link>
       <Link href="/inspect/scenario" className="choice"><FlaskConical size={26}/><h2>Run a test scenario</h2>
         <p>Try a preset battery, clean bottle, or blurry image.</p>
         <span>Diagnostic fixtures</span><ArrowRight size={19}/></Link>

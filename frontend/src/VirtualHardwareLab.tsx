@@ -90,6 +90,10 @@ export function VirtualHardwareLab({ bootId, onOpen, onClose, onMissing, onBusyC
         onOpen(next.boot_id)
       }
     } catch (failure) {
+      if (failure instanceof APIError && failure.status === 409 && bootId && failure.message.includes('Open a current')) {
+        setSnapshot(null)
+        onMissing(bootId)
+      }
       setError(failure instanceof Error ? failure.message : 'Virtual controller unavailable.')
     } finally {
       sending.current = false

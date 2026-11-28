@@ -42,11 +42,12 @@ export function Sorting({ detail, mode, onMode, token, onToken, boot, busy, erro
       </select></label>
       <p role="status">{mode === 'virtual' ? 'Virtual Hardware Lab (local simulation)' : ready ? 'Connected ESP32 Simulation ready'
         : mode === 'automatic' ? 'Automatic uses the Virtual Hardware Lab when Connected Wokwi is unavailable.'
-          : boot ? 'End the local lab session before using Connected Wokwi.'
-            : controllerReady ? 'Enter the local operator token to use the connected ESP32.'
-              : telemetry && inspection.cmd === 'R' && (telemetry.distance_cm ?? 400) >= 15
-                ? 'Set the Wokwi sensor below 15 cm before issuing a recycling command.'
-                : 'Waiting for fresh Wokwi telemetry and a ready controller.'}</p>
+          : status?.connection === 'unavailable' ? 'Connected Wokwi is unavailable. Configure device and operator tokens on the backend.'
+            : boot ? 'End the local lab session before using Connected Wokwi.'
+              : controllerReady ? 'Enter the local operator token to use the connected ESP32.'
+                : telemetry && inspection.cmd === 'R' && (telemetry.distance_cm ?? 400) >= 15
+                  ? 'Set the Wokwi sensor below 15 cm before issuing a recycling command.'
+                  : 'Waiting for fresh Wokwi telemetry and a ready controller.'}</p>
       {mode !== 'virtual' && <details open={mode === 'connected'}><summary>Connected Wokwi setup</summary>
         <label>Operator token<input type="password" autoComplete="off" maxLength={128} value={token} onChange={event => onToken(event.target.value)}/></label>
         <Link className="text-link" href="/technology/hardware">Open hardware setup</Link>

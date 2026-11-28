@@ -67,6 +67,8 @@ test('handles a missing model, invalid payload, and narrow layouts', async ({ pa
   await input.setInputFiles({ name: 'invalid.png', mimeType: 'image/png', buffer: Buffer.from('invalid') })
   await page.getByRole('button', { name: 'Inspect image' }).click()
   await expect(page.getByRole('alert')).toContainText('Use a valid single')
+  await input.setInputFiles({ name: 'sharp.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') })
+  await expect(page.getByRole('alert')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   expect((await request.post('/api/v1/scenarios', { data: { scenario: 'unknown' } })).status()).toBe(422)
 })

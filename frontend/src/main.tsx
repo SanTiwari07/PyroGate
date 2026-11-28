@@ -1,7 +1,7 @@
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowUpRight, Shield, WifiOff } from 'lucide-react'
-import { request, validateActuation, type Execution, type Inspection, type ModelStatus } from './api'
+import { APIError, request, validateActuation, type Execution, type Inspection, type ModelStatus } from './api'
 import { GetStarted, Intake } from './Intake'
 import { Analysis, DecisionPage, Progress, Report, eventRoute, useInspectionDetail } from './InspectionPages'
 import { History } from './History'
@@ -137,6 +137,9 @@ function App() {
         ? { ...previous, executions } : previous)
       if (lab) setVirtualBoot(lab.controller_boot_id)
     } catch (failure) {
+      if (failure instanceof APIError && failure.status === 409 && boot && failure.message.includes('Open a current')) {
+        setVirtualBoot(null)
+      }
       setSortError({ id, message: failure instanceof Error ? failure.message : 'The command outcome is unconfirmed.' })
     } finally { sortPending.current = false; setSortingBusy(false) }
   }
@@ -159,9 +162,10 @@ function App() {
     </div></header>
     <main id="main" tabIndex={-1} ref={main} className={landing ? undefined : 'wrap journey'}>
       {!landing && health === null && <div role="alert" className="notice offline"><WifiOff size={17}/> Local backend disconnected. Controller readings may be unavailable.</div>}
-      {landing ? <Landing/> : path === '/get-started' ? <GetStarted model={health ?? null}/>
+      {landing ? <Landing/> : path === '/get-started' ? <GetStarted model={health}/>
         : input ? <><Progress active="input"/><Intake key={path} upload={path === '/inspect/upload'} model={health ?? null}
-          online={Boolean(health)} file={file} setFile={setFile} selection={selection} setSelection={setSelection}
+          online={Boolean(health)} file={file} setFile={next => { setFile(next); setInputError('') }}
+          selection={selection} setSelection={next => { setSelection(next); setInputError('') }}
           busy={inputBusy} error={inputError} inspect={value => void inspect(value)}/></>
         : result || record ? detail ? <>
           {stage && <Progress active={stage} event={detail.inspection}/>}

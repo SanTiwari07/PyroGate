@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Check, ShieldCheck } from 'lucide-react'
-import { request, validateActuation, type Execution, type Inspection, type InspectionDetail } from './api'
+import { APIError, request, validateActuation, type Execution, type Inspection, type InspectionDetail } from './api'
 import { InspectionImage, scenarios } from './Intake'
 import { decisions, executionStatus, hardwareName, label, percent, reason, source } from './inspection'
 import { Link, Next } from './navigation'
@@ -41,6 +41,7 @@ export function useInspectionDetail(id: string, poll: boolean) {
         }
       } catch (error) {
         if (!stopped) setFailure({ id, message: error instanceof Error ? error.message : 'Inspection is unavailable.' })
+        if (error instanceof APIError && error.status === 404) return
       }
       if (!stopped && poll) timer = setTimeout(read, 400)
     }
