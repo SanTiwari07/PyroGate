@@ -13,3 +13,5 @@ __pycache__/
 /frontend/test-results/
 /wokwi/PyroGate/build/
 /wokwi/PyroGate/sketch/build/
+/wokwi/PyroGate/sketch/connected_secrets.h
+/wokwi/PyroGate/build-connected/

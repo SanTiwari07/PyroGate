@@ -3,6 +3,7 @@
 #include <ESP32Servo.h>
 #include <Wire.h>
 #include "pyrogate_policy.h"
+#include "connected_transport.h"
 
 using namespace pyrogate;
 
@@ -21,6 +22,12 @@ uint32_t releasedSince = 0, lastPing = 0, pingStarted = 0;
 bool stopWasDown = false, awaitingEcho = false;
 bool sensorKnown = false, sensorOK = false, objectPresent = false;
 float distanceCm = 0;
+#ifdef PYROGATE_CONNECTED
+constexpr char OPERATING_MODE[] = "CONNECTED_WOKWI";
+connected::Ack networkAck;
+#else
+constexpr char OPERATING_MODE[] = "STANDALONE";
+#endif
 portMUX_TYPE echoLock = portMUX_INITIALIZER_UNLOCKED;
 volatile uint32_t echoStart = 0, echoWidth = 0;
 volatile bool echoHigh = false, echoComplete = false;
@@ -45,7 +52,7 @@ void IRAM_ATTR onEcho() {
 void emit(const char* event, const char* detail = nullptr) {
   JsonDocument doc;
   doc["event"] = event;
-  doc["mode"] = "STANDALONE";
+  doc["mode"] = OPERATING_MODE;
   doc["state"] = stateName(controller.state);
   doc["servo_deg"] = outputs(controller.state).angle;
   doc["estop"] = controller.state == State::Estop;
@@ -149,9 +156,17 @@ void processSerial(uint32_t now, bool released) {
         reportChange(beforeStopCheck);
         const State prior = controller.state;
         Command cmd{};
-        const char* rejection = discard || !parseCommand(line, length, cmd)
+#ifdef PYROGATE_CONNECTED
+        const bool allowed = !discard && length == 1 && (line[0] == 'X' || line[0] == 'E');
+#else
+        const bool allowed = !discard;
+#endif
+        const char* rejection = !allowed || !parseCommand(line, length, cmd)
           ? controller.reject("INVALID_CMD")
           : controller.apply(cmd, now, released && digitalRead(ESTOP) == HIGH && !stopInterrupt, sensorOK, objectPresent);
+#ifdef PYROGATE_CONNECTED
+        if (!rejection && cmd.code == 'X') controller.networkHeartbeat(now, sensorKnown, sensorOK);
+#endif
         reportChange(prior);
         char code[] = {cmd.code, '\0'};
         if (rejection) emit(rejection);
@@ -168,6 +183,45 @@ void processSerial(uint32_t now, bool released) {
     else line[length++] = ch;
   }
 }
+
+#ifdef PYROGATE_CONNECTED
+void processNetwork() {
+  if (!connected::snapshotQueue || !connected::deliveryQueue) return;
+  connected::Delivery delivery;
+  if (xQueueReceive(connected::deliveryQueue, &delivery, 0) == pdTRUE) {
+    const uint32_t now = millis();
+    const State beforeStopCheck = controller.state;
+    controller.update(now, stopInterrupt || digitalRead(ESTOP) == LOW, sensorKnown, sensorOK, objectPresent);
+    reportChange(beforeStopCheck);
+    const State prior = controller.state;
+    const uint32_t elapsed = now - delivery.started;
+    const char* rejection = nullptr;
+    if (delivery.malformed) {
+      rejection = controller.reject("INVALID_CMD");
+    } else if (delivery.fresh && delivery.command.sequence) {
+      // Bound response transit and queue wait before handing the lease to the controller.
+      const uint32_t age = delivery.command.ageMs;
+      delivery.command.ageMs = age >= COMMAND_TTL_MS || elapsed >= COMMAND_TTL_MS
+        ? COMMAND_TTL_MS : age + elapsed;
+      rejection = controller.applyConnected(delivery.command, delivery.angle, delivery.requested,
+                                            now, sensorOK, objectPresent);
+    } else if (delivery.fresh && elapsed < WATCHDOG_MS && now - delivery.received < connected::POLL_MS) {
+      controller.networkHeartbeat(now, sensorKnown, sensorOK);
+    }
+    reportChange(prior);
+    if (delivery.id[0]) {
+      memcpy(networkAck.id, delivery.id, sizeof(networkAck.id));
+      networkAck.sequence = delivery.command.sequence;
+      networkAck.result = rejection ? rejection : "ACCEPTED";
+      emit(rejection ? rejection : "COMMAND_ACCEPTED", delivery.id);
+    } else if (rejection) {
+      emit(rejection);
+    }
+  }
+  const connected::Snapshot snapshot{controller.state, controller.lastSequence, sensorOK, distanceCm, networkAck};
+  xQueueOverwrite(connected::snapshotQueue, &snapshot);
+}
+#endif
 
 void setup() {
   Serial.setTxBufferSize(1024);
@@ -193,6 +247,10 @@ void setup() {
   Wire.setTimeOut(6);
   oledReady = display.begin(SSD1306_SWITCHCAPVCC, 0x3c, false, false);
   emit("BOOT");
+#ifdef PYROGATE_CONNECTED
+  controller.networkHeartbeat(millis());
+  connected::begin();
+#endif
 }
 
 void loop() {
@@ -211,6 +269,9 @@ void loop() {
   controller.update(now, false, sensorKnown, sensorOK, objectPresent);
   reportChange(preSensor);
   processSerial(now, !down && now - releasedSince >= 30);
+#ifdef PYROGATE_CONNECTED
+  processNetwork();
+#endif
 
   const bool beep = alarmActive && now % 500 < 160;
   if (beep != buzzerOn) {
@@ -226,7 +287,11 @@ void loop() {
     display.setTextColor(SSD1306_WHITE);
     display.setTextSize(1);
     display.setCursor(0, 0);
+#ifdef PYROGATE_CONNECTED
+    display.println("PYROGATE / WOKWI LINK");
+#else
     display.println("PYROGATE / STANDALONE");
+#endif
     display.println(stateName(controller.state));
     display.printf("Flap: %u deg\n", outputs(controller.state).angle);
     if (sensorOK) display.printf("Distance: %.1f cm\n", distanceCm);

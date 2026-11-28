@@ -51,4 +51,36 @@ int main() {
   assert(bounded.state == State::Recycle);
   bounded.update(2399, false, true, true, true);
   assert(bounded.state == State::Hold);
+
+  Controller connected;
+  connected.networkHeartbeat(100);
+  assert(connected.applyConnected(Command{'R', 1}, 180, State::Recycle, 200, true, false));
+  assert(connected.applyConnected(Command{'R', 1}, 90, State::Recycle, 200, true, true));
+  assert(connected.applyConnected(Command{'X', 1}, 90, State::Idle, 200, true, true));
+  assert(connected.lastSequence == 0);
+  assert(connected.applyConnected(Command{'R', 1, 2000}, 180, State::Recycle, 200, true, true));
+  assert(!connected.applyConnected(Command{'R', 2, 500}, 180, State::Recycle, 200, true, true));
+  connected.networkHeartbeat(1000);
+  connected.update(1699, false, true, true, true);
+  assert(connected.state == State::Recycle);
+  connected.update(1700, false, true, true, true);
+  assert(connected.state == State::Hold);
+  assert(connected.applyConnected(Command{'R', 1}, 180, State::Recycle, 1700, true, true));
+  assert(connected.applyConnected(Command{'R', 2}, 180, State::Recycle, 1700, true, true));
+  connected.update(3499, false, true, true, true);
+  assert(connected.state == State::Hold);
+  connected.update(3500, false, true, true, true);
+  assert(connected.state == State::CommFault);
+  connected.networkHeartbeat(3600);
+  assert(connected.state == State::Idle);
+  connected.update(3700, true, true, true, true);
+  connected.networkHeartbeat(3800);
+  assert(connected.applyConnected(Command{'R', 3}, 180, State::Recycle, 3800, true, true));
+  assert(connected.state == State::Estop);
+  assert(!connected.apply(Command{'X'}, 3900, true, true, true));
+  assert(connected.state == State::Idle);
+  assert(!connected.applyConnected(Command{'Q', 3}, 0, State::Quarantine, 4000, true, true));
+  assert(connected.state == State::Quarantine);
+  assert(!connected.applyConnected(Command{'H', 4}, 90, State::Hold, 4100, true, true));
+  assert(connected.state == State::Hold);
 }

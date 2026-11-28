@@ -1,0 +1,7 @@
+#pragma once
+
+constexpr char PYROGATE_BACKEND_URL[] = "https://YOUR-DEVICE-INGRESS-HOST";
+constexpr char PYROGATE_DEVICE_TOKEN[] = "YOUR-EPHEMERAL-DEVICE-TOKEN";
+constexpr char PYROGATE_ROOT_CA[] = R"PEM(
+PASTE THE ISSUER'S ROOT CA PEM HERE
+)PEM";

@@ -41,7 +41,7 @@ inline Outputs outputs(State state) {
 
 struct Command {
   char code;
-  uint32_t sequence = 0;
+  uint64_t sequence = 0;
   uint32_t ageMs = 0;
   uint32_t ttlMs = COMMAND_TTL_MS;
 };
@@ -49,9 +49,15 @@ struct Command {
 class Controller {
 public:
   State state = State::Idle;
-  uint32_t lastSequence = 0;
+  uint64_t lastSequence = 0;
 
   void begin(uint32_t now) { lastComm = now; }
+
+  void networkHeartbeat(uint32_t now, bool sensorKnown = false, bool sensorOK = false) {
+    lastComm = now;
+    linkActive = true;
+    if (state == State::CommFault) state = sensorKnown && !sensorOK ? State::SensorFault : State::Idle;
+  }
 
   void update(uint32_t now, bool estop, bool sensorKnown, bool sensorOK, bool objectPresent) {
     if (estop) state = State::Estop;
@@ -66,7 +72,7 @@ public:
     } else if (state == State::SensorFault) {
       state = State::Idle;
     } else if (state == State::Recycle || state == State::Quarantine) {
-      if (!objectPresent || now - lastActuation >= WATCHDOG_MS) state = State::Hold;
+      if (!objectPresent || now - lastActuation >= actuationDwell) state = State::Hold;
     }
   }
 
@@ -104,14 +110,31 @@ public:
       } else {
         state = code == 'Q' ? State::Quarantine : State::Recycle;
         lastActuation = now;
+        actuationDwell = WATCHDOG_MS;
       }
     }
     return nullptr;
   }
 
+  const char* applyConnected(Command command, uint8_t angle, State requested, uint32_t now,
+                             bool sensorOK, bool objectPresent) {
+    const State expected = command.code == 'Q' ? State::Quarantine :
+                           command.code == 'R' ? State::Recycle : State::Hold;
+    if ((command.code != 'Q' && command.code != 'R' && command.code != 'H') ||
+        command.sequence == 0 || requested != expected || angle != outputs(expected).angle ||
+        command.ttlMs == 0 || command.ttlMs > COMMAND_TTL_MS) {
+      return reject("INVALID_CMD");
+    }
+    if (command.ageMs >= command.ttlMs) return reject("EXPIRED_CMD");
+    const char* error = apply(command, now, false, sensorOK, objectPresent);
+    if (!error) actuationDwell = command.ttlMs - command.ageMs;
+    return error;
+  }
+
 private:
   uint32_t lastComm = 0;
   uint32_t lastActuation = 0;
+  uint32_t actuationDwell = WATCHDOG_MS;
   bool linkActive = false;
 };
 }
