@@ -60,15 +60,6 @@ export interface Execution {
 
 export interface InspectionDetail { inspection: Inspection; executions: Execution[] }
 
-export interface Metrics {
-  total_scanned: number
-  recycled_count: number
-  quarantined_count: number
-  rescan_hold_count: number
-  test_events: number
-  upload_events: number
-}
-
 export class APIError extends Error {
   constructor(message: string, readonly connectionFailure = false, readonly status?: number) { super(message) }
 }

@@ -1,6 +1,3 @@
-import { CircuitBoard } from 'lucide-react'
-import type { Inspection } from './api'
-
 export function chuteRoute(angle: number) {
   const tone = angle === 0 ? 'quarantine' : angle === 180 ? 'recycle' : 'hold'
   const route = { quarantine: 'Quarantine', hold: 'Safe hold', recycle: 'Recycling' }[tone]
@@ -32,17 +29,4 @@ export function ChuteSchematic({ angle, objectId, virtual = false }: { angle: nu
         <text x="331" y="279" textAnchor="middle" className="outlet-r">RECYCLING</text>
       </svg>
     </div>
-}
-
-export function DigitalTwin({ event, offline }: { event: Inspection | null; offline: boolean }) {
-  const angle = event?.servo_deg ?? 90
-  const { tone, route } = chuteRoute(angle)
-  return <section className="panel twin" aria-labelledby="twin-title">
-    <div className="panel-head"><div><span className="eyebrow"><CircuitBoard size={15} /> Actuator view</span>
-      <h2 id="twin-title">Chute Digital Twin</h2></div><span className="pill neutral">Simulation</span></div>
-    <ChuteSchematic angle={angle} objectId={event?.top_class ? event.event_id : undefined}/>
-    <div className="twin-readout"><span className={'pill ' + tone}><i/>{route}</span>
-      <div><span className="eyebrow">Servo angle</span><strong className="mono">{angle}°</strong></div></div>
-    <p className="muted">{offline ? 'Connection lost. Flap closed at 90°.' : 'The flap and route follow the backend decision.'}</p>
-  </section>
 }
