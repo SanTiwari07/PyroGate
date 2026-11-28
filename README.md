@@ -16,25 +16,13 @@ The operator console supports labeled test scenarios and image uploads. FastAPI 
 
 ## Run locally on Windows
 
-Use Python 3.12, Node.js 22 or newer, npm, and PowerShell. Install once from the repository root:
+Use Python 3.12, Node.js 22 or newer, npm, and PowerShell. From the repository root, run:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
-npm.cmd --prefix frontend ci
+.\start.ps1
 ```
 
-Start the API in one terminal:
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
-```
-
-Start the frontend in another:
-
-```powershell
-npm.cmd --prefix frontend run dev
-```
+The launcher creates or reuses `.venv`, installs dependencies, and starts FastAPI and Vite. Press Ctrl+C to stop both servers. Startup logs are in `.tools/startup/`. Wokwi launches independently using the simulation guide below.
 
 Open the [operator console](http://127.0.0.1:5173) or [FastAPI docs](http://127.0.0.1:8000/docs). Vite proxies API requests to port 8000. For a production-bundle smoke test, run `npm.cmd --prefix frontend run build` then `npm.cmd --prefix frontend run preview`. Optional database and Vite settings are in [the environment example](.env.example).
 

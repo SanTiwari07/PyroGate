@@ -12,11 +12,10 @@
 
 ## Run and resume
 
-Run from the repository root after the [README setup](../README.md). Use separate terminals for the servers.
+Run from the repository root with Python, Node.js, and npm installed. See the [README](../README.md).
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
-npm.cmd --prefix frontend run dev
+.\start.ps1
 ```
 
 ```powershell
