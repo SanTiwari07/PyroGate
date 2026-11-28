@@ -2,7 +2,7 @@
 
 ## 1. Shared Firmware Core Strategy
 
-The standalone project lives in `wokwi/PyroGate/`. Its header-only `sketch/pyrogate_policy.h` contains the platform-independent controller, command validation, state-to-output mapping, E-stop latch, and watchdog. `sketch/sketch.ino` adapts it to ESP32 GPIO, ultrasonic interrupts, servo PWM, buzzer, OLED, and Serial Monitor. The same controller can support a future physical HAL. Wi-Fi transport remains a later milestone.
+The project lives in `wokwi/PyroGate/`. Its header-only `sketch/pyrogate_policy.h` contains the platform-independent controller, command validation, state-to-output mapping, E-stop latch, and watchdog. `sketch/sketch.ino` adapts it to ESP32 GPIO, ultrasonic interrupts, servo PWM, buzzer, OLED, and Serial Monitor. The opt-in connected build adds `sketch/connected_transport.h` as a separate FreeRTOS task. The same controller can support a future physical HAL.
 
 ---
 
@@ -14,7 +14,7 @@ The standalone project lives in `wokwi/PyroGate/`. Its header-only `sketch/pyrog
 | `UltrasonicDriver` | Non-blocking periodic HC-SR04 ping every `120 ms` with interrupt-driven echo capture and a `25000 us` timeout. |
 | `ActuatorHAL` | Maps `SafetyState` to physical/virtual outputs (Servo angle, Red/Green/Yellow LEDs, Buzzer tone pattern, SSD1306 OLED). |
 | `SerialTransport` | Reads newline-delimited 1-byte (`Q`/`R`/`H`/`E`/`X`/`P`) or JSON commands at `115200` baud; emits structured JSON event telemetry. |
-| `WifiSyncTransport` (ESP32) | Connects to `Wokwi-GUEST` (or configurable SSID via build flags), polls `/api/v1/device/command` every `500 ms` when enabled, posts `/api/v1/device/telemetry` on state change or every `2000 ms`. |
+| `connected_transport.h` (ESP32) | Connects to `Wokwi-GUEST` and syncs time. Uses the configured root CA for TLS, aims for 500 ms polls and 1000 ms telemetry, and sends on state or acknowledgement changes. It hands parsed messages to the control loop through a bounded queue. |
 
 ---
 
@@ -41,7 +41,7 @@ The standalone project lives in `wokwi/PyroGate/`. Its header-only `sketch/pyrog
   - `servo.write(90)`
   - `LED_YELLOW = HIGH`, `LED_RED = LOW`, `LED_GREEN = LOW`, `BUZZER = OFF`
   - Emits `{"event":"WATCHDOG_TIMEOUT","state":"COMM_FAULT_SAFE","servo_deg":90}` once per transition (not spamming serial every loop!).
-- **Standalone Mode Distinction:** If the user explicitly toggles Standalone Demo Mode (no backend URL reachable at boot after 3 retries), firmware marks `commMode = STANDALONE`, logs `STANDALONE_FALLBACK`, and allows local HC-SR04 + Serial + E-Stop testing while still enforcing a `2500 ms` hold-return after active diversion pulses (or explicit command reset).
+- **Operating mode:** The standalone build retains its serial controls and 2.5-second diversion dwell. The connected build never switches modes on a link failure. It accepts only fixture routes over HTTPS and accepts E-stop (`E`) and reset (`X`) locally. The connected controller checks command, route, angle, boot ID, sequence and lease, including request transit and queue time. A routing pulse ends at the earlier of lease expiry or object loss. Empty authenticated polls refresh the communication watchdog and can return a communication fault to safe idle.
 - **Emergency Stop (`btn_estop`):** Debounced `30 ms` active-LOW check on `GPIO 33` (and hardware interrupt flag so even brief presses are latched immediately!). Requires button release + `'X'` command (or 3-second hold-to-reset option disabled during automated test so explicit reset is verifiable).
 - **Recovery (Scenario 8):** Exiting `COMM_FAULT_SAFE` requires receiving a valid non-expired `'P'`/`'H'`/`'Q'`/`'R'` command; exiting `EMERGENCY_STOP` requires `btn_estop == HIGH` AND valid `'X'` reset command.
 

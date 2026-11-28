@@ -2,6 +2,11 @@
 
 All significant planning, requirement, architectural, and compliance updates are recorded chronologically below.
 
+## V0.3 hardware development · 2026-11-28
+
+- Added an authenticated fixture broker, device-only ingress, connected ESP32 build, and console telemetry panel under ADR-014.
+- Verified both firmware builds, standalone routes, and connected-mode fail-closed behavior. Wokwi's public gateway failure blocked the live command and telemetry loop.
+
 ## V0.2 development · 2026-11-28
 
 - Compiled the relocated standalone ESP32 sketch and verified the controller test and Wokwi lint.

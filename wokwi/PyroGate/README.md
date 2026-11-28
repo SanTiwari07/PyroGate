@@ -48,6 +48,50 @@ g++ -std=c++17 -Wall -Wextra -Werror wokwi/PyroGate/tests/policy_test.cpp -o .to
 .\.tools\pyrogate-policy-test.exe
 ```
 
+## Connected Wokwi development
+
+Connected mode uses outbound HTTPS from `Wokwi-GUEST` to a device-only relay. The separate **Connected Wokwi** dashboard panel shows reports from the simulated firmware. The existing public project remains the standalone circuit. The connected run uses a locally compiled ELF loaded for the current browser session.
+
+1. In PowerShell 7 at the repository root, generate temporary tokens and start the application. Before running the foreground launcher, copy the values from the two process-scoped variables into a temporary local note. Use the operator token in the local dashboard and the device token in the firmware configuration.
+
+   ```powershell
+   $env:PYROGATE_DEVICE_TOKEN = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+   $env:PYROGATE_OPERATOR_TOKEN = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+   Remove-Item Env:PYROGATE_MODEL_DIR -ErrorAction SilentlyContinue
+   .\start.ps1
+   ```
+
+2. In a second PowerShell at the repository root, start the relay. If the launcher used a custom backend port, set `PYROGATE_API_PORT` in this shell to match it.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m uvicorn app.device_ingress:app --app-dir backend --host 127.0.0.1 --port 8874 --no-access-log
+   ```
+
+3. Start a temporary HTTPS tunnel in a third PowerShell. Point the tunnel at the relay port, 8874. Cloudflare Quick Tunnel is free for development and requires no account or domain. Use its assigned HTTPS URL; it changes when restarted. [Quick Tunnel instructions](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+
+   ```powershell
+   cloudflared tunnel --url http://127.0.0.1:8874
+   ```
+
+4. Copy `connected_secrets.example.h` to `sketch/connected_secrets.h`. Set the assigned HTTPS URL without a trailing slash, the temporary device token, and the PEM of the root CA that validates the hostname's current TLS certificate chain. The observed Quick Tunnel chain used Google Trust Services WE1 under GTS Root R4. Obtain the root from the issuer and confirm the served chain. Keep the header and both build artifacts local. [Google Trust Services roots](https://pki.goog/repository/)
+
+   ```powershell
+   Copy-Item .\wokwi\PyroGate\connected_secrets.example.h .\wokwi\PyroGate\sketch\connected_secrets.h
+   # Edit the ignored connected_secrets.h before building.
+   .\wokwi\PyroGate\build.ps1 -Connected
+   ```
+
+5. Open the standalone project link above, focus the code editor, press **F1**, and select **Upload Firmware and Start Simulation…**. Select `build-connected/sketch.ino.elf`. Leave the project unsaved. If using a fresh ESP32 project, first paste the repository's `diagram.json` into its diagram editor. To restart the connected firmware, stop the simulation and repeat the ELF upload.
+6. Wait for **Connected** in the dashboard. Set the virtual ultrasonic distance to 10 cm, then confirm it appears under **Reported distance**. Enter the operator token and send **Clean PET bottle**, **Lithium-ion cell**, then **Blurry frame** one at a time. Observe the simulated servo and the matching acknowledgement and reported output of 180°, 0° and 90°. Each route has a two-second lease from issuance. Recycle also requires currently valid object presence. Allow each result to arrive before sending the next fixture.
+7. Press the virtual E-stop, then try the clean fixture and check for a rejection at 90°. Release the button and send `X` in Serial Monitor to reset. Stop the relay to verify the controller watchdog and disconnected indicator. Restart it and check that any route requires a fresh fixture. Stop the tunnel and launcher when done, and use fresh tokens for the next run.
+
+### Connectivity and verification limits
+
+- The free Wokwi public gateway supports outgoing HTTPS and monitors traffic. It cannot reach the host's localhost. The paid private browser gateway permits local connectivity. Wokwi for VS Code documents a bundled private gateway and RFC2217 for its licensed extension. Browser Web Serial is independent of the public simulator. MQTT would still require a reachable, authenticated broker and is unnecessary for the poll-based contract. [ESP32 networking](https://docs.wokwi.com/guides/esp32-wifi) · [Wokwi pricing](https://wokwi.com/pricing) · [VS Code configuration](https://docs.wokwi.com/vscode/project-config)
+- Use only ephemeral simulator tokens and inert fixtures. The reported servo angle is the firmware output. The circuit has no independent angle feedback.
+- Wokwi CLI simulation requires a `WOKWI_CLI_TOKEN` from the CI dashboard and uses plan-based simulation minutes. Circuit lint works without a token. [CLI usage](https://docs.wokwi.com/wokwi-ci/cli-usage) · [CI limits](https://docs.wokwi.com/wokwi-ci/getting-started)
+- The connected browser run booted, held at 90° on timeout, and exercised E-stop and local reset. Wokwi reported `Connection to IoT Gateway wss://netwi.wokwi.com/ failed` before a device handshake reached the relay. [Connected run evidence](evidence/connected-verification.md)
+
 ## CLI verification
 
 From `wokwi/PyroGate` with [Wokwi CLI](https://docs.wokwi.com/wokwi-ci/cli-usage) installed, run:

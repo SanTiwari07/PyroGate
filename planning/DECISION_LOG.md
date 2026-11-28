@@ -4,6 +4,20 @@ All major architectural choices and resolutions of contradictions found in `Pyro
 
 ---
 
+## ADR-014 · Connected Wokwi development profile
+
+**Date** 2026-11-28 · **Status** Accepted for development. Live verification is blocked in the test environment.
+
+Use outbound, certificate-verified HTTPS over `Wokwi-GUEST`, as selected in ADR-005. For local development, a temporary public HTTPS URL points to a loopback relay that exposes only device polling and telemetry. The operator dashboard, fixture submission, image uploads, ledger and status stay on loopback. A separate operator credential queues named fixtures through the same deterministic safety gate used by the console.
+
+Use one opt-in connected firmware build and one preconfigured simulator identity. The broker assigns a 2-second lease and binds each command to the current device boot. Acknowledgements refer to the command ID and sequence. Restarts clear the in-memory slot. The controller owns GPIO and processing of E-stop, sensor, lease, and 2.5-second watchdog independently of the networking task.
+
+This profile supersedes ADR-005's automatic mode switch after failed boot attempts. Link loss in the connected build leads to hold, with local E-stop and explicit reset still available. The separate standalone build retains the trusted Serial Monitor controls. HTTP polling provides the existing command and telemetry semantics without an MQTT broker. Browser Web Serial remains outside this pathway.
+
+[API profile](API_SPECIFICATION.md#7-connected-wokwi-development-profile) · [Runbook](../wokwi/PyroGate/README.md#connected-wokwi-development)
+
+---
+
 ## `ADR-001`: Authoritative Submission Deadline & Timezone Correction
 - **Date:** 2026-11-28 | **Status:** `PROPOSED` (Pending Devpost Portal Timer Check `OQ-001`)
 - **Context / Problem:** `PyroGate.pdf` (pp. 1, 3) states `"Dec 20, 2026 at 9:00 PM PST (23:59 UTC)"`. Mathematically, `9:00 PM PST (UTC-8)` is `05:00 UTC` on **Dec 21** (`10:30 AM IST`), whereas `23:59 UTC` on Dec 20 is `3:59 PM PST` (`05:29 AM IST` Dec 21) — a 5-hour discrepancy. Indexed Devpost search (`SRC-001`) reports `December 20, 2026, at 9:00 PM PST`.

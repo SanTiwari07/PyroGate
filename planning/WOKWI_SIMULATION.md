@@ -67,6 +67,8 @@ The existing `wokwi/PyroGate/` project contains the browser circuit, `sketch/ske
 
 ## 5. Backend Integration Strategy & Public Gateway Verification
 
+The [ADR-014 development profile](DECISION_LOG.md#adr-014--connected-wokwi-development-profile) implements this pathway through an authenticated relay to the local application. The separate standalone build remains available. See the [connected runbook](../wokwi/PyroGate/README.md#connected-wokwi-development) for current behavior, credential setup, and the observed gateway failure.
+
 ### Why Web Serial Cannot Bridge to Wokwi Browser
 Browser Web Serial (`navigator.serial`) accesses host OS USB/COM serial ports. Wokwi runs simulated ESP32 firmware in WebAssembly inside `wokwi.com`, completely isolated from `navigator.serial`.
 

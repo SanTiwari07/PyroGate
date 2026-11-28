@@ -1,8 +1,8 @@
 # Project Progress Dashboard — PyroGate
 
 **Last Updated:** 2026-11-28  
-**Current Phase:** Local detector development
-**Current Milestone:** `V0.2 — Real AI detection`
+**Current Phase:** Connected hardware development
+**Current Milestone:** `V0.3 hardware branch` · Live Wokwi verification blocked at the public gateway. [Evidence](../wokwi/PyroGate/evidence/connected-verification.md)
 
 ---
 
@@ -13,11 +13,11 @@
 | **Planning Knowledge Base** | `COMPLETED (42/42)` | 100% | All 42 Markdown documents authored and cross-audited in `planning/`. |
 | **Hackathon Compliance & Registration** | `PENDING VERIFICATION` | 20% | Public listings audited; logged-in Devpost Rules/Prizes/Judging tabs pending (`OQ-001..003`). |
 | **AI/ML & Dataset** | `EXPERIMENTAL ONNX VERIFIED` | — | Frozen E2 reached 89.24% on historical test and 0% on 42 external terminal-view cylinders. Prerelease remains gated. New source acquisition and seven-class coverage remain open. |
-| **Backend & Safety FSM** | `V0.1 VERIFIED` | — | Validated single-frame gate and durable event ledger. Streaming and device endpoints pending. |
-| **Frontend & Digital Twin** | `V0.1 VERIFIED` | — | Console, uploads, fixture routing, history, and safe disconnect tested in Edge. |
-| **Wokwi ESP32 Simulation** | `V0.1 BROWSER VERIFIED` | — | ESP32 compiled, circuit linted, eight standalone scenarios exercised. Public project accessible. CLI needs a token. |
+| **Backend & Safety FSM** | `DEVICE BROKER TESTED` | — | Authenticated fixture delivery, telemetry, and status tested. Streaming stays deferred. |
+| **Frontend & Digital Twin** | `CONSOLE TESTED` | — | Edge regressions passed. Connected panel showed disconnected during the actual gateway outage and rendered injected reports in browser tests. |
+| **Wokwi ESP32 Simulation** | `STANDALONE VERIFIED` | — | Both builds compile. Connected firmware boot, watchdog, and E-stop verified in Wokwi. The public gateway blocked command and telemetry exchange. CLI needs a token. |
 | **Physical Hardware Rig (P1)** | `NOT STARTED` | 0% | Optional inert benchtop rig (`TASK-012`). |
-| **Testing & Benchmarks** | `V0.1 TESTED` | — | 31 backend tests, 5 browser tests, and a server restart persistence check passed. |
+| **Testing & Benchmarks** | `HARDWARE REGRESSION TESTED` | — | 43 backend tests, eight browser tests, frontend build, native controller checks, ESP32 builds, and circuit lint passed. |
 | **Cloud Deployment** | `NOT STARTED` | 0% | Vercel + HF Spaces/Deployxa strategy defined (`TASK-017`). |
 | **Demo Video & Submission** | `NOT STARTED` | 0% | Script & checklist ready (`DEMO.md`, `SUBMISSION_CHECKLIST.md`). |
 

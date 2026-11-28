@@ -1,5 +1,13 @@
 # PyroGate prototype checkpoint
 
+## V0.3 hardware development
+
+**Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.3-hardware` · **Base** `bda9850` (V0.2)
+
+- Implemented the authenticated fixture command broker, device-only HTTPS ingress, opt-in ESP32 Wi-Fi transport, and separate Connected Wokwi telemetry panel. [Runbook](../wokwi/PyroGate/README.md#connected-wokwi-development)
+- Passed 43 backend tests, eight browser tests across fixture and frozen E2 configurations, the frontend build, both ESP32 builds, native C++ controller tests, and Wokwi circuit lint. Reverified standalone serial routes and connected-mode watchdog, E-stop and explicit reset in Wokwi.
+- **Live integration remains blocked.** Both PyroGate and Wokwi's reference sketch reported a failure opening the public `wss://netwi.wokwi.com/` gateway. The verified HTTPS relay received no ESP32 telemetry and the console showed disconnected. The CLI run also requires a Wokwi CI token. [Test evidence and resumption](../wokwi/PyroGate/evidence/connected-verification.md)
+
 ## V0.2 development
 
 **Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.2` · **Base** `264169f` (`v0.1.0`).

@@ -42,6 +42,8 @@
 
 ## 4. API Security, Secrets, Dependencies & Privacy
 
+The ADR-014 simulator profile uses distinct temporary device and operator tokens. The public HTTPS ingress forwards only authenticated device polling and telemetry requests to the local app. Fixture selection and access to inspection records stay local. The controller checks the command lease, sequence, sensor and E-stop without waiting for network I/O. Use ephemeral tokens exclusively for the isolated simulation. [Connected API profile](API_SPECIFICATION.md#7-connected-wokwi-development-profile)
+
 - **Secrets Management:** Zero secrets in Git; `.env` gitignored; `DEVICE_DEMO_TOKEN` (optional scoped header for manual test command route) and `CORS_ALLOWED_ORIGINS` injected via environment variables.
 - **Rate Limiting:** `30 req/min` on `/api/v1/inspect` and `120 req/min` on device routes to prevent CPU exhaustion on free-tier hosting.
 - **Dependency Hygiene:** Pin exact versions in `requirements.txt` and `package-lock.json`; run `pip-audit` / `npm audit` before release (`TASK-026`).

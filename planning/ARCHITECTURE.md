@@ -95,6 +95,8 @@ stateDiagram-v2
 
 ## 4. Request Lifecycle & Wokwi Synchronization Sequence
 
+In the ADR-014 development profile, connected routing starts with the authenticated local operator's named fixture. Only device polling and telemetry pass through the HTTPS relay. Ordinary fixture runs and uploads reach the Digital Twin through their existing inspection response. See the [connected API profile](API_SPECIFICATION.md#7-connected-wokwi-development-profile).
+
 ```mermaid
 sequenceDiagram
     participant User as Judge / Operator Browser

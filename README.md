@@ -8,6 +8,8 @@ The operator console supports labeled test scenarios and image uploads. FastAPI 
 
 [Launch Interactive Wokwi Simulation](https://wokwi.com/projects/481904698586963969) · Open the shared project and press **Start the simulation**. The ESP32 circuit runs independently of the dashboard.
 
+The V0.3 hardware development branch adds an opt-in [Connected Wokwi workflow](wokwi/PyroGate/README.md#connected-wokwi-development) for deterministic fixtures and simulator telemetry. The [connected run evidence](wokwi/PyroGate/evidence/connected-verification.md) records the public gateway failure that blocked live command delivery.
+
 | Path | Contents |
 | --- | --- |
 | `backend/` | FastAPI, OpenCV quality check, detector interface, deterministic policy, SQLite ledger, and pytest |

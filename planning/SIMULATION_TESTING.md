@@ -26,8 +26,8 @@
 | `STC-009` | Sensor Range Validation | State `IDLE` | Set `ultrasonic` distance = `1 cm` (below 2 cm min) or `450 cm` | Firmware flags invalid read without unsafe `ALLOW_RECYCLE` | `—` | `UNTESTED` | `—` |
 | `STC-010` | Duplicate Sequence Reject | `last_seq = 10` | Send `Q` with `seq = 10` | Rejected as `STALE_SEQ`; no double actuation | `—` | `UNTESTED` | `—` |
 | `STC-011` | OLED Readout Accuracy | Simulation running | Transition `IDLE` → `Q` → `E` | OLED buffer updates State, Angle (`90d`/`0d`), Distance, and Mode | `—` | `UNTESTED` | `—` |
-| `STC-012` | `Wokwi-GUEST` HTTPS Sync PoC | Backend deployed | Boot ESP32 on `wokwi.com`, queue `Q` via `/api/v1/inspect` | ESP32 polls `GET /device/command`, actuates `0°`, posts `/telemetry` (`WOKWI_SIMULATION`) | `—` | `UNTESTED` | `—` |
-| `STC-013` | Offline Gateway Fallback | Invalid/unreachable API URL | Boot ESP32 without reachable backend | After 3 retries switches cleanly to `STANDALONE` mode; Serial/E-Stop still pass | `—` | `UNTESTED` | `—` |
+| `STC-012` | `Wokwi-GUEST` HTTPS sync | Device-only relay accessible over HTTPS | Boot connected ELF and queue the hazard fixture through the local operator route | ESP32 polls command, actuates `0°`, posts telemetry and acknowledgement | Gateway WebSocket failed before telemetry | `BLOCKED` | [Connected run](../wokwi/PyroGate/evidence/connected-verification.md) |
+| `STC-013` | Offline connected startup | Public gateway unreachable | Boot connected ELF, trigger E-stop, release and send Serial `X` | Output holds at `90°`. E-stop remains local, and reset re-arms watchdog | Boot timeout, E-stop, reset, and second timeout observed at `90°` | `BROWSER VERIFIED` | [Connected run](../wokwi/PyroGate/evidence/connected-verification.md) |
 | `STC-014` | Optional Physical Benchtop (P1) | Physical ESP32/Uno connected | Present inert bottle then dummy 18650 prop | Physical servo rotates `180°` then `0°`; unplug USB triggers UI Digital Twin fallback | `—` | `UNTESTED` | `—` |
 
 ---

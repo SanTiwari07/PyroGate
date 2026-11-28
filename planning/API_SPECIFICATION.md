@@ -178,7 +178,7 @@
 - `GET /livez` reuses the health payload and returns 200 when the API and ledger are accessible, including while `onnx_ready=false`. The canonical `GET /healthz` returns 503 until the ledger and model are ready.
 - `POST /api/v1/scenarios` accepts `{"scenario":"clean"}`. Supported IDs are `clean`, `hazard`, `uncertain`, `blur`, `empty`, `mixed`, and `low_confidence`. The response uses the inspection event shape with `source_mode="SAMPLE_PRESET"`, a `scenario` field, and no fixture bounding boxes.
 - `POST /api/v1/inspect` handles still uploads. Decoded sharp inputs that reach an unavailable detector return a logged `MODEL_NOT_READY` / 90° hold. `SAMPLE_PRESET` is served through the scenario endpoint. Stream and webcam modes return a structured 422 until temporal voting is implemented.
-- Both inspection responses include `safety_state`, `top_class`, and `top_conf`. `command_seq` is null while the device broker is deferred. History returns the same event records.
+- Both inspection responses include `safety_state`, `top_class`, and `top_conf`. `command_seq` is null for ordinary inspection events. History returns the same event records.
 - Metrics expose `total_scanned`, `quarantined_count`, `recycled_count`, `rescan_hold_count`, `test_events`, and `upload_events`. All counts come from the local ledger. Purity, modeled savings, and latency percentiles remain deferred.
 - The local profile exposes API-001 through API-004 plus the two local additions above. Review, exports, device endpoints, and deployment rate limits are deferred.
 
@@ -186,4 +186,17 @@
 
 - Set PYROGATE_MODEL_DIR to a directory containing the verified ONNX graph and versioned metadata. The local API loads it once at startup after checking its hash, class order and tensor contract. The service stays up on model-load failure and model readiness returns 503.
 - Health and liveness report model_mode and supported_classes. Still-image inspection events add model_mode and inference_ms. Inference time includes preprocessing, model execution and postprocessing, and is null when the detector did not return a valid result. Upload boxes use normalized [x1, y1, x2, y2] in the EXIF-oriented image coordinate system.
+
+## 7. Connected Wokwi development profile
+
+ADR-014 applies these constraints to API-008 through API-010. Configure distinct `PYROGATE_DEVICE_TOKEN` and `PYROGATE_OPERATOR_TOKEN` of at least 32 bytes to enable the broker. Use a single API process. Device identity is fixed to `wokwi-esp32-01`.
+
+| Method and path | Contract |
+| --- | --- |
+| `GET /api/v1/device/command` | Requires `X-Device-Token`, `device_id`, and the registered 32-character lowercase hex `boot_id`. Optional `last_seq` defaults to 0. A fresh command adds `command_id` (32 lowercase hex characters), `safety_state`, `issued_at_utc`, `expires_at_utc`, `decision_source: "SAMPLE_PRESET"`, and the ledger `event_id` to API-008. With no fresh command, returns only `device_id`, `boot_id`, and `has_new_command: false`. A command is served once, with a 2-second lease. |
+| `POST /api/v1/device/telemetry` | Requires `X-Device-Token`. Add `boot_id`, increasing integer `sample_seq` beginning at 1, and optional `acknowledgement: {command_id, seq, result}` to API-009. A reboot registers a new boot ID and clears the old command. Duplicate or out-of-order telemetry returns 409. Missing sensor data is `null`. The servo value is the firmware's reported output, with no independent position sensor. |
+| `POST /api/v1/device/command` | Local operator route requiring `X-Operator-Token` and `{"device_id":"wokwi-esp32-01","scenario":"clean"}`. Uses the named fixture and safety gate, records the event, and returns the usual fixture response with the assigned `command_seq`. Requires recent device telemetry. The test profile accepts named fixtures, and E-stop recovery is local. |
+| `GET /api/v1/device/status` | Local dashboard route. Returns `connection`, `device_id`, `source_mode`, `last_heartbeat_at_utc`, `last_telemetry_at_utc`, and nullable `command`, `telemetry`, and `acknowledgement`. An accepted poll or report updates the heartbeat. Five seconds without telemetry or a heartbeat makes the device disconnected. |
+
+The public relay allowlist contains only GET command and POST telemetry. It bounds request and response sizes and upstream concurrency. Alert timestamps are received time unless otherwise indicated. Commands and acknowledgements are volatile. The inspection ledger persists only the decision with its assigned sequence. If delivery times out, issue a fresh fixture after reconnecting. Fixture submission on `/api/v1/scenarios` and real uploads remain independent of device delivery.
 - The experimental model can quarantine a hazard or uncertain result and holds when the model is unavailable or returns no qualifying detection. A battery-only upload cannot authorize recycling. Named fixtures remain separately labeled and retain their deterministic routes.
