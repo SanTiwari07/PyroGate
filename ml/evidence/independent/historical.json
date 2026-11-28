@@ -1,0 +1,160 @@
+{
+  "boxes": 344,
+  "class_recall_ci95_specimen_bootstrap": {
+    "li_ion_cell": [
+      0.13333333333333333,
+      0.9333333333333333
+    ],
+    "pouch_battery": [
+      0.910044735746983,
+      1.0
+    ]
+  },
+  "cohort": "historical_recybat24",
+  "confidence": 0.55,
+  "confusion_labels": [
+    "li_ion_cell",
+    "pouch_battery",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      38,
+      11,
+      26
+    ],
+    [
+      0,
+      258,
+      11
+    ],
+    [
+      0,
+      45,
+      0
+    ]
+  ],
+  "cpu_threads": 2,
+  "documented_groups": 13,
+  "environments": [
+    "RecyBat24 controlled capture"
+  ],
+  "false_negatives": 37,
+  "false_positives": 45,
+  "frame_policy_projection": {
+    "blur_hold_frames": 0,
+    "images": 329,
+    "policy_hold_frames": 3,
+    "policy_quarantine_frames": 326,
+    "primary_detection_frames": 320
+  },
+  "hazard_localization_precision": 0.8721590909090909,
+  "hazard_localization_recall": 0.8924418604651163,
+  "images": 329,
+  "iou": 0.5,
+  "latency_p50_ms": 20.62809997005388,
+  "latency_p95_ms": 23.44557999167591,
+  "map50": 0.765030864420517,
+  "map50_95": 0.4160363081057374,
+  "model_bytes": 3728479,
+  "model_sha256": "bf988d7fb3974c7bb2ca7a13dc064b26bf9696255f8083d5445743e8c2b04853",
+  "model_version": "pyrogate-battery-alpha-e8-bf988d7f",
+  "per_class": {
+    "li_ion_cell": {
+      "fn": 37,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.5066666666666667,
+      "tp": 38
+    },
+    "pouch_battery": {
+      "fn": 11,
+      "fp": 56,
+      "precision": 0.821656050955414,
+      "recall": 0.9591078066914498,
+      "tp": 258
+    }
+  },
+  "recall_ci95_specimen_bootstrap": [
+    0.7645348837209303,
+    0.9747934271201516
+  ],
+  "specimen_tp_and_total": {
+    "cyl-19": [
+      11,
+      30
+    ],
+    "cyl-22": [
+      14,
+      15
+    ],
+    "cyl-26": [
+      10,
+      15
+    ],
+    "cyl-3": [
+      14,
+      15
+    ],
+    "po-17": [
+      30,
+      30
+    ],
+    "po-20": [
+      30,
+      30
+    ],
+    "po-22": [
+      30,
+      30
+    ],
+    "po-23": [
+      24,
+      30
+    ],
+    "po-32": [
+      29,
+      29
+    ],
+    "po-39": [
+      30,
+      30
+    ],
+    "po-50": [
+      26,
+      30
+    ],
+    "po-54": [
+      29,
+      30
+    ],
+    "po-59": [
+      30,
+      30
+    ]
+  },
+  "split": "test",
+  "strata_tp_and_total": {
+    "occlusion:unknown": [
+      307,
+      344
+    ],
+    "scene:unknown": [
+      307,
+      344
+    ],
+    "size:large": [
+      111,
+      120
+    ],
+    "size:medium": [
+      186,
+      209
+    ],
+    "size:small": [
+      10,
+      15
+    ]
+  },
+  "supported_specimen_groups": 13
+}

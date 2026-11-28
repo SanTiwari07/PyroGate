@@ -92,7 +92,8 @@ def report(cohort, root, split, model, rows, freeze):
     metrics = evaluate(root, split, predict, threshold=CONFIDENCE, observe=observe, load_bgr=read_bgr)
     if cohort == "mixed_waste_unlabeled":
         # Trigger counts are observable. Missing full annotations prevent a false-positive rate.
-        metrics.update(false_positives=None, false_negatives=None, per_class=None, confusion_matrix=None)
+        metrics.update(false_positives=None, false_negatives=None, per_class=None, confusion_matrix=None,
+                       hazard_localization_precision=None)
     return {
         **metrics, "cohort": cohort, "supported_specimen_groups": sum(v[1] > 0 for v in groups.values()),
         "documented_groups": len(groups), "environments": sorted({r["environment"] for r in rows.values()}),

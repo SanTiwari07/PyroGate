@@ -1,0 +1,265 @@
+{
+  "boxes": 42,
+  "class_recall_ci95_specimen_bootstrap": {
+    "li_ion_cell": [
+      0.0,
+      0.0
+    ],
+    "pouch_battery": null
+  },
+  "cohort": "cerbea_terminal",
+  "confidence": 0.55,
+  "confusion_labels": [
+    "li_ion_cell",
+    "pouch_battery",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      42
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      173,
+      0
+    ]
+  ],
+  "cpu_threads": 2,
+  "documented_groups": 42,
+  "environments": [
+    "CERBEA terminal bench"
+  ],
+  "false_negatives": 42,
+  "false_positives": 173,
+  "frame_policy_projection": {
+    "blur_hold_frames": 0,
+    "images": 42,
+    "policy_hold_frames": 0,
+    "policy_quarantine_frames": 42,
+    "primary_detection_frames": 42
+  },
+  "hazard_localization_precision": 0.0,
+  "hazard_localization_recall": 0.0,
+  "images": 42,
+  "iou": 0.5,
+  "latency_p50_ms": 20.237600023392588,
+  "latency_p95_ms": 23.57372003607452,
+  "map50": 0.0,
+  "map50_95": 0.0,
+  "model_bytes": 3728479,
+  "model_sha256": "bf988d7fb3974c7bb2ca7a13dc064b26bf9696255f8083d5445743e8c2b04853",
+  "model_version": "pyrogate-battery-alpha-e8-bf988d7f",
+  "per_class": {
+    "li_ion_cell": {
+      "fn": 42,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "pouch_battery": {
+      "fn": 0,
+      "fp": 173,
+      "precision": 0.0,
+      "recall": null,
+      "tp": 0
+    }
+  },
+  "recall_ci95_specimen_bootstrap": [
+    0.0,
+    0.0
+  ],
+  "specimen_tp_and_total": {
+    "100000001": [
+      0,
+      1
+    ],
+    "100000009": [
+      0,
+      1
+    ],
+    "100000012": [
+      0,
+      1
+    ],
+    "100000015": [
+      0,
+      1
+    ],
+    "100000025": [
+      0,
+      1
+    ],
+    "100000028": [
+      0,
+      1
+    ],
+    "100000035": [
+      0,
+      1
+    ],
+    "10000005": [
+      0,
+      1
+    ],
+    "10000010": [
+      0,
+      1
+    ],
+    "10000022": [
+      0,
+      1
+    ],
+    "10000025": [
+      0,
+      1
+    ],
+    "10000028": [
+      0,
+      1
+    ],
+    "20000020": [
+      0,
+      1
+    ],
+    "30000015": [
+      0,
+      1
+    ],
+    "30000019": [
+      0,
+      1
+    ],
+    "30000021": [
+      0,
+      1
+    ],
+    "40000009": [
+      0,
+      1
+    ],
+    "40000011": [
+      0,
+      1
+    ],
+    "50000018": [
+      0,
+      1
+    ],
+    "60000004": [
+      0,
+      1
+    ],
+    "60000014": [
+      0,
+      1
+    ],
+    "60000031": [
+      0,
+      1
+    ],
+    "60000033": [
+      0,
+      1
+    ],
+    "60000034": [
+      0,
+      1
+    ],
+    "70000018": [
+      0,
+      1
+    ],
+    "70000020": [
+      0,
+      1
+    ],
+    "70000030": [
+      0,
+      1
+    ],
+    "70000031": [
+      0,
+      1
+    ],
+    "80000012": [
+      0,
+      1
+    ],
+    "80000013": [
+      0,
+      1
+    ],
+    "80000014": [
+      0,
+      1
+    ],
+    "80000023": [
+      0,
+      1
+    ],
+    "80000027": [
+      0,
+      1
+    ],
+    "80000028": [
+      0,
+      1
+    ],
+    "80000033": [
+      0,
+      1
+    ],
+    "90000007": [
+      0,
+      1
+    ],
+    "90000008": [
+      0,
+      1
+    ],
+    "90000009": [
+      0,
+      1
+    ],
+    "90000010": [
+      0,
+      1
+    ],
+    "90000012": [
+      0,
+      1
+    ],
+    "90000015": [
+      0,
+      1
+    ],
+    "90000036": [
+      0,
+      1
+    ]
+  },
+  "split": "test",
+  "strata_tp_and_total": {
+    "occlusion:none_visible": [
+      0,
+      42
+    ],
+    "scene:single": [
+      0,
+      42
+    ],
+    "size:large": [
+      0,
+      42
+    ]
+  },
+  "supported_specimen_groups": 42
+}

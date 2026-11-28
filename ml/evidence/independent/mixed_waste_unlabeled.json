@@ -1,0 +1,51 @@
+{
+  "boxes": 0,
+  "class_recall_ci95_specimen_bootstrap": {
+    "li_ion_cell": null,
+    "pouch_battery": null
+  },
+  "cohort": "mixed_waste_unlabeled",
+  "confidence": 0.55,
+  "confusion_labels": [
+    "li_ion_cell",
+    "pouch_battery",
+    "background"
+  ],
+  "confusion_matrix": null,
+  "cpu_threads": 2,
+  "documented_groups": 1,
+  "environments": [
+    "FORTH RECLAIM conveyor"
+  ],
+  "false_negatives": null,
+  "false_positives": null,
+  "frame_policy_projection": {
+    "blur_hold_frames": 19,
+    "images": 20,
+    "policy_hold_frames": 19,
+    "policy_quarantine_frames": 1,
+    "primary_detection_frames": 20
+  },
+  "hazard_localization_precision": null,
+  "hazard_localization_recall": null,
+  "images": 20,
+  "iou": 0.5,
+  "latency_p50_ms": 23.509499995270744,
+  "latency_p95_ms": 26.861644978635013,
+  "map50": null,
+  "map50_95": null,
+  "model_bytes": 3728479,
+  "model_sha256": "bf988d7fb3974c7bb2ca7a13dc064b26bf9696255f8083d5445743e8c2b04853",
+  "model_version": "pyrogate-battery-alpha-e8-bf988d7f",
+  "per_class": null,
+  "recall_ci95_specimen_bootstrap": null,
+  "specimen_tp_and_total": {
+    "conveyor_unresolved_session": [
+      0,
+      0
+    ]
+  },
+  "split": "test",
+  "strata_tp_and_total": {},
+  "supported_specimen_groups": 0
+}

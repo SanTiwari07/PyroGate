@@ -26,6 +26,12 @@
 - Controlled diagnostics identified excessive gradient clipping as a training bottleneck. Data, preprocessing, and deterministic evaluation checks passed. E1 recovered its checkpoint and reached 96% localization recall on its own 24 training images.
 - E2 trained for eight epochs from random initialization with unchanged LR and unclipped SGD. At confidence 0.55 and IoU 0.50, the verified ONNX export reached 96.66% recall on the 13-specimen validation split, up from E0's 0.30% validation recall. It had 11 misses, one false positive, 99.85% mAP50, 61.52% mAP50–95 and 22.83 ms CPU P95. Native and ONNX outputs matched on 12 validation images. FastAPI quarantined real validation uploads from both classes. Historical held-out results remain preserved and the new model remains local and unpublished. [Recovery results](../ml/EXPERIMENT_RESULTS.md)
 
+### Independent model validation
+
+- Froze E2 checkpoint and ONNX SHA-256, preregistered external cohorts, and verified all artifact hashes after inference. E2 reached 89.24% localization recall and 23.45 ms CPU P95 on the original 13-specimen test, with 50.67% cylindrical class recall. The separate CERBEA terminal-view cohort had zero localized batteries across 42 independent cylindrical specimens. RealWaste packaging quarantined on all 20 reviewed negatives. [Protocol and results](../ml/INDEPENDENT_EVALUATION.md)
+- Kept the experimental prerelease unpublished. Added a reviewed-source COCO importer for the seven-class pipeline. Authorized vape/powerbank exports, verified recyclable annotations and groups, and a fresh external pouch cohort remain open. [Acquisition handoff](../ml/DATA_ACQUISITION.md)
+- Regression passed 37 backend tests, seven browser tests, 11 ML tests, and the frontend build. Frozen E2 upload decisions and SQLite records were verified. A truncated graph produced a 90° hold. The launcher and standalone Wokwi link remain available.
+
 ## V0.1 release checkpoint
 
 **Date** 2026-11-28 · **Branch** `codex/pyrogate-v0.1` · **Milestone** V0.1 release baseline verified.

@@ -1,0 +1,82 @@
+{
+  "boxes": 0,
+  "class_recall_ci95_specimen_bootstrap": {
+    "li_ion_cell": null,
+    "pouch_battery": null
+  },
+  "cohort": "realwaste_packaging",
+  "confidence": 0.55,
+  "confusion_labels": [
+    "li_ion_cell",
+    "pouch_battery",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      75,
+      0
+    ]
+  ],
+  "cpu_threads": 2,
+  "documented_groups": 1,
+  "environments": [
+    "RealWaste landfill tabletop"
+  ],
+  "false_negatives": 0,
+  "false_positives": 75,
+  "frame_policy_projection": {
+    "blur_hold_frames": 0,
+    "images": 20,
+    "policy_hold_frames": 0,
+    "policy_quarantine_frames": 20,
+    "primary_detection_frames": 20
+  },
+  "hazard_localization_precision": 0.0,
+  "hazard_localization_recall": null,
+  "images": 20,
+  "iou": 0.5,
+  "latency_p50_ms": 21.968250017380342,
+  "latency_p95_ms": 27.097210014471784,
+  "map50": null,
+  "map50_95": null,
+  "model_bytes": 3728479,
+  "model_sha256": "bf988d7fb3974c7bb2ca7a13dc064b26bf9696255f8083d5445743e8c2b04853",
+  "model_version": "pyrogate-battery-alpha-e8-bf988d7f",
+  "per_class": {
+    "li_ion_cell": {
+      "fn": 0,
+      "fp": 0,
+      "precision": null,
+      "recall": null,
+      "tp": 0
+    },
+    "pouch_battery": {
+      "fn": 0,
+      "fp": 75,
+      "precision": 0.0,
+      "recall": null,
+      "tp": 0
+    }
+  },
+  "recall_ci95_specimen_bootstrap": null,
+  "specimen_tp_and_total": {
+    "realwaste_unresolved_capture_block": [
+      0,
+      0
+    ]
+  },
+  "split": "test",
+  "strata_tp_and_total": {},
+  "supported_specimen_groups": 0
+}

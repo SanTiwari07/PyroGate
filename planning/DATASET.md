@@ -100,6 +100,8 @@ Counts are publisher counts unless described as inspected. Independent specimen 
 | [Kaggle E Waste Image Dataset](https://www.kaggle.com/datasets/akshat103/e-waste-image-dataset) | The JSON metadata returned Apache 2.0 and class folders sourced from public and proprietary collections. No vape/powerbank box inventory or original image grant was established. | Excluded pending original-image permissions and suitable detection labels. |
 | [Vassey et al. e-cigarette project](https://github.com/e-cigarette-marketing-ml/e-cigarette-object-detection) | Academic repository provides label guidelines and points to trained weights. Images came from Instagram and TikTok. No original-image and box export with a reuse grant was established. | Excluded pending an authorized dataset release. |
 
+The [independent acquisition handoff](../ml/DATA_ACQUISITION.md) records newly verified external image sources, the secured export steps, and the seven-class intake format.
+
 To fetch the Roboflow COCO exports after obtaining access, install the Roboflow SDK separately and set ROBOFLOW_API_KEY in that environment. Review the original images, licenses and groups before ingestion.
 
 ```powershell

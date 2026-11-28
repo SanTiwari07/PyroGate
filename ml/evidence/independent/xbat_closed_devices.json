@@ -1,0 +1,162 @@
+{
+  "boxes": 0,
+  "class_recall_ci95_specimen_bootstrap": {
+    "li_ion_cell": null,
+    "pouch_battery": null
+  },
+  "cohort": "xbat_closed_devices",
+  "confidence": 0.55,
+  "confusion_labels": [
+    "li_ion_cell",
+    "pouch_battery",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      190,
+      0
+    ]
+  ],
+  "cpu_threads": 2,
+  "documented_groups": 21,
+  "environments": [
+    "XBAT+ device imaging"
+  ],
+  "false_negatives": 0,
+  "false_positives": 190,
+  "frame_policy_projection": {
+    "blur_hold_frames": 0,
+    "images": 21,
+    "policy_hold_frames": 0,
+    "policy_quarantine_frames": 21,
+    "primary_detection_frames": 21
+  },
+  "hazard_localization_precision": 0.0,
+  "hazard_localization_recall": null,
+  "images": 21,
+  "iou": 0.5,
+  "latency_p50_ms": 21.67300001019612,
+  "latency_p95_ms": 30.13309999369085,
+  "map50": null,
+  "map50_95": null,
+  "model_bytes": 3728479,
+  "model_sha256": "bf988d7fb3974c7bb2ca7a13dc064b26bf9696255f8083d5445743e8c2b04853",
+  "model_version": "pyrogate-battery-alpha-e8-bf988d7f",
+  "per_class": {
+    "li_ion_cell": {
+      "fn": 0,
+      "fp": 0,
+      "precision": null,
+      "recall": null,
+      "tp": 0
+    },
+    "pouch_battery": {
+      "fn": 0,
+      "fp": 190,
+      "precision": 0.0,
+      "recall": null,
+      "tp": 0
+    }
+  },
+  "recall_ci95_specimen_bootstrap": null,
+  "specimen_tp_and_total": {
+    "0062": [
+      0,
+      0
+    ],
+    "0069": [
+      0,
+      0
+    ],
+    "0103": [
+      0,
+      0
+    ],
+    "0108": [
+      0,
+      0
+    ],
+    "0118": [
+      0,
+      0
+    ],
+    "0175": [
+      0,
+      0
+    ],
+    "0200": [
+      0,
+      0
+    ],
+    "0203": [
+      0,
+      0
+    ],
+    "0205": [
+      0,
+      0
+    ],
+    "0211": [
+      0,
+      0
+    ],
+    "0244": [
+      0,
+      0
+    ],
+    "0361": [
+      0,
+      0
+    ],
+    "0408": [
+      0,
+      0
+    ],
+    "0416": [
+      0,
+      0
+    ],
+    "0430": [
+      0,
+      0
+    ],
+    "0435": [
+      0,
+      0
+    ],
+    "0465": [
+      0,
+      0
+    ],
+    "0466": [
+      0,
+      0
+    ],
+    "0480": [
+      0,
+      0
+    ],
+    "0525": [
+      0,
+      0
+    ],
+    "0543": [
+      0,
+      0
+    ]
+  },
+  "split": "test",
+  "strata_tp_and_total": {},
+  "supported_specimen_groups": 0
+}

@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "area_fraction": 0.02722412109375,
+      "best_aligned_cyl_score": 0.45354732871055603,
+      "best_cyl_iou": 0.8823496656395798,
+      "file": "000005_14_2_3_cyl.jpg",
+      "height": 177,
+      "reason": "low_confidence",
+      "specimen": "cyl-14",
+      "strongest_cyl_score": 0.45354732871055603,
+      "width": 63
+    },
+    {
+      "area_fraction": 0.0235546875,
+      "best_aligned_cyl_score": 0.4870235025882721,
+      "best_cyl_iou": 0.6144548592043424,
+      "file": "000021_15_3_1_cyl.jpg",
+      "height": 72,
+      "reason": "low_confidence",
+      "specimen": "cyl-15",
+      "strongest_cyl_score": 0.4870235025882721,
+      "width": 134
+    },
+    {
+      "area_fraction": 0.0416796875,
+      "best_aligned_cyl_score": 0.35848769545555115,
+      "best_cyl_iou": 0.6402542718829022,
+      "file": "000026_15_4_3_cyl.jpg",
+      "height": 176,
+      "reason": "low_confidence",
+      "specimen": "cyl-15",
+      "strongest_cyl_score": 0.35848769545555115,
+      "width": 97
+    },
+    {
+      "area_fraction": 0.020888671875,
+      "best_aligned_cyl_score": 0.5168837308883667,
+      "best_cyl_iou": 0.6460859992162095,
+      "file": "000040_20_4_2_cyl.jpg",
+      "height": 186,
+      "reason": "low_confidence",
+      "specimen": "cyl-20",
+      "strongest_cyl_score": 0.5168837308883667,
+      "width": 46
+    },
+    {
+      "area_fraction": 0.04724609375,
+      "best_aligned_cyl_score": 0.5278199911117554,
+      "best_cyl_iou": 0.8893881634372052,
+      "file": "000042_20_5_1_cyl.jpg",
+      "height": 164,
+      "reason": "low_confidence",
+      "specimen": "cyl-20",
+      "strongest_cyl_score": 0.5278199911117554,
+      "width": 118
+    },
+    {
+      "area_fraction": 0.0373828125,
+      "best_aligned_cyl_score": 0.3793613016605377,
+      "best_cyl_iou": 0.655294497794699,
+      "file": "000045_29_1_1_cyl.jpg",
+      "height": 116,
+      "reason": "low_confidence",
+      "specimen": "cyl-29",
+      "strongest_cyl_score": 0.3793613016605377,
+      "width": 132
+    },
+    {
+      "area_fraction": 0.016884765625,
+      "best_aligned_cyl_score": 0.4830734431743622,
+      "best_cyl_iou": 0.5455887777283959,
+      "file": "000046_29_1_2_cyl.jpg",
+      "height": 52,
+      "reason": "low_confidence",
+      "specimen": "cyl-29",
+      "strongest_cyl_score": 0.4830734431743622,
+      "width": 133
+    },
+    {
+      "area_fraction": 0.030048828125,
+      "best_aligned_cyl_score": 0.27178946137428284,
+      "best_cyl_iou": 0.7690880592447761,
+      "file": "000047_29_1_3_cyl.jpg",
+      "height": 181,
+      "reason": "low_confidence",
+      "specimen": "cyl-29",
+      "strongest_cyl_score": 0.27178946137428284,
+      "width": 68
+    },
+    {
+      "area_fraction": 0.0384033203125,
+      "best_aligned_cyl_score": 0.5451400279998779,
+      "best_cyl_iou": 0.7774281369849868,
+      "file": "000053_29_3_3_cyl.jpg",
+      "height": 121,
+      "reason": "low_confidence",
+      "specimen": "cyl-29",
+      "strongest_cyl_score": 0.5451400279998779,
+      "width": 130
+    },
+    {
+      "area_fraction": 0.018193359375,
+      "best_aligned_cyl_score": 0.2226952314376831,
+      "best_cyl_iou": 0.5339988784328635,
+      "file": "000055_29_4_2_cyl.jpg",
+      "height": 54,
+      "reason": "low_confidence",
+      "specimen": "cyl-29",
+      "strongest_cyl_score": 0.2226952314376831,
+      "width": 138
+    },
+    {
+      "area_fraction": 0.0403076171875,
+      "best_aligned_cyl_score": 0.2966766655445099,
+      "best_cyl_iou": 0.8962859478219797,
+      "file": "000056_29_4_3_cyl.jpg",
+      "height": 127,
+      "reason": "low_confidence",
+      "specimen": "cyl-29",
+      "strongest_cyl_score": 0.2966766655445099,
+      "width": 130
+    }
+  ],
+  "matched_median_area": 0.027509765625,
+  "missed_median_area": 0.030048828125,
+  "misses": 11,
+  "misses_by_specimen": {
+    "cyl-14": 1,
+    "cyl-15": 2,
+    "cyl-20": 2,
+    "cyl-29": 6
+  },
+  "reasons": {
+    "low_confidence": 11
+  }
+}

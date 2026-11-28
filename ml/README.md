@@ -82,3 +82,18 @@ The selected E2 candidate can be exported and checked on validation without usin
 $env:PYROGATE_MODEL_DIR = (Resolve-Path .tools/battery-e2-onnx).Path
 .\start.ps1 -BackendPort 8180 -FrontendPort 5183
 ```
+
+## Independent E2 benchmark
+
+Run from the root with the existing ML environment and pinned YOLOX on PYTHONPATH. The registered cohort manifests are immutable inputs. Use a new output path to reproduce a score.
+
+```powershell
+$mlPython = '.\.venv-ml\Scripts\python.exe'
+$env:PYTHONPATH = (Resolve-Path .tools/yolox).Path
+& $mlPython ml/evaluate_frozen.py .tools/datasets/battery-v1 .tools/battery-e2-onnx .tools/e2-historical-reproduction.json
+& $mlPython ml/evaluate_frozen.py .tools/datasets/battery-v1 .tools/battery-e2-onnx .tools/e2-cerbea-reproduction.json --external .tools/e2-cohorts/cerbea_terminal
+```
+
+The local cohort preparation reads the two CERBEA files in .tools/datasets/14878726, the resized XBAT+ RGB test ZIP in .tools/datasets/18022530, the existing RecyBat24 originals, the 20 numbered FORTH JPEG members in .tools/datasets/10972941, and the 20 fixed RealWaste Cardboard JPEG members in .tools/datasets/realwaste-cardboard. See the preregistration for source identifiers and selection. Full archive downloads can be used to recover those members without the range-based acquisition shortcut. Do not include any of these evaluation images in future training.
+
+[Independent evaluation and release decision](INDEPENDENT_EVALUATION.md) · [Dataset acquisition handoff](DATA_ACQUISITION.md)

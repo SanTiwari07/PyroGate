@@ -1,0 +1,162 @@
+{
+  "boxes": 0,
+  "class_recall_ci95_specimen_bootstrap": {
+    "li_ion_cell": null,
+    "pouch_battery": null
+  },
+  "cohort": "recybat_prismatic",
+  "confidence": 0.55,
+  "confusion_labels": [
+    "li_ion_cell",
+    "pouch_battery",
+    "background"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      16,
+      0
+    ]
+  ],
+  "cpu_threads": 2,
+  "documented_groups": 21,
+  "environments": [
+    "RecyBat24 controlled capture"
+  ],
+  "false_negatives": 0,
+  "false_positives": 19,
+  "frame_policy_projection": {
+    "blur_hold_frames": 0,
+    "images": 21,
+    "policy_hold_frames": 1,
+    "policy_quarantine_frames": 20,
+    "primary_detection_frames": 19
+  },
+  "hazard_localization_precision": 0.0,
+  "hazard_localization_recall": null,
+  "images": 21,
+  "iou": 0.5,
+  "latency_p50_ms": 20.180500054266304,
+  "latency_p95_ms": 20.84020001348108,
+  "map50": null,
+  "map50_95": null,
+  "model_bytes": 3728479,
+  "model_sha256": "bf988d7fb3974c7bb2ca7a13dc064b26bf9696255f8083d5445743e8c2b04853",
+  "model_version": "pyrogate-battery-alpha-e8-bf988d7f",
+  "per_class": {
+    "li_ion_cell": {
+      "fn": 0,
+      "fp": 3,
+      "precision": 0.0,
+      "recall": null,
+      "tp": 0
+    },
+    "pouch_battery": {
+      "fn": 0,
+      "fp": 16,
+      "precision": 0.0,
+      "recall": null,
+      "tp": 0
+    }
+  },
+  "recall_ci95_specimen_bootstrap": null,
+  "specimen_tp_and_total": {
+    "1": [
+      0,
+      0
+    ],
+    "10": [
+      0,
+      0
+    ],
+    "11": [
+      0,
+      0
+    ],
+    "12": [
+      0,
+      0
+    ],
+    "13": [
+      0,
+      0
+    ],
+    "14": [
+      0,
+      0
+    ],
+    "15": [
+      0,
+      0
+    ],
+    "16": [
+      0,
+      0
+    ],
+    "17": [
+      0,
+      0
+    ],
+    "18": [
+      0,
+      0
+    ],
+    "19": [
+      0,
+      0
+    ],
+    "20": [
+      0,
+      0
+    ],
+    "21": [
+      0,
+      0
+    ],
+    "22": [
+      0,
+      0
+    ],
+    "3": [
+      0,
+      0
+    ],
+    "4": [
+      0,
+      0
+    ],
+    "5": [
+      0,
+      0
+    ],
+    "6": [
+      0,
+      0
+    ],
+    "7": [
+      0,
+      0
+    ],
+    "8": [
+      0,
+      0
+    ],
+    "9": [
+      0,
+      0
+    ]
+  },
+  "split": "test",
+  "strata_tp_and_total": {},
+  "supported_specimen_groups": 0
+}

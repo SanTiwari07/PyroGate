@@ -22,3 +22,36 @@
 The four manifests are pinned [by SHA-256](evidence/e2-cohorts.lock.json). The preparation screened exact hashes and conservative dHash plus grayscale similarity against all 2,167 battery-v1 images; no listed cohort had matches under that rule. This screen does not certify broad distribution coverage. The photographs reflect original capture programs according to their publishers. [CERBEA](https://zenodo.org/records/14878726) · [XBAT+](https://zenodo.org/records/18022530) · [RecyBat24](https://zenodo.org/records/15232653) · [FORTH RECLAIM](https://zenodo.org/records/10972941)
 
 The later RealWaste packaging control was fixed before any predictions on that cohort. The public UCI ZIP advertised in the CC BY 4.0 record returned the first 29.9 MB before a request timeout. From 228 fully available cardboard image entries, every 11th entry starting at index 5 was sampled (20 files). Payloads matched their ZIP CRC values. The contact sheet showed packaging with no visible battery, and materials were not reclassified as exact canonical kinds. The publisher did not establish independent specimen IDs, so the control uses one unresolved capture block. These photos supplement the clutter probe and cannot measure the metal-can target. [RealWaste original source, Single, Iranmanesh and Raad](https://doi.org/10.24432/C5SS4G)
+
+## Frozen E2 results and decision
+
+| Cohort | Images / labeled targets | Localization recall | Localization precision | FN / unmatched predictions | CPU P50 / P95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Historical RecyBat24 | 329 / 344 | 89.24% | 87.22% | 37 / 45 | 20.63 / 23.45 ms |
+| Fresh CERBEA cylinders | 42 / 42 | 0% | 0% | 42 / 173 | 20.24 / 23.57 ms |
+| RealWaste packaging negative control | 20 / 0 | — | — | — / 75 | 21.97 / 27.10 ms |
+| XBAT+ device exteriors, unsupported | 21 / 0 | — | — | — / 190 | 21.67 / 30.13 ms |
+| RecyBat24 prismatic, unsupported | 21 / 0 | — | — | — / 19 | 20.18 / 20.84 ms |
+| FORTH mixed scene probe | 20 / unverified | — | — | — | 23.51 / 26.86 ms |
+
+Historical mAP50 / mAP50–95 were **76.50% / 41.60%**. The specimen bootstrap gave aggregate recall **76.45–97.48%** across the 13 specimens. Class-aware cylindrical recall was **50.67%** (38/75, 100% precision; group bootstrap 13.33–93.33%) and pouch recall was **95.91%** (258/269, 82.17% precision; group bootstrap 91.00–100%). Eleven cylindrical boxes matched a pouch prediction in the class-agnostic matrix. Localization by relative size was 10/15 small, 186/209 medium and 111/120 large. Occlusion and mixed positive coverage lack documented strata. [Historical metrics and per-specimen counts](evidence/independent/historical.json)
+
+External terminal-view precision and recall were both **0%**, and both AP metrics were **0%**, including the fixed low AP score floor. A specimen bootstrap of all misses is degenerate; it cannot establish zero population recall outside this narrow capture setup. The source offers an external estimate for visible cylindrical terminals only. Fresh external pouch performance remains unmeasured. E2 quarantined all 42 terminal frames on unmatched predictions. [CERBEA metrics](evidence/independent/cerbea_terminal.json)
+
+All **20/20** packaging controls quarantined and had at least one result at score 0.55. The clutter probe emitted a score-0.55 detection on all 20 images. One quarantined and 19 hit the blur hold, so this unlabeled cohort shows trigger behavior only. Neither cohort establishes a metal-can-specific rate. Real FastAPI runs quarantined all 21 XBAT+ exteriors, quarantined 20 of the 21 prismatic specimens and held one, and quarantined all 20 packaging probes. Real uploads had zero recycle authorizations throughout. [Packaging metrics](evidence/independent/realwaste_packaging.json) · [Clutter probe](evidence/independent/mixed_waste_unlabeled.json) · [XBAT+ metrics](evidence/independent/xbat_closed_devices.json) · [Prismatic metrics](evidence/independent/recybat_prismatic.json)
+
+### Cylindrical validation error analysis
+
+All 11 previously missed validation cylinders had a same-class candidate at IoU ≥0.50 and score 0.223–0.545. Best IoUs were 0.534–0.896. Six misses came from specimen cyl-29. Median missed-box area was 3.00% of frame versus 2.75% for matched cylinders. The reviewed misses include horizontal, diagonal and vertical side profiles, reflective wrappers, and similar tray backgrounds. The evidence establishes lower confidence on these validation cases and localization failure on the external terminal views. It does not isolate class imbalance, occlusion, reflections, or camera pose independently, and the labeled validation set cannot establish can similarity as the cause. [Error cases](evidence/independent/cylindrical-misses.json)
+
+![Validation misses with ground truth in green and best aligned candidates in orange](evidence/independent/cylindrical-misses.jpg)
+
+The error montage uses RecyBat24 v3 by Acaro Chacón, Lo Scudo, Cappuccino, and Dodaro, CC BY 4.0. Images were resized and annotated. [Source](https://zenodo.org/records/15232653)
+
+### Release and next milestone
+
+**Experimental prerelease ineligible.** Historical aggregate recall and CPU latency met their point targets. Cylindrical historical recall missed the proposed class gate, terminal-view external recall was zero, negative controls had excessive nuisance quarantine, and no fresh pouch benchmark was available. Distribution approval remains open. Preserve the frozen model and evidence; keep the deterministic policy and thresholds. Before training a successor, reserve these evaluation cohorts, collect separate verified cylindrical side and end views and pouch images across capture environments, and annotate standalone can negatives. Test the value of broader cylindrical views as one training variable while keeping a new evaluation holdout intact. [Five-class acquisition checklist](DATA_ACQUISITION.md)
+
+### Regression evidence
+
+The unchanged application passed 37 backend tests, five baseline browser tests, two live E2 browser tests, a production build, five metric tests and six intake tests. The live browser verified normalized boxes, score display, measured inference time, quarantine and hold, and SQLite records with the E2 version. A deliberately truncated copy of the model failed checksum loading, left readiness at HTTP 503, and held a real image at 90°. All frozen artifact hashes still match.

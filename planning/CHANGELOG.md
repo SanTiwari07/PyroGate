@@ -9,7 +9,8 @@ All significant planning, requirement, architectural, and compliance updates are
 - Verified PyTorch CUDA operations on the RTX 5060 and pinned the Windows ML dependencies.
 - Acquired RecyBat24 originals, validated its detection annotations, and documented specimen leakage and the remaining seven-class data blockers.
 - Built specimen-separated COCO splits, trained and resumed the experimental battery pipeline, and evaluated a compatible ONNX export. Verified live 0° and 90° upload routes in the browser. Held-out recall missed the target in E0.
-- Isolated gradient clipping in a controlled learning diagnostic and verified an unclipped candidate at 96.66% validation recall and 22.83 ms CPU P95. Fresh held-out evaluation remains pending.
+- Isolated gradient clipping in a controlled learning diagnostic and verified an unclipped candidate at 96.66% validation recall and 22.83 ms CPU P95.
+- Froze E2 and evaluated historical and external cohorts. Recorded an end-on localization failure, packaging nuisance quarantine, and the seven-class data intake contract.
 
 ---
 
