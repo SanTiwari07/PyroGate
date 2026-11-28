@@ -42,17 +42,15 @@ SUBSETS = {
         "class_idx": "0",
         "source_cat": "Paper",
         "target_cat": "paper_cardboard",
-        "output": Path(".tools/datasets/reviewed-sources/bangladesh-paper-v1"),
-        "source_id": "bangladesh-recyclable-paper-v1",
+        "source_id": "bangladesh-recyclable-paper-review-v2",
         "provenance": "Bangladesh Recyclable Waste Zenodo 22043339 Paper-only images (unmapped classes omitted); EXIF-normalized and dHash-grouped.",
         "negative": False,
     },
     "pet_bottle": {
         "class_idx": "1",
         "source_cat": "Plastic Bottle",
-        "target_cat": "pet_bottle",
-        "output": Path(".tools/datasets/reviewed-sources/bangladesh-bottle-v1"),
-        "source_id": "bangladesh-recyclable-bottle-v1",
+        "target_cat": None,
+        "source_id": "bangladesh-recyclable-bottle-review-v2",
         "provenance": "Bangladesh Recyclable Waste Zenodo 22043339 Plastic-Bottle-only images (unmapped classes omitted); EXIF-normalized and dHash-grouped.",
         "negative": False,
     },
@@ -60,9 +58,8 @@ SUBSETS = {
         "class_idx": "2",
         "source_cat": None,
         "target_cat": None,
-        "output": Path(".tools/datasets/reviewed-sources/bangladesh-bag-neg-v1"),
-        "source_id": "bangladesh-recyclable-bag-negative-v1",
-        "provenance": "Bangladesh Recyclable Waste Zenodo 22043339 Plastic-bag-only images with zero canonical hazards or recyclables; verified canonical_empty negatives.",
+        "source_id": "bangladesh-recyclable-bag-review-v2",
+        "provenance": "Bangladesh Recyclable Waste Zenodo 22043339 Plastic-bag-only upstream labels; canonical negatives require visual review.",
         "negative": True,
     },
 }
@@ -76,7 +73,9 @@ def main():
     args = parser.parse_args()
 
     cfg = SUBSETS[args.subset]
-    output = args.output or cfg["output"]
+    output = args.output or Path(".tools/datasets/reviewed-sources") / cfg["source_id"]
+    if output.exists():
+        parser.error(f"Choose a new output directory: {output}")
     img_out = output / "images"
     img_out.mkdir(parents=True, exist_ok=True)
     categories = [] if cfg["negative"] else [{"id": 0, "name": cfg["source_cat"]}]
@@ -106,7 +105,7 @@ def main():
                 w, h = im.size
                 if not dst.exists():
                     im.save(dst, "JPEG", quality=93)
-                hashes.append(dhash64(im))
+                image_hash = dhash64(im)
             boxes = []
             if not cfg["negative"]:
                 for line in lines:
@@ -131,6 +130,7 @@ def main():
                         boxes.append([x1, y1, x2 - x1, y2 - y1])
             if cfg["negative"] or boxes:
                 items.append((out_name, dst, w, h, boxes))
+                hashes.append(image_hash)
 
     clusters = cluster_dhash(hashes)
     images, annotations, records = [], [], {}
@@ -149,32 +149,29 @@ def main():
             })
         rec = {
             "sha256": sha256(dst),
-            "specimens": [] if cfg["negative"] else [f"bd:{args.subset}-scene:{cid:03d}"],
-            "session": f"bd:{args.subset}-session:{cid:03d}",
+            "specimens": [],
+            "visual_cluster": cid,
             "environment": "public-space outdoor/indoor waste",
             "orientation": "varied",
-            "image_kind": "canonical_empty" if cfg["negative"] else "ordinary_recyclable",
-            "scene_kind": "negative_non_canonical" if cfg["negative"] else f"single_or_multi_{args.subset}",
+            "image_kind": "review_candidate",
+            "upstream_subset": cfg["source_cat"] or "Plastic bag",
             "rights_verified": True,
-            "boxes_verified": True,
+            "boxes_verified": False,
         }
-        if cfg["negative"]:
-            rec["negative_verified"] = True
-            rec["negative_scope"] = "canonical_empty"
         records[out_name] = rec
 
     coco_path = output / "coco.json"
     write_json(coco_path, {"images": images, "annotations": annotations, "categories": categories})
-    class_map = {} if cfg["negative"] else {cfg["source_cat"]: cfg["target_cat"]}
+    class_map = {cfg["source_cat"]: cfg["target_cat"]} if cfg["target_cat"] else {}
     write_json(output / "source.json", {
         "source_id": cfg["source_id"],
         "record_url": "https://zenodo.org/records/22043339",
         "license": "CC-BY-4.0",
-        "attribution": "Md. Sabbir Hossen, Md. Abrar Hossain, Dr. Nusrat Jahan, and S. M. Taslim Uddin (2025)",
+        "attribution": "Shazzad Hossain Mazumder (2026)",
         "provenance": cfg["provenance"],
         "redistribution_terms": "CC BY 4.0; retain attribution, license link, and change notice.",
         "training_permission_verified": True,
-        "purpose": "training_pool",
+        "purpose": "review_candidate",
         "image_dir": "images",
         "annotations": "coco.json",
         "annotation_sha256": sha256(coco_path),
