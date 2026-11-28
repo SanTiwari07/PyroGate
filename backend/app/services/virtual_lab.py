@@ -154,9 +154,9 @@ class VirtualLab:
 
     def close(self, boot_id):
         with self.lock:
-            self.require_boot(boot_id)
-            self.boot_id = None
-            self.link = False
+            if boot_id == self.boot_id:
+                self.boot_id = None
+                self.link = False
 
     def control(self, boot_id, request):
         with self.lock:

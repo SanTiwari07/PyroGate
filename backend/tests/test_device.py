@@ -184,3 +184,16 @@ def test_live_hazard_dispatch_ack_and_estop(monkeypatch, tmp_path):
                       safety_state="EMERGENCY_STOP", estop_active=True).status_code == 200
         assert poll(client).json()["has_new_command"] is False
         assert submit().status_code == 409
+
+
+def test_previous_ack_cannot_confirm_a_new_command(demo):
+    assert report(demo).status_code == 200
+    assert send(demo, "hazard").status_code == 200
+    previous = poll(demo).json()
+    assert send(demo, "blur").status_code == 200
+    current = poll(demo).json()
+    stale_ack = {"seq": previous["seq"], "command_id": previous["command_id"], "result": "ACCEPTED"}
+    assert report(demo, sample_seq=2, last_cmd_seq=previous["seq"], acknowledgement=stale_ack).status_code == 200
+    status = demo.get(BASE + "/status").json()
+    assert status["command"]["command_id"] == current["command_id"]
+    assert status["acknowledgement"] is None

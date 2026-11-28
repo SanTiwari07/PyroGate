@@ -4,7 +4,9 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
+from app.main import create_app
 from app.services import virtual_lab
 from app.services.safety_gate import Outcome
 from test_device import demo, report, poll, send
@@ -74,6 +76,11 @@ def test_modes_sensor_routes_estop_and_watchdog(demo, monkeypatch, tmp_path):
         events = {row[0] for row in db.execute("SELECT event FROM virtual_controller_events")}
     assert sources == [("LOCAL_VIRTUAL_LAB", boot)]
     assert {"DROP_DETECTED", "EMERGENCY_STOP", "WATCHDOG_TIMEOUT", "LINK_RESTORED"} <= events
+    with TestClient(create_app(tmp_path / "demo.sqlite")) as restarted:
+        assert restarted.post(route + "/scenarios", json={"scenario": "clean"}).status_code == 409
+        assert restarted.delete(route).status_code == 200
+        assert restarted.post(SESSION).json()["boot_id"] != boot
+        assert any(row["event_id"] == recycled["event_id"] for row in restarted.get("/api/v1/events").json()["items"])
 
 
 def test_virtual_policy_matches_native_connected_trace(tmp_path):
